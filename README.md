@@ -1,14 +1,16 @@
 <div align="center">
-  <img src="assets/CyrusAsha_PaperclipAndHerdr-logo.png" alt="CyrusAsha · Paperclip × Herdr Team Desk" width="960" />
+  <img src="assets/CyrusAsha_PaperclipAndHerdr-logo.png" alt="Cyrus Asha Tech · Paperclip × Herdr Team Desk" width="960" />
 </div>
 
-# 📎 CyrusAsha_PaperclipAndHerdr
+# 📎 Cyrus Asha Tech Team Desk
+
+**Cyrus Asha Technology** (short name **Cyrus Asha Tech**) · workspace/repository `CyrusAsha_PaperclipAndHerdr`
 
 ![Paperclip 2026.1106.0 · Python 3.10+ · فارسی و English](assets/desk-badges.svg)
 
-**Team Desk / میز کار تیم** · **Version / نسخه: `1.0.0`**
+**Team Desk / میز کار تیم** · **Version / نسخه: `1.2.0`** · **License / مجوز: [MIT](LICENSE)**
 
-[فارسی](#persian) · [English](#english) · [Configuration](#configuration) · [Project map](#project-map) · [Troubleshooting](#troubleshooting)
+[فارسی](#persian) · [English](#english) · [Screenshots](#screenshots) · [Knowledge vault](#vault) · [Configuration](#configuration) · [Project map](#project-map) · [Tests](#tests) · [Troubleshooting](#troubleshooting) · [Security](#security)
 
 ---
 
@@ -18,24 +20,27 @@
 
 یک **میز کار محلی** برای تقسیم یک هدف به چند زیرکار و سپردن هر زیرکار به یک ایجنت مشخص.
 
-- **[Paperclip](https://github.com/paperclipai/paperclip)** شرکت، اعضای تیم، تیکت‌ها، وضعیت‌ها و تصمیم بازبینی را نگه می‌دارد.
+- **[Paperclip](https://github.com/paperclipai/paperclip)** شرکت، پروژه‌ها، اعضای تیم، تیکت‌ها، وضعیت‌ها و تصمیم بازبینی را نگه می‌دارد.
 - **[Herdr](https://github.com/herdrdev/herdr)** پنجرهٔ ترمینال ایجنت را فراهم می‌کند (نشست، پنجره، ایجنت).
-- **میز کار** (این مخزن) فقط واسط و هماهنگ‌کننده است: طرح می‌سازد، عضو ثبت می‌کند، کار آماده را به صف می‌فرستد و خروجی را نشان می‌دهد.
+- **میز کار** (این مخزن) فقط واسط و هماهنگ‌کننده است: عضو ثبت می‌کند، پوشهٔ پروژه را به پروژهٔ Paperclip وصل می‌کند، طرح می‌سازد، کار آماده را به صف می‌فرستد و خروجی را نشان می‌دهد.
+
+**فقط برای همین دستگاه است.** میز کار ورود کاربر ندارد، به‌طور پیش‌فرض فقط روی `127.0.0.1` گوش می‌دهد و شروع با میزبان غیرمحلی را رد می‌کند. این نسخه برای استفادهٔ شبکه‌ای، چندکاربره یا اینترنت آماده نیست.
 
 </div>
 
 A **local team desk** that splits one goal into small deliverables and gives each deliverable one owner.
-**Paperclip** stores the company, members, issues, statuses and review decisions. **Herdr** provides the running agent terminal. **This desk** is only the coordinator: it creates plans, registers members, releases ready work and shows terminal output.
+**Paperclip** stores the company, projects, members, issues, statuses and review decisions. **Herdr** provides the running agent terminal. **This desk** is only the coordinator: it registers members, links project folders, creates plans, releases ready work and shows terminal output.
 
-**What it does / چه کار می‌کند**
+**Local only.** The desk has no login, listens on `127.0.0.1` by default, and rejects a non-loopback bind address at startup. This version is **not** ready for network, multi-user or internet use.
 
 | ✅ Does / انجام می‌دهد | ❌ Does not / انجام نمی‌دهد |
 |---|---|
-| Creates a parent issue plus 1–20 assigned subtasks in `backlog` | Run or install an agent CLI / اجرای ایجنت یا نصب آن |
-| Registers a member as **manual** or **linked** to one live Herdr target | Approve a hire or a review for you / تأیید استخدام یا بازبینی |
-| Releases a ready issue to Paperclip's run queue | Merge code, push branches or close issues |
+| Creates a parent issue plus 1–20 assigned subtasks in `backlog` | Install or sign in to arbitrary agent CLIs / نصب یا ورود خودکار به هر ایجنت |
+| Registers a member as **manual**, **linked** to a live Herdr target, or **managed** using a local approved noninteractive profile | Approve a hire or a review for you / تأیید استخدام یا بازبینی |
+| Links a local folder to a Paperclip project and helps find projects read-only | Read file contents, keys, logs or edit files during scan / خواندن محتوای فایل‌ها در اسکن |
+| Releases a ready issue to Paperclip's queue; a managed adapter starts an isolated Herdr session on demand | Automatically accept an agent result or mark it done |
 | Reads a member's recent terminal output (local only) | Send keystrokes to an arbitrary shell / فرستادن کلید به شل دلخواه |
-| Keeps a bilingual UI (فارسی RTL / English LTR) | Translate your issue text or terminal output |
+| Keeps a bilingual UI (فارسی RTL / English LTR) and a read-only demo | Translate your issue text or terminal output |
 
 ---
 
@@ -51,15 +56,17 @@ A **local team desk** that splits one goal into small deliverables and gives eac
 | **Python 3.10 یا بالاتر** (فقط کتابخانهٔ استاندارد) | میز کار و worker؛ نیازی به `pip install` نیست | `python --version` |
 | **Herdr** و یک ایجنت که ورودش کامل شده باشد | فقط برای تحویل متصل و خواندن خروجی؛ برای برنامه‌ریزی و تحویل دستی لازم نیست | `herdr --version` |
 
-### ۲) اجرا
+### ۲) نصب و اجرا
 
 **راه اول (ویندوز، یک دستور):** در PowerShell از ریشهٔ مخزن:
+
+**Windows:** Double-click `setup-dashboard.cmd` and click **Open Dashboard**. The same window opens from `Start-Here.cmd` or `manage-services.cmd`. Team Desk starts if needed; the first run asks where to keep your data. Use **فارسی / English** to switch languages. [English guide](docs/SETUP.en.md) | [راهنمای فارسی](docs/SETUP.fa.md)
 
 ```powershell
 .\setup-dashboard.cmd
 ```
 
-اگر یک Paperclip سالم از قبل در حال اجراست، همان استفاده می‌شود؛ در غیر این صورت نمونهٔ محلی پیش‌فرض بالا می‌آید. برای دیدن رابط جدید، فقط **داشبورد** را ببندید و دوباره اجرا کنید؛ سرور Paperclip را نبندید.
+اگر یک Paperclip سالم از قبل در حال اجراست، همان استفاده می‌شود؛ در غیر این صورت نمونهٔ محلی پیش‌فرض بالا می‌آید. اگر نصب محلی آماده نباشد، ابتدا `npm.cmd ci` اجرا می‌شود. مهلت آمادگی پیش‌فرض ۱۸۰ ثانیه است و **بعد از نصب** حساب می‌شود.
 
 **راه دوم (دو ترمینال):**
 
@@ -73,23 +80,34 @@ python dashboard/app.py --open-browser   # میز کار → http://localhost:80
 ```
 
 - در **Paperclip** (`http://localhost:3100`) شرکت را بسازید یا شرکت موجود را باز کنید.
-- در **میز کار** (`http://localhost:8000`) یک شرکت خودکار انتخاب می‌شود؛ اگر چند شرکت دارید، `PAPERCLIP_COMPANY_ID` را در `dashboard/.env` بگذارید و میز را دوباره اجرا کنید.
+- در **میز کار** (`http://localhost:8000`) یک شرکت خودکار انتخاب می‌شود؛ اگر چند شرکت دارید، `PAPERCLIP_COMPANY_ID` را در `dashboard/.env` بگذارید یا از صفحهٔ تنظیمات وارد کنید و میز را دوباره اجرا کنید.
 
-### ۳) مسیر کار (چهار گام)
+### ۳) پنج نما
 
-1. **تیم ایجنت‌ها → ثبت عضو.**
-   - **دستی (manual):** فقط نام و نوع. برگهٔ کار را خودتان در برنامهٔ ایجنت می‌چسبانید.
-   - **متصل (linked):** ابتدا ایجنت را داخل Herdr باز کنید (مثلاً `agy`)، سپس در میز «یافتن نشست‌ها» را بزنید و **اول نشست سرور، بعد ایجنت همان نشست** را انتخاب کنید.
-   - نصب یک برنامه، عضو شرکت نمی‌سازد. اگر شرکت تأیید استخدام می‌خواهد، در **Approvals** بررسی کنید.
-2. **میز تقسیم کار → ثبت طرح.** یک کار اصلی بسازید یا انتخاب کنید، ۱ تا ۲۰ زیرکار با مسئول مشخص اضافه کنید. **ثبت طرح در Paperclip** تیکت‌ها را در `backlog` می‌سازد و **هیچ پرامپتی نمی‌فرستد**.
-3. **کارهای شرکت → ارسال به صف اجرا.** برای عضو **متصل**، دکمهٔ ارسال وضعیت را به `todo` می‌برد و Paperclip می‌تواند همان عضو را بیدار کند؛ میز پیش از این کار **آماده‌بودن همان هدف Herdr** را بررسی می‌کند و اگر ایجنت روی صفحهٔ onboarding، ورود یا یک دیالوگ اجازه باشد، با پیام روشن جلوی کار را می‌گیرد و تیکت را تغییر نمی‌دهد.
-4. **بازبینی.** worker فقط وقتی موفق است که ایجنت روی همان ترمینال تمام کند؛ بعد تیکت را با یک تصمیم **انسان‌محور** به `in_review` می‌برد. `in_review` یعنی «آمادهٔ بازبینی»، نه `done`. نتیجه را در Paperclip تأیید یا رد کنید.
+| نما | کاربرد |
+|---|---|
+| **نمای کلی** | ویزارد اولین اجرا (Paperclip ← شرکت ← Herdr ← نشست ← هدف ← ثبت)، کارت‌های «شناسایی‌شدهٔ ثبت‌نشده» و «اتصال شکسته»، و «الان چه کار کنم؟» در سه گروه: **در انتظار بازبینی من**، **ایجنت یا اتصال مسدود**، **آمادهٔ ارسال**. هر ردیف یک اقدام اصلی و دلیل دارد. |
+| **پروژه‌ها** | انتخاب پوشه، مسیرهای اخیر، اسکن فقط‌خواندنی و جریانی، ثبت اتصال پوشه به پروژهٔ Paperclip، اصلاح مسیر، و «کار جدید» برای همان پروژه. |
+| **ایجنت‌ها** | پنل **کشف زندهٔ Herdr**: اهداف شناسایی‌شده، آمادگی، اتصال‌های شکسته، ثبت سریع، مهاجرت تأییدشدهٔ `HERDR_AGENT_MAP`؛ ثبت عضو **دستی** یا **متصل**، بررسی آمادگی، مشاهدهٔ خروجی محلی. |
+| **وظایف و بازبینی** | طرح‌ریزی ۱ تا ۲۰ زیرکار با مسئول، سه قالب پیش‌نویس، صف بازبینی، برگهٔ کار دستی، و جزئیات فنی. |
+| **تنظیمات و عیب‌یابی** | آزمون اتصال Paperclip/Herdr/OpenClaw، سه وضعیت OpenClaw، اجرای تشخیص، پشتیبان و بازگشت تنظیمات. |
 
-> **تحویل دستی:** برای عضو manual، «شروع دستی» را بزنید و **برگهٔ کار** را در خودِ برنامهٔ ایجنت (نه در شل) بچسبانید؛ پس از پایان کار «آمادهٔ بازبینی» را بزنید.
+### ۴) مسیر کار
 
-### ۴) زبان و دادهٔ محلی
+1. **پروژه:** در **پروژه‌ها** پوشه را انتخاب یا وارد کنید، اسکن کنید و پوشه را به پروژهٔ Paperclip وصل کنید (یا پروژهٔ جدید بسازید). اسکن فقط نام فایل‌ها و پوشه‌ها را بررسی می‌کند؛ محتوای فایل‌ها، کلیدها و لاگ‌ها خوانده نمی‌شود. junction، symlink، `node_modules` و پوشه‌های build رد می‌شوند.
+2. **عضو:** در **ایجنت‌ها** عضو بسازید. **دستی** فقط نام و نوع است. برای **متصل**، ابتدا ایجنت را داخل Herdr باز کنید (مثلاً `agy`)، سپس «یافتن نشست‌ها» را بزنید و **اول نشست سرور، بعد ایجنت همان نشست** را انتخاب کنید. اگر شرکت تأیید استخدام می‌خواهد، در **Approvals** بررسی کنید.
+3. **طرح:** در **وظایف و بازبینی** یک کار اصلی بسازید یا انتخاب کنید و ۱ تا ۲۰ زیرکار با مسئول مشخص اضافه کنید. **ثبت طرح در Paperclip** تیکت‌ها را در `backlog` می‌سازد و **هیچ پرامپتی نمی‌فرستد**. قالب‌های سه‌گانه فقط پیش‌نویس‌اند.
+4. **ارسال و بازبینی:** فقط کار آماده را بفرستید. برای **متصل**، میز ابتدا آماده‌بودن همان هدف Herdr را بررسی می‌کند؛ اگر ایجنت روی صفحهٔ onboarding، ورود یا دیالوگ اجازه باشد، جلوی کار را می‌گیرد و تیکت را تغییر نمی‌دهد. برای **دستی**، «شروع دستی» را بزنید و **برگهٔ کار** را در خودِ برنامهٔ ایجنت (نه در شل) بچسبانید و پس از پایان «آمادهٔ بازبینی» را بزنید. `in_review` یعنی «آمادهٔ بازبینی»، نه `done`؛ تصمیم نهایی را در Paperclip بگیرید.
 
-از بالای صفحه **فارسی / English** را عوض کنید. جهت صفحه، برچسب‌ها، وضعیت‌ها و پیام‌های میز ترجمه می‌شوند، اما متن تیکت، نام شرکت، پیش‌نویس شما و خروجی ترمینال دست‌نخورده می‌مانند. مرورگر فقط **ترجیح زبان** را ذخیره می‌کند، نه پیش‌نویس را.
+> **دمو:** دموی ساختگی و فقط‌خواندنی از `dashboard/demo/workspace.json` در همان میز در دسترس است. هیچ داده‌ای از شرکت واقعی نشان نمی‌دهد و چیزی نمی‌نویسد.
+
+### ۵) زبان، دادهٔ محلی و بازگشت
+
+از بالای صفحه **فارسی / English** را عوض کنید. جهت صفحه، برچسب‌ها، وضعیت‌ها و پیام‌های میز ترجمه می‌شوند، اما متن تیکت، نام شرکت، پیش‌نویس شما و خروجی ترمینال دست‌نخورده می‌مانند. مرورگر فقط **ترجیح زبان** و تنظیمات ظاهر را ذخیره می‌کند.
+
+تنظیمات غیرحساس، نقشهٔ پوشه‌ها و تنظیمات قبلی در `dashboard/state/` هستند. کلیدهای API در ویندوز با **DPAPI** در `dashboard/state/secrets.dpapi` رمز می‌شوند و خط قدیمی آن‌ها از `dashboard/.env` مهاجرت و حذف می‌شود. در سیستم‌های بدون DPAPI، این فایل فقط با مجوز کاربر محافظت می‌شود و رمزنگاری نیست. هیچ‌کدام از این فایل‌ها در Git نیستند.
+
+**بازگشت:** دکمهٔ **بازگشت تنظیمات** فقط از نسخهٔ رمزنگاری‌شدهٔ قبلی استفاده می‌کند و کپی متنی کلید نمی‌سازد. برای بازگشت کامل کد، نسخهٔ قبلی `dashboard/` را برگردانید و `dashboard/state/` را از پشتیبان خودتان بازگردانید. راهنمای گام‌به‌گام در [docs/DESK_REDESIGN.fa.md](docs/DESK_REDESIGN.fa.md) است.
 
 ---
 
@@ -105,7 +123,7 @@ python dashboard/app.py --open-browser   # میز کار → http://localhost:80
 | **Python 3.10+** (standard library only) | The desk and its worker; no `pip install`, no build step | `python --version` |
 | **Herdr** and a signed-in coding agent | Only for linked delivery and terminal output; planning and manual handoff work without it | `herdr --version` |
 
-### 2) Run it
+### 2) Install and run
 
 **Windows, one command** from the repository root:
 
@@ -113,7 +131,7 @@ python dashboard/app.py --open-browser   # میز کار → http://localhost:80
 .\setup-dashboard.cmd
 ```
 
-It reuses a healthy Paperclip instance or bootstraps the default local one. To see the new UI, stop **that dashboard** only and relaunch it; there is no need to stop a healthy Paperclip server.
+It starts the default local Paperclip only when the port is free. To reuse a verified running board, explicitly pass -ExistingOnly. If the local install is not ready, it runs `npm.cmd ci` first. The readiness timeout is 180 seconds and starts **after** installation.
 
 **Two terminals:**
 
@@ -126,35 +144,73 @@ npm start                                # Paperclip → http://localhost:3100
 python dashboard/app.py --open-browser    # Team Desk → http://localhost:8000
 ```
 
-Create or open your company in **Paperclip** (`http://localhost:3100`). **Team Desk** (`http://localhost:8000`) selects the only company automatically; with several companies set `PAPERCLIP_COMPANY_ID` in `dashboard/.env` and restart the desk.
+Create or open your company in **Paperclip** (`http://localhost:3100`). **Team Desk** (`http://localhost:8000`) selects the only company automatically; with several companies set `PAPERCLIP_COMPANY_ID` in `dashboard/.env` or use the Settings view, then restart the desk.
 
-### 3) The workflow (four steps)
+### 3) Five views
 
-1. **Agent team → register a member.**
-   - **Manual:** a name and a kind. You paste the work sheet into the agent application yourself.
-   - **Linked:** start the agent inside Herdr first (for example `agy`), then use **Find sessions** and pick **the server session, then the agent inside it**.
-   - Installing an application is not a company member. If the company requires approval, review the hire in **Approvals**.
-2. **Task planner → save a plan.** Choose or create a parent issue, add 1–20 subtasks with an owner on each row. **Save plan to Paperclip** creates the issues in `backlog` and **sends no prompt**.
-3. **Company work → release.** For a **linked** member the desk checks the Herdr target first: an agent that is still onboarding, signing in, or waiting on a permission dialog is reported and the ticket is left unchanged. When the target is ready, the issue moves to `todo` and Paperclip may wake that member.
-4. **Review.** The worker succeeds only when the agent finishes on the same terminal; it then parks the issue in `in_review` behind a **human-only** decision. `in_review` is not `done`; accept or reject the result in Paperclip.
+| View | Purpose |
+|---|---|
+| **Overview** | First-run wizard (Paperclip → company → Herdr → session → target → enroll), **detected but not enrolled** and **broken binding** cards, and “What do I do now?” in three groups: **Waiting for my review**, **Agent or connection blocked**, **Ready to send**. Each row has one primary action and a reason. |
+| **Projects** | Folder picker, recent paths, read-only streaming scan, link a folder to a Paperclip project, fix a moved path, and **New task** for that project. |
+| **Agents** | **Herdr live discovery** panel: detected targets, readiness, broken bindings, Quick enroll and confirmed migration of `HERDR_AGENT_MAP`; register a **manual** member or a **linked** member on a live Herdr target, check readiness, read local terminal output. |
+| **Tasks & review** | Plan 1–20 subtasks with owners, three draft-only templates, review queue, manual work sheet, technical details. |
+| **Settings & diagnostics** | Connection tests for Paperclip/Herdr/OpenClaw, three OpenClaw states, diagnostics, settings backup and revert. |
 
-> **Manual handoff:** release with **Start manually**, paste the **work sheet** into the agent application (never into a shell), then mark **ready for review** when the work is done.
+### 4) The workflow
 
-### 4) Language and local data
+1. **Project:** in **Projects**, choose or type a folder, scan it, and link it to a Paperclip project (or create a new project). The scan reads marker names only; it never opens file contents, keys or logs. Junctions, symlinks, `node_modules` and build folders are skipped.
+2. **Member:** in **Agents**, register a member. **Manual** needs only a name and kind. For **linked**, start the agent inside Herdr first (for example `agy`), then use **Find sessions** and pick **the server session, then the agent inside it**. If the company requires approval, review the hire in **Approvals**.
+3. **Plan:** in **Tasks & review**, choose or create a parent issue and add 1–20 subtasks with an owner on each row. **Save plan to Paperclip** creates the issues in `backlog` and **sends no prompt**. The three templates only fill a draft.
+4. **Release and review:** release only a ready item. For a **linked** member the desk checks the Herdr target first: an agent that is still onboarding, signing in, or waiting on a permission dialog is reported and the ticket is left unchanged. For a **manual** member, use **Start manually**, paste the **work sheet** into the agent application (never into a shell), then mark **ready for review** when the work is done. `in_review` is not `done`; accept or reject the result in Paperclip.
 
-Switch **فارسی / English** in the header at any time. Layout, labels, statuses and desk messages follow the language; issue text, company names, your draft and terminal output are never translated. Only the language preference is stored in the browser.
+> **Demo:** static synthetic data in `dashboard/demo/workspace.json` is available in the desk. It shows no real company data and writes nothing.
+
+### 5) Language, local data and rollback
+
+Switch **فارسی / English** in the header at any time. Layout, labels, statuses and desk messages follow the language; issue text, company names, your draft and terminal output are never translated. Only the language preference and appearance settings are stored in the browser.
+
+Non-secret settings, the folder map and the previous settings snapshot live in `dashboard/state/`. On Windows, API keys are encrypted with **DPAPI** in `dashboard/state/secrets.dpapi`; legacy plaintext key lines in `dashboard/.env` are migrated and removed. On systems without Windows DPAPI, that file has user-only file permissions, not encryption. None of these files are in Git.
+
+**Rollback:** the **Revert settings** button restores only the encrypted previous snapshot and never writes a plaintext key copy. To roll back the whole desk, restore the previous `dashboard/` code and your own backup of `dashboard/state/`. Step-by-step instructions are in [docs/DESK_REDESIGN.en.md](docs/DESK_REDESIGN.en.md).
 
 ---
 
+<a id="screenshots"></a>
+
 ## 🖼️ Screenshots / تصاویر
 
-Actual dashboard screens with **sample data** — not a live board and not evidence of agent execution. / تصاویر واقعی داشبورد با **دادهٔ نمونه**؛ نه برد واقعی و نه مدرک اجرای ایجنت.
+Actual Team Desk screens with **sample data** — not a live board and not evidence of agent execution. / تصاویر واقعی میز کار با **دادهٔ نمونه**؛ نه برد واقعی و نه مدرک اجرای ایجنت.
 
-| Page / صفحه | English · LTR | فارسی · RTL |
+| View / نما | English · LTR | فارسی · RTL |
 |---|---|---|
-| Task planner / میز تقسیم کار | [![English task planner](docs/screenshots/planner-en.png)](docs/screenshots/planner-en.png) | [![میز تقسیم کار](docs/screenshots/planner-fa.png)](docs/screenshots/planner-fa.png) |
-| Agent team / تیم ایجنت‌ها | [![English agent team](docs/screenshots/team-en.png)](docs/screenshots/team-en.png) | [![تیم ایجنت‌ها](docs/screenshots/team-fa.png)](docs/screenshots/team-fa.png) |
-| Company work / کارهای شرکت | [![English work list](docs/screenshots/work-en.png)](docs/screenshots/work-en.png) | [![کارهای شرکت](docs/screenshots/work-fa.png)](docs/screenshots/work-fa.png) |
+| Overview / نمای کلی | [![English overview](docs/screenshots/overview-en.png)](docs/screenshots/overview-en.png) | [![نمای کلی](docs/screenshots/overview-fa.png)](docs/screenshots/overview-fa.png) |
+| Projects / پروژه‌ها | [![English projects](docs/screenshots/projects-en.png)](docs/screenshots/projects-en.png) | [![پروژه‌ها](docs/screenshots/projects-fa.png)](docs/screenshots/projects-fa.png) |
+| Agents / ایجنت‌ها | [![English agents](docs/screenshots/agents-en.png)](docs/screenshots/agents-en.png) | [![ایجنت‌ها](docs/screenshots/agents-fa.png)](docs/screenshots/agents-fa.png) |
+| Tasks & review / وظایف و بازبینی | [![English tasks](docs/screenshots/tasks-en.png)](docs/screenshots/tasks-en.png) | [![وظایف و بازبینی](docs/screenshots/tasks-fa.png)](docs/screenshots/tasks-fa.png) |
+| Settings & diagnostics / تنظیمات و عیب‌یابی | [![English settings](docs/screenshots/settings-en.png)](docs/screenshots/settings-en.png) | [![تنظیمات و عیب‌یابی](docs/screenshots/settings-fa.png)](docs/screenshots/settings-fa.png) |
+
+---
+
+<a id="vault"></a>
+
+## 🧠 Knowledge vault (Obsidian) / خزانهٔ دانش Obsidian
+
+<div dir="rtl" lang="fa">
+
+**ریشهٔ همین مخزن یک Vault آمادهٔ Obsidian است** (پوشهٔ `.obsidian/` در ریشه). برای مطالعه یا ویرایش نقشهٔ دانش، پوشهٔ پروژه را در Obsidian با **Open folder as vault** باز کنید و از [`vault/Home.md`](vault/Home.md) شروع کنید.
+
+- `vault/Home.md` — نقشهٔ اصلی (MOC): پروژه، کامپوننت‌ها، عملیات، مرجع.
+- `vault/Project/` — معرفی، معماری، جریان کار، داده و کلیدها.
+- `vault/Components/` — بک‌اند، فرانت‌اند، HTTP API، worker و Herdr، دمو، CLI و اسکریپت‌ها.
+- `vault/Operations/` — نصب و اجرا، آزمون‌ها، عیب‌یابی، امنیت.
+- `vault/Changes/` — گزارش تغییرات `v1.1.0` (بازنویسی UI/UX و بک‌اند) و `v1.2.0` (کشف زندهٔ Herdr، مهاجرت قدیمی، ویزارد، کارایی).
+- `vault/Reference/` — نقشهٔ کامل فایل‌ها و واژه‌نامه.
+- `vault/Maps/Project-Canvas.canvas` — نمودار معماری قابل‌ویرایش در Obsidian Canvas.
+- تنظیمات Vault: `node_modules/`، `test-tools/`، `.agents/`، `state/` و `__pycache__/` از نمای Vault کنار گذاشته شده‌اند؛ گراف بر اساس مسیر رنگ‌بندی می‌شود. `vault/README.md` قواعد را توضیح می‌دهد.
+
+</div>
+
+The **repository root is a ready-to-use Obsidian vault** (`.obsidian/` lives at the root). Open the project folder with **Open folder as vault** in Obsidian and start at [`vault/Home.md`](vault/Home.md) — the MOC that links the project overview, architecture, workflow, components, operations, the `v1.1.0` and `v1.2.0` change reports, the full file map, the glossary and an editable Canvas diagram (`vault/Maps/Project-Canvas.canvas`). Notes live only under `vault/`; the existing repo Markdown (README, docs, dashboard) is indexed automatically. Vault settings ignore `node_modules/`, `test-tools/`, `.agents/`, `state/` and `__pycache__/`; conventions are in [`vault/README.md`](vault/README.md).
 
 ---
 
@@ -162,20 +218,25 @@ Actual dashboard screens with **sample data** — not a live board and not evide
 
 ## ⚙️ Configuration / تنظیمات
 
-میز کار `dashboard/.env` را می‌خواند (کلیدهای داخل فایل بر متغیرهای محیطی اولویت دارند). / The desk reads `dashboard/.env`; file values win over shell variables.
+The desk reads `dashboard/.env`; keys in that file win over shell variables. Settings saved in the UI live in `dashboard/state/settings.json` and win over `.env`; use **Revert settings** or delete that file to return to `.env`/default values. Copy [dashboard/.env.example](dashboard/.env.example) to `dashboard/.env` only if you need non-default settings. Never commit `dashboard/.env` or `dashboard/state/`.
+
+میز کار `dashboard/.env` را می‌خواند؛ مقدار فایل بر متغیرهای محیطی اولویت دارد. تنظیمات ذخیره‌شده در رابط کاربری در `dashboard/state/settings.json` هستند و بر `.env` اولویت دارند؛ برای بازگشت به مقادیر `.env`/پیش‌فرض، **بازگشت تنظیمات** را بزنید یا آن فایل را حذف کنید. برای تنظیمات غیرپیش‌فرض، `dashboard/.env.example` را به `dashboard/.env` کپی کنید. هرگز `dashboard/.env` یا `dashboard/state/` را در Git نگذارید.
 
 | Key | Default | Meaning / معنی |
 |---|---|---|
-| `PAPERCLIP_API_URL` | `http://localhost:3100` | Paperclip base URL / نشانی پایهٔ Paperclip |
+| `PAPERCLIP_API_URL` | `http://localhost:3100` | Paperclip base URL, no `/api` suffix / نشانی پایهٔ Paperclip |
 | `PAPERCLIP_COMPANY_ID` | *(auto)* | Company to use when more than one exists / شرکت هدف در حالت چند شرکت |
-| `PAPERCLIP_API_KEY` | *(empty)* | Board credential for Paperclip; keep it local / اعتبارنامهٔ برد Paperclip |
-| `DASHBOARD_HOST` | `127.0.0.1` | Bind address; keep it loopback / آدرس اتصال، فقط محلی |
+| `PAPERCLIP_API_KEY` | *(empty)* | Scoped credential authorized for the intended company; server-side only, stored with DPAPI / کلید محدود و سمت سرور |
+| `DASHBOARD_HOST` | `127.0.0.1` | Bind address; non-loopback values are rejected at startup / آدرس اتصال، فقط محلی |
 | `DASHBOARD_PORT` | `8000` | Desk port / پورت میز کار |
-| `HERDR_AGENT_MAP` | *(empty)* | Legacy read-only mapping, e.g. `Antigravity=w2:p1,Freebuff=f1` / نگاشت فقط‌خواندنی قدیمی |
+| `HERDR_DESK_EXE` | *(auto)* | Absolute path to the trusted `herdr.exe` (or `herdr`); no arguments or `%VAR%` expansion / مسیر فایل اجرایی Herdr |
+| `HERDR_AGENT_MAP` | *(empty)* | Legacy read-output mapping, e.g. `Antigravity=agy-worker`; it does not register or route work / نگاشت فقط‌خواندنی قدیمی |
 | `HERDR_CACHE_TTL` | `10` | Seconds to cache the Herdr agent list / مدت کش فهرست ایجنت‌ها |
-| `HERDR_DESK_EXE` | *(auto)* | Absolute `herdr` executable for the worker (set by the desk) / مسیر فایل اجرایی Herdr برای worker |
+| `OPENCLAW_API_URL` | *(empty)* | Optional OpenClaw/Gateway base URL, e.g. `http://127.0.0.1:18789` / نشانی OpenClaw |
+| `OPENCLAW_MODEL` | *(empty)* | Optional model name for the OpenClaw verified test / نام مدل OpenClaw |
+| `OPENCLAW_API_KEY` | *(empty)* | Optional OpenClaw key; stored with DPAPI / کلید OpenClaw |
 
-Paperclip's own settings (port, database, agent keys) live in its instance directory, not in this repository.
+Paperclip's own settings (port, database, agent keys) live in its instance directory, not in this repository. The Settings view can save the same desk settings and encrypt keys without editing `.env`; restart the desk after editing `.env` by hand.
 
 ---
 
@@ -185,42 +246,69 @@ Paperclip's own settings (port, database, agent keys) live in its instance direc
 
 | Path | Responsibility / مسئولیت |
 |---|---|
-| `dashboard/app.py` | Local HTTP server, static assets, JSON APIs, Paperclip readiness probe / سرور محلی و APIها |
-| `dashboard/team_desk.py` | Company-scoped operations: roster, enrolment, plans, release, review / عملیات شرکت |
-| `dashboard/herdr_worker.py` | Paperclip `process` worker: picks one ready issue, delivers it to a bound Herdr agent, requests review / worker تحویل |
+| `dashboard/app.py` | Local stdlib HTTP server, static assets, JSON APIs, Paperclip readiness probe / سرور محلی و APIها |
+| `dashboard/team_desk.py` | Company-scoped operations: roster, enrolment, plans, project checks, release, review / عملیات شرکت |
+| `dashboard/project_scan.py` | Bounded read-only folder scan and local project-folder registry / اسکن پوشه و نقشهٔ محلی |
+| `dashboard/settings_store.py` | Local settings, DPAPI secret store, migration, revert and OpenClaw three-state probe / تنظیمات و کلیدها |
+| `dashboard/herdr_worker.py` | Paperclip `process` worker: delivers one ready issue to a bound Herdr agent, requests review / worker تحویل |
 | `dashboard/paperclip_client.py` | Small JSON client with loopback protection and no redirects / کلاینت JSON |
 | `dashboard/desk_text.py` | Bilingual message catalog and rendering / کاتالوگ پیام دوزبانه |
-| `dashboard/desk.js` · `i18n.js` · `desk.css` · `index.html` · `strings.json` | Bilingual browser UI, no framework, no build / رابط دوزبانه بدون build |
-| `dashboard/test_*.py` | Offline tests (HTTP, desk logic, worker, locale) / آزمون‌های آفلاین |
-| `scripts/`, `setup-dashboard.*` | Windows launchers and preflight checks / راه‌اندازهای ویندوز |
+| `dashboard/desk.js` · `i18n.js` · `theme-init.js` · `desk.css` · `index.html` · `strings.json` | Bilingual browser UI, no framework, no build / رابط دوزبانه بدون build |
+| `dashboard/demo/workspace.json` | Static synthetic demo data / دادهٔ نمونهٔ ساختگی |
+| `dashboard/test_*.py` | Offline tests (HTTP, desk logic, worker, locale, scan, settings) / آزمون‌های آفلاین |
+| `scripts/paperclip_pm.py` | Optional CLI for status, plans, assign, release, sheet, review, comment and wake / CLI اختیاری |
+| `scripts/`, `setup-dashboard.*` | Windows launchers, Python discovery, PostgreSQL diagnostics / راه‌اندازهای ویندوز ([`scripts/README.md`](scripts/README.md)) |
 | `bridge.sh` | Legacy Bash bridge for older members (not the enrolled worker) / پل قدیمی |
-| `docs/SETUP.fa.md` · `docs/SETUP.en.md` | Full setup and troubleshooting guides / راهنمای کامل |
+| `docs/` | Setup, workflow and troubleshooting guides in FA/EN, figures and sample screenshots / راهنماها و تصاویر ([`docs/README.md`](docs/README.md)) |
 | `dashboard/SERVER_ARCHITECTURE.md` · `PROJECT_STATUS.md` · `SECURITY.md` | API contract, verification limits, security notes / قرارداد API و محدودیت‌ها |
+| `tests/` | CLI, legacy bridge, Windows launcher/PostgreSQL, Herdr smoke and browser acceptance checks / آزمون‌ها ([`tests/README.md`](tests/README.md)) |
+| `.github/workflows/windows-launcher.yml` | Windows CI: PowerShell tests, disposable PostgreSQL, Python 3.14/3.15, pinned Herdr smoke / CI ویندوز |
+| `vault/` · `.obsidian/` | Obsidian knowledge vault (MOCs, Canvas, file map, glossary) / خزانهٔ دانش Obsidian |
+| `test-tools/` | Optional Git-ignored dev tools (puppeteer-core, portable Chromium, simulated Herdr) / ابزار توسعهٔ اختیاری |
 
 ### HTTP API (loopback only / فقط محلی)
 
 | Method & path | Purpose / کاربرد |
 |---|---|
-| `GET /api/agents` | Company roster with handoff mode and lifecycle state |
-| `GET /api/tickets` | Open issues, optionally filtered by assignee/status |
-| `GET /api/herdr/sessions` · `GET /api/herdr/targets?session=NAME` | Live Herdr sessions and detected agents |
-| `GET /api/agents/<id>/output?lines=&source=` | Recent terminal output of a linked target |
-| `POST /api/team/enroll` | Register or reuse a manual/linked member |
-| `POST /api/plans` | Create a parent issue and its assigned subtasks in backlog |
-| `POST /api/work/advance` | Release a backlog issue, or park a manual one for review |
-| `POST /api/agents/<id>/heartbeat/invoke` | Explicit wake of a ready member |
-| `GET /health` | Desk status and Paperclip readiness |
+| `GET /health` | Desk status and Paperclip readiness / سلامت میز و Paperclip |
+| `GET /api/agents` | Company roster with handoff mode and lifecycle state / فهرست اعضا |
+| `GET /api/tickets` | Open issues, optionally filtered by assignee/status / تیکت‌های باز |
+| `GET /api/projects` · `GET /api/runs` | Local project links with Paperclip choices; safe recent run summary / پروژه‌های محلی و اجراها |
+| `GET /api/settings` · `POST /api/settings` · `POST /api/settings/revert` | Local settings snapshot; save; encrypted one-step revert / تنظیمات و بازگشت |
+| `GET /api/diagnostics` | Local-only diagnostics without secrets / تشخیص محلی |
+| `POST /api/projects/discover` · `POST /api/projects/discover/cancel` | Streaming (NDJSON) bounded scan; cancel by scan ID / اسکن جریانی و لغو |
+| `POST /api/projects/pick-folder` · `POST /api/projects/register` · `POST /api/projects/relocate` | Native folder picker (Windows); link or move a local project path / انتخاب و ثبت پوشه |
+| `GET /api/herdr/sessions` · `GET /api/herdr/targets?session=NAME` | Live Herdr sessions and detected agents / نشست و ایجنت‌های Herdr |
+| `GET /api/agents/<id>/output?lines=&source=` | Recent terminal output of a linked target (local only) / خروجی ترمینال |
+| `POST /api/team/enroll` | Register or reuse a manual/linked member / ثبت عضو |
+| `POST /api/plans` | Create a parent issue and its assigned subtasks in backlog / ثبت طرح |
+| `POST /api/work/advance` | Release a backlog issue, or park a manual one for review / ارسال یا بازبینی |
+| `POST /api/agents/<id>/check` | Explicit readiness check for one member / بررسی آمادگی |
+| `POST /api/agents/<id>/heartbeat/invoke` | Explicit wake of a ready member / بیدارباش عضو آماده |
+| `POST /api/settings/test` | Paperclip/Herdr/OpenClaw connection test; optional OpenClaw verified run / آزمون اتصال |
+
+Detailed request and response rules are in [dashboard/SERVER_ARCHITECTURE.md](dashboard/SERVER_ARCHITECTURE.md).
 
 ---
+
+<a id="tests"></a>
 
 ## ✅ Tests / آزمون
 
 ```sh
-python -m unittest discover -s dashboard -v    # offline, no network or agents
+python -m unittest discover -s dashboard -v    # offline, no network, npm or agents
+python -m unittest tests/test_paperclip_pm.py -v
 python dashboard/test_connectivity.py          # read-only check of your own Paperclip
+node --check dashboard/i18n.js && node --check dashboard/desk.js
 ```
 
-Offline tests cover HTTP boundaries, desk transitions, the worker contract and both languages. They simulate Herdr; they do not prove a real agent session on your machine.
+The browser acceptance check uses a fixed fixture and optional portable `puppeteer-core` (not a dashboard dependency):
+
+```sh
+NODE_PATH=test-tools/node_modules CHROME_BIN=/path/to/chrome node tests/ui/desk.cjs
+```
+
+See [dashboard/CONSTRUCTION.md](dashboard/CONSTRUCTION.md) for the fixture scope, disposable Paperclip test-drive steps and screenshot notes. Offline tests simulate Herdr; they do not prove a real agent session or model run on your machine.
 
 ---
 
@@ -230,28 +318,73 @@ Offline tests cover HTTP boundaries, desk transitions, the worker contract and b
 
 | Symptom / نشانه | Next step / اقدام |
 |---|---|
-| **Draft plan / شرکت پیدا نشد** | Paperclip را باز کنید و شرکت بسازید؛ برای چند شرکت `PAPERCLIP_COMPANY_ID` را تنظیم کنید. |
-| **No Herdr target / ایجنت پیدا نشد** | `herdr session list --json` سپس `herdr --session NAME agent list`. پنجرهٔ باز و شل خالی، ایجنت نیست. [جزئیات](docs/SETUP.en.md#desk-diagnostics) |
-| **Agent verification failed** | در Paperclip مسیر **Harness / Runtime → Run test → Test details**؛ اولین خطا/هشدار را رفع کنید. [راهنما](docs/SETUP.fa.md#verification) |
-| **Herdr pane waiting for an approval** | ایجنت روی دیالوگ اجازه ایستاده؛ همان دیالوگ را در Herdr پاسخ دهید و کار را دوباره ارسال کنید. تیکت باز می‌ماند. |
-| **`EBUSY … .install.lock` (HTTP 500)** | تست محیطی Hermes؛ یک آزمون در هر لحظه، صبر ۳۰–۶۰ ثانیه و پاک‌کردن `%TEMP%\paperclip-ai-*`. [جزئیات](docs/SETUP.en.md#verification) |
-| **Unreadable issue title** | عنوان را روی **همان** تیکت در Paperclip اصلاح کنید. [راهنما](docs/SETUP.en.md#issue-title) |
-| **Delivery uncertain** | قبل از ارسال دوباره، تیکت، گزارش اجرا و پنجرهٔ ترمینال را بررسی کنید. |
+| **Company not found / شرکت پیدا نشد** | Create a company in Paperclip; with several companies set `PAPERCLIP_COMPANY_ID` in Settings or `dashboard/.env`. |
+| **No Herdr target / ایجنت پیدا نشد** | Run `herdr session list --json`, then `herdr --session NAME agent list`. An open pane or a plain shell is not an agent. [Details](docs/SETUP.en.md#desk-diagnostics) |
+| **Agent verification failed** | In Paperclip open **Harness / Runtime → Run test → Test details**; fix the first error or warning. [Guide](docs/SETUP.fa.md#verification) |
+| **Herdr pane waiting for an approval** | The agent is on a permission or question dialog. Answer it in the Herdr pane and release the work again. The ticket stays open. |
+| **`EBUSY … .install.lock` (HTTP 500)** | Hermes environment test: run one test at a time, wait 30–60 seconds, clear `%TEMP%\paperclip-ai-*`. [Details](docs/SETUP.en.md#verification) |
+| **Unreadable issue title** | Fix the title on that same issue in Paperclip. [Guide](docs/SETUP.en.md#issue-title) |
+| **Delivery uncertain / تحویل نامشخص** | Before sending again, check the issue, the run report and the terminal pane. Use **Check status**, not a re-run button. |
+| **Port 3100 not ready on Windows** | Check `http://127.0.0.1:3100/api/health` with `curl.exe --noproxy "*"`; inspect the Paperclip console. For the PostgreSQL reuse refusal, run `.\setup-dashboard.cmd -DiagnosePostgres`. [Details](docs/SETUP.en.md#postgres-reuse) |
 
 ---
 
-## 🔒 Local use / استفادهٔ محلی
+<a id="security"></a>
 
-The desk has **no login**. Keep the `127.0.0.1` binding: even a read-only network view can disclose issue text. Credentials belong in `dashboard/.env`, never in screenshots, issues or Git. The desk does not install agents, approve hires, merge work or push branches.
+## 🔒 Security and local use / امنیت و استفادهٔ محلی
 
-داشبورد **ورود کاربر ندارد**؛ آن را روی `127.0.0.1` نگه دارید. کلیدها فقط در `dashboard/.env` بمانند و در تصویر، تیکت یا Git قرار نگیرند.
+The desk has **no login** and is **not network-ready**. It binds only to loopback and rejects non-loopback `DASHBOARD_HOST` values. Keep the `127.0.0.1` default: even a read-only network view could disclose issue text. Credentials belong in the DPAPI store or `dashboard/.env` only while migrating, never in screenshots, issues or Git. The desk does not install agents, approve hires, merge work or push branches.
+
+میز کار **ورود کاربر ندارد** و برای شبکه آماده نیست. فقط روی loopback گوش می‌دهد و مقدار غیرمحلی `DASHBOARD_HOST` را رد می‌کند. کلیدها فقط در انبار DPAPI یا موقتاً در `dashboard/.env` بمانند و در تصویر، تیکت یا Git قرار نگیرند.
+
+Report security issues privately as described in [SECURITY.md](SECURITY.md). Do not open a public issue with secrets, `.env`, raw logs or terminal output.
 
 ---
 
-## 📚 Guides / راهنما
+## 📚 Guides and repository files / راهنما و فایل‌های مخزن
 
 - [Detailed setup (English)](docs/SETUP.en.md) · [راهنمای کامل نصب و عیب‌یابی (فارسی)](docs/SETUP.fa.md)
-- [Dashboard guide](dashboard/README.md) · [API architecture](dashboard/SERVER_ARCHITECTURE.md) · [Test & screenshot notes](dashboard/CONSTRUCTION.md)
-- [Verification limits](PROJECT_STATUS.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Artwork credits](assets/README.md)
+- **Optional Windows storage:** open Settings / Storage & backup, or run `manage-storage.cmd`. [English instructions](docs/SETUP.en.md#optional-windows-storage-manager) | [راهنمای فارسی](docs/SETUP.fa.md#مدیر-اختیاری-ذخیرهسازی-در-ویندوز).
+- [Team Desk workflow (English)](docs/DESK_REDESIGN.en.md) · [راهنمای میز کار (فارسی)](docs/DESK_REDESIGN.fa.md) · [Docs index](docs/README.md)
+- [Obsidian vault home](vault/Home.md) · [Vault conventions](vault/README.md) · [Project canvas](vault/Maps/Project-Canvas.canvas) · [v1.1.0 change report](vault/Changes/2026-12-17-v1.1.0.md) · [v1.2.0 change report](vault/Changes/2026-12-17-v1.2.0.md)
+- [Dashboard guide](dashboard/README.md) · [Demo data](dashboard/demo/README.md) · [API architecture](dashboard/SERVER_ARCHITECTURE.md) · [Test & screenshot notes](dashboard/CONSTRUCTION.md)
+- [Scripts index](scripts/README.md) · [Tests index](tests/README.md) · [Project status](PROJECT_STATUS.md) · [Security policy](SECURITY.md) · [Threat model](THREAT-MODEL.md) · [Security checklist](SECURITY-CHECKLIST.md)
+- [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Changelog](CHANGELOG.md) · [License](LICENSE) · [Artwork credits](assets/README.md)
 
-**CyrusAsha family:** [GUI for OpenDataLoader PDF](https://github.com/hamzeh-asadi/CyrusAsha_GuiForOpenDataLoaderPDF) · [Setup Global Agents](https://github.com/hamzeh-asadi/CyrusAsha_SetupGlobalAgents) · [Universal RTL](https://github.com/hamzeh-asadi/CyrusAsha_UniversalRTL)
+**License / مجوز:** [MIT](LICENSE) © 2026 Hamzeh Asadi. Artwork credits and the separate MIT notice for the Cyrus Asha brand artwork are in [assets/README.md](assets/README.md); the bundled Vazirmatn Arabic subset is under SIL OFL in [dashboard/fonts/OFL.txt](dashboard/fonts/OFL.txt).
+
+**Cyrus Asha family:** [GUI for OpenDataLoader PDF](https://github.com/hamzeh-asadi/CyrusAsha_GuiForOpenDataLoaderPDF) · [Setup Global Agents](https://github.com/hamzeh-asadi/CyrusAsha_SetupGlobalAgents) · [Universal RTL](https://github.com/hamzeh-asadi/CyrusAsha_UniversalRTL)
+
+On Windows, the normal launcher installs or verifies both native runtimes before the dashboard opens. For dependency-only verification or deliberate Paperclip-only use, see the [Windows dependency guide](docs/SETUP.en.md#windows-dependency-setup).
+
+## How the pieces fit / اجزای میز کار چطور با هم کار می‌کنند؟
+
+- **Paperclip** is the record of agents, projects, assignments, run status and human review. A saved plan is not an execution: it creates a backlog of issues for review and release. The configured project lead or reporting relationship is not, on its own, a command to start an agent.
+- **Herdr** provides terminal execution. A label in Team Desk, an installed executable, and an authenticated, runnable agent are three different things. Verify the execution route before assigning live work. For an agent without a supported, verified route, use manual handoff. Don't paste prompts into an ordinary shell.
+- **Team Desk** is the operator's interface. Change appearance through the single header menu. It keeps separate System/Light/Dark and palette preferences. **Mobile** is an optional read-only view over HTTPS on a selected private subnet; see [mobile LAN setup](docs/MOBILE-LAN.md). Nothing is exposed by the normal launcher.
+
+<div dir="rtl" lang="fa">
+
+- **Paperclip** مرجع پروژه، ایجنت، وظیفه، گزارش اجرا و بازبینی انسانی است. ذخیرهٔ طرح فقط وظیفه‌ها را در صف انتظار می‌گذارد و چیزی اجرا نمی‌کند. انتخاب مدیر یا تغییر رابطهٔ گزارش‌دهی به‌تنهایی فرمان اجرای ایجنت نیست.
+- **Herdr** محیط اجرای ترمینالی است. ثبت نام ایجنت، نصب برنامه و آماده‌بودن ایجنت برای انجام کار سه وضعیت متفاوت‌اند. قبل از واگذاری کار واقعی، مسیر اجرا را تأیید کنید. اگر مسیر پشتیبانی‌شده‌ای ندارید از تحویل دستی استفاده کنید؛ متن وظیفه را در شل عادی نچسبانید.
+- **میز کار** رابط کنترل است. از یک منوی بالای صفحه حالت سیستم، روشن یا تاریک و پالت را انتخاب کنید. **نمای موبایل** فقط‌خواندنی و اختیاری است؛ [راهنمای شبکهٔ محلی](docs/MOBILE-LAN.md) را ببینید. اجرای عادی هیچ پورتی را روی شبکه باز نمی‌کند.
+
+</div>
+
+### Operating workflow / مسیر عملی استفاده
+
+1. **Projects:** choose the project lead. This changes that project, not the company CEO. Choosing a lead does not wake them or grant new system permissions.
+2. **Agents:** open **Agent settings** to change title or reporting line; open **Runtime** for Paperclip's adapter or model settings. A paused/terminated agent without related work, staff or project responsibility can be deleted after confirmation; pause is the safer default.
+3. **Plan and tasks:** save a project-linked plan to Backlog. Assign an owner, or use the suggested project lead. Release is a separate operation. Cancel queued work rather than deleting it; permanent deletion is offered only for eligible finished/cancelled leaf tasks. A running task goes to human review only when the relevant execution path has evidence of completion.
+
+<div dir="rtl" lang="fa">
+
+۱. در **پروژه‌ها** مدیر همان پروژه را تعیین کنید؛ این گزینه مدیرعامل کل شرکت را عوض نمی‌کند، مجوز جدید نمی‌دهد و ایجنت را اجرا نمی‌کند.
+
+۲. در **ایجنت‌ها ← تنظیمات ایجنت** عنوان و مدیر مستقیم را عوض کنید. **تنظیمات اجرا** شما را به تنظیمات Adapter یا مدل در Paperclip می‌برد. ابتدا غیرفعال کنید؛ حذف قطعی فقط بعد از تأیید و برای ایجنت غیرفعال یا خاتمه‌یافته‌ای است که وظیفه، زیردست یا مسئولیت پروژه ندارد.
+
+۳. طرح مرتبط با پروژه را در صف انتظار ذخیره کنید، برای هر وظیفه مسئول مشخص کنید و فقط وقتی آماده است آن را به صف اجرا بفرستید. برای کار در صف، «لغو» انتخاب امن‌تری است؛ حذف قطعی فقط برای کار واجد شرایطِ انجام‌شده یا لغوشده و بدون زیرکار است.
+
+</div>
+
+- [Agent execution and Herdr profiles / مسیر اجرا و پروفایل Herdr](docs/AGENT-EXECUTION.md)

@@ -1,5 +1,8 @@
-# Environment configuration
+# Environment configuration (local secret store)
 .env
+
+# Local desk settings, backups and the project-path registry
+state/
 
 # Python cache
 __pycache__/

@@ -1,0 +1,203 @@
+{
+  "demo": true,
+  "warning": "Synthetic demo data. Not connected to Paperclip, Herdr or any real company.",
+  "company": {
+    "id": "demo-company",
+    "name": "Atlas Studio · Demo (sample data)"
+  },
+  "projects": [
+    {
+      "id": "demo-local-1",
+      "companyId": "demo-company",
+      "paperclipProjectId": "demo-p1",
+      "paperclipProjectName": "Atlas Studio Demo",
+      "name": "Atlas Studio Demo",
+      "path": "D:\\Demo\\Sample Workspace\\Atlas Studio",
+      "markers": [".git", "package.json", "AGENTS.md"],
+      "createdAt": "2026-12-10T09:00:00Z",
+      "updatedAt": "2026-12-10T09:00:00Z",
+      "paperclipProject": {
+        "id": "demo-p1",
+        "name": "Atlas Studio Demo",
+        "status": "in_progress",
+        "leadAgentId": "demo-agent-1"
+      },
+      "paperclipProjectState": "linked"
+    }
+  ],
+  "paperclipProjects": [
+    {
+      "id": "demo-p1",
+      "name": "Atlas Studio Demo",
+      "status": "in_progress",
+      "leadAgentId": "demo-agent-1"
+    }
+  ],
+  "agents": [
+    {
+      "id": "demo-agent-1",
+      "name": "Antigravity",
+      "role": "engineer",
+      "status": "idle",
+      "lifecycleState": "ready",
+      "adapterType": "process",
+      "connection": { "mode": "agent", "target": "agy-studio", "session": "studio" },
+      "lastCheck": { "checkedAt": "2026-12-16T10:00:00Z", "ready": true, "executable": true, "reason": "" }
+    },
+    {
+      "id": "demo-agent-2",
+      "name": "Freebuff",
+      "role": "engineer",
+      "status": "idle",
+      "lifecycleState": "ready",
+      "adapterType": "process",
+      "connection": { "mode": "manual" },
+      "lastCheck": { "checkedAt": "2026-12-16T10:00:00Z", "ready": true, "executable": false, "reason": "" }
+    },
+    {
+      "id": "demo-agent-3",
+      "name": "Hermes-CEO",
+      "role": "ceo",
+      "status": "paused",
+      "lifecycleState": "verifying",
+      "adapterType": "hermes_local",
+      "verificationFailed": true,
+      "assignable": false
+    },
+    {
+      "id": "demo-agent-4",
+      "name": "Studio QA",
+      "role": "engineer",
+      "status": "pending_approval",
+      "adapterType": "process",
+      "connection": { "mode": "manual" },
+      "assignable": false
+    }
+  ],
+  "tickets": [
+    {
+      "id": "demo-i1",
+      "identifier": "DEMO-1",
+      "title": "Build sample customer search page",
+      "status": "in_review",
+      "projectId": "demo-p1",
+      "assigneeAgentId": "demo-agent-2"
+    },
+    {
+      "id": "demo-i2",
+      "identifier": "DEMO-2",
+      "title": "Add empty-state test",
+      "status": "backlog",
+      "projectId": "demo-p1",
+      "parentId": "demo-i1",
+      "assigneeAgentId": "demo-agent-1"
+    },
+    {
+      "id": "demo-i3",
+      "identifier": "DEMO-3",
+      "title": "Document sample setup",
+      "status": "in_progress",
+      "projectId": "demo-p1",
+      "parentId": "demo-i1",
+      "assigneeAgentId": "demo-agent-2"
+    },
+    {
+      "id": "demo-i4",
+      "identifier": "DEMO-4",
+      "title": "Review keyboard navigation",
+      "status": "todo",
+      "projectId": "demo-p1",
+      "parentId": "demo-i1",
+      "assigneeAgentId": "demo-agent-1"
+    },
+    {
+      "id": "demo-i5",
+      "identifier": "DEMO-5",
+      "title": "Blocked sample task",
+      "status": "blocked",
+      "projectId": "demo-p1",
+      "assigneeAgentId": "demo-agent-1"
+    }
+  ],
+  "runs": [
+    {
+      "id": "demo-run-0001",
+      "agentId": "demo-agent-2",
+      "issueId": "demo-i3",
+      "status": "running",
+      "createdAt": "2026-12-16T11:00:00Z",
+      "startedAt": "2026-12-16T11:00:05Z",
+      "finishedAt": null,
+      "invocationSource": "on_demand",
+      "costUsd": null,
+      "costKnown": false,
+      "usageKnown": false,
+      "uncertain": false
+    },
+    {
+      "id": "demo-run-0002",
+      "agentId": "demo-agent-1",
+      "issueId": "demo-i4",
+      "status": "failed",
+      "createdAt": "2026-12-16T10:30:00Z",
+      "startedAt": "2026-12-16T10:30:05Z",
+      "finishedAt": "2026-12-16T10:31:00Z",
+      "invocationSource": "on_demand",
+      "costUsd": 0.0123,
+      "costKnown": true,
+      "inputTokens": 1200,
+      "outputTokens": 300,
+      "totalTokens": 1500,
+      "usageKnown": true,
+      "uncertain": false
+    },
+    {
+      "id": "demo-run-0003",
+      "agentId": "demo-agent-1",
+      "issueId": "demo-i1",
+      "status": "unknown",
+      "createdAt": "2026-12-15T18:00:00Z",
+      "startedAt": null,
+      "finishedAt": null,
+      "invocationSource": "on_demand",
+      "costUsd": null,
+      "costKnown": false,
+      "usageKnown": false,
+      "uncertain": true
+    }
+  ],
+  "runsAvailable": true,
+  "settings": {
+    "groups": {
+      "paths": { "scanRoots": ["D:\\Demo\\Sample Workspace"] },
+      "paperclip": {
+        "url": "http://localhost:3100",
+        "companyId": "demo-company",
+        "apiKeyConfigured": false
+      },
+      "herdr": { "executable": "" },
+      "openclaw": {
+        "endpoint": "http://127.0.0.1:18789",
+        "model": "demo-model",
+        "apiKeyConfigured": false
+      },
+      "execution": {
+        "confirmRelease": true,
+        "scheduledRuns": false,
+        "automaticRuns": false,
+        "maxConcurrentRuns": 1
+      }
+    },
+    "updatedAt": ""
+  },
+  "docs": [
+    {
+      "name": "README.md",
+      "body": "# Atlas Studio (Demo)\n\nThis is synthetic sample documentation for the Team Desk demo. It contains no customer data."
+    },
+    {
+      "name": "AGENTS.md",
+      "body": "# Demo Agent Guide\n\n1. Pick a project folder.\n2. Choose an agent.\n3. Release one task.\n4. Review the result in Paperclip."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "collapse-filter": true,
+  "search": "",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "collapse-color-groups": false,
+  "colorGroups": [
+    {
+      "query": "path:vault/",
+      "color": { "a": 1, "rgb": 6000111 }
+    },
+    {
+      "query": "path:dashboard/",
+      "color": { "a": 1, "rgb": 16096779 }
+    },
+    {
+      "query": "path:docs/",
+      "color": { "a": 1, "rgb": 3462041 }
+    },
+    {
+      "query": "path:tests/",
+      "color": { "a": 1, "rgb": 10980346 }
+    }
+  ],
+  "collapse-display": true,
+  "showArrow": true,
+  "textFadeMultiplier": -1,
+  "nodeSizeMultiplier": 1.2,
+  "lineSizeMultiplier": 1,
+  "collapse-forces": true,
+  "centerStrength": 0.5,
+  "repelStrength": 10,
+  "linkStrength": 1,
+  "linkDistance": 180,
+  "scale": 1,
+  "close": true
+}

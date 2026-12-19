@@ -1,351 +1,1075 @@
 {
-  "app.title": {
-    "en": "Team Desk · Paperclip × Herdr",
-    "fa": "میز کار تیم · Paperclip × Herdr"
+  "plan.toManager": {
+    "en": "Let the project manager split the work",
+    "fa": "تقسیم کار را به مدیر پروژه بسپار"
   },
-  "app.name": {
-    "en": "Team Desk",
-    "fa": "میز کار تیم"
+  "plan.managerBrief": {
+    "en": "Explain the desired result to the manager",
+    "fa": "نتیجه‌ای را که می‌خواهی برای مدیر بنویس"
   },
-  "app.subtitle": {
-    "en": "Agent workspace",
-    "fa": "فضای کار ایجنت‌ها"
+  "plan.managerPlaceholder": {
+    "en": "Example: Research three options and prepare a one-page comparison for review.",
+    "fa": "مثال: سه گزینه را بررسی کن و یک مقایسهٔ یک‌صفحه‌ای برای بازبینی آماده کن."
   },
-  "app.language": {
-    "en": "Interface language",
-    "fa": "زبان رابط کاربری"
+  "plan.managerMissing": {
+    "en": "Set an available project manager before saving this way.",
+    "fa": "برای این روش، اول یک مدیر آمادهٔ دریافت کار برای پروژه تعیین کن."
   },
-  "app.refresh": {
-    "en": "Refresh",
-    "fa": "تازه‌سازی"
+  "plan.managerSelected": {
+    "en": "This saves one task for {name}; nothing starts until you release it from Tasks and Review.",
+    "fa": "یک کار برای {name} ذخیره می‌شود. تا آن را در «وظایف و بازبینی» شروع نکنی، چیزی اجرا نمی‌شود."
   },
-  "app.connecting": {
-    "en": "Connecting…",
-    "fa": "در حال اتصال…"
+  "plan.managerManual": {
+    "en": "{name} is manual: copy the work sheet into that assistant’s chat, then use Split this task to record and assign the resulting steps.",
+    "fa": "{name} دستی است: برگهٔ کار را در چت دستیار کپی کن، بعد با «تقسیم این کار» مرحله‌ها و مسئول هرکدام را ثبت کن."
   },
-  "app.online": {
-    "en": "Paperclip online",
-    "fa": "Paperclip آنلاین"
+  "msg.managerSaved": {
+    "en": "{id} saved for the manager. Open Tasks and Review to release it when you are ready.",
+    "fa": "{id} برای مدیر ذخیره شد. هر وقت آماده‌ای، از «وظایف و بازبینی» کار را شروع کن."
   },
-  "app.offline": {
-    "en": "Paperclip unavailable",
-    "fa": "Paperclip در دسترس نیست"
+  "err.managerChanged": {
+    "en": "The selected project’s manager changed or is not ready. Refresh and select the current manager.",
+    "fa": "مدیر پروژه عوض شده یا آماده نیست. صفحه را تازه کن و مدیر فعلی را بررسی کن."
   },
-  "app.workspace": {
-    "en": "Workspace",
-    "fa": "فضای کاری"
+  "err.managerPlanShape": {
+    "en": "A manager handoff creates one new task, without pre-assigned child tasks.",
+    "fa": "واگذاری به مدیر فقط برای یک کار تازه است و نباید زیرکار از پیش واگذارشده داشته باشد."
+  },
+  "begin.simpleCreate": {
+    "en": "Create a workspace without an AI key",
+    "fa": "ساخت فضای کار بدون کلید هوش مصنوعی"
+  },
+  "begin.simpleIntro": {
+    "en": "Give your workspace a name. This creates an empty workspace only; it does not create, start, or connect any assistants.",
+    "fa": "برای فضای کارت یک اسم بنویس. فقط یک فضای خالی ساخته می‌شود؛ هیچ دستیاری ساخته، وصل یا اجرا نمی‌شود."
+  },
+  "begin.simpleName": {
+    "en": "Workspace name",
+    "fa": "نام فضای کار"
+  },
+  "begin.simpleSubmit": {
+    "en": "Create workspace",
+    "fa": "ساخت فضای کار"
+  },
+  "begin.simpleCancel": {
+    "en": "Cancel",
+    "fa": "انصراف"
+  },
+  "begin.nativeCreate": {
+    "en": "Open Paperclip’s full setup",
+    "fa": "باز کردن راه‌اندازی کامل Paperclip"
+  },
+  "begin.simpleSaving": {
+    "en": "Creating the workspace…",
+    "fa": "در حال ساخت فضای کار…"
+  },
+  "begin.simpleCreated": {
+    "en": "Workspace created. Add your first assistant next.",
+    "fa": "فضای کار ساخته شد. حالا دستیار اول را اضافه کن."
+  },
+  "err.firstWorkspaceUnavailable": {
+    "en": "This shortcut is only available for the first workspace in a locally managed Paperclip installation.",
+    "fa": "این میان‌بر فقط برای اولین فضای کار در Paperclip محلیِ تحت مدیریت برنامه در دسترس است."
+  },
+  "err.firstWorkspaceExists": {
+    "en": "A workspace already exists. Refresh to see it. Nothing was created.",
+    "fa": "از قبل یک فضای کار وجود دارد. صفحه را تازه کن تا آن را ببینی. هیچ فضایی ساخته نشد."
+  },
+  "err.firstWorkspaceName": {
+    "en": "Enter a workspace name between 1 and 80 characters.",
+    "fa": "یک نام بین ۱ تا ۸۰ نویسه برای فضای کار وارد کن."
+  },
+  "begin.openRoster": {
+    "en": "Add or manage assistants",
+    "fa": "\u0627\u0641\u0632\u0648\u062f\u0646 \u06cc\u0627 \u0645\u062f\u06cc\u0631\u06cc\u062a \u062f\u0633\u062a\u06cc\u0627\u0631\u0647\u0627"
+  },
+  "begin.planSaveHint": {
+    "en": "Saving puts the steps on your task list. It does not start an assistant.",
+    "fa": "\u0630\u062e\u06cc\u0631\u0647\u060c \u0645\u0631\u062d\u0644\u0647\u200c\u0647\u0627 \u0631\u0627 \u0628\u0647 \u0641\u0647\u0631\u0633\u062a \u06a9\u0627\u0631\u0647\u0627 \u0627\u0636\u0627\u0641\u0647 \u0645\u06cc\u200c\u06a9\u0646\u062f\u061b \u0647\u06cc\u0686 \u062f\u0633\u062a\u06cc\u0627\u0631\u06cc \u0631\u0627 \u0631\u0627\u0647 \u0646\u0645\u06cc\u200c\u0627\u0646\u062f\u0627\u0632\u062f."
+  },
+  "begin.planNotConnected": {
+    "en": "Connect to your workspace before saving. The text you enter is kept on this page.",
+    "fa": "\u0642\u0628\u0644 \u0627\u0632 \u0630\u062e\u06cc\u0631\u0647 \u0628\u0647 \u0641\u0636\u0627\u06cc \u06a9\u0627\u0631\u062a \u0648\u0635\u0644 \u0634\u0648. \u0645\u062a\u0646 \u0646\u0648\u0634\u062a\u0647\u200c\u0634\u062f\u0647 \u062f\u0631 \u0647\u0645\u06cc\u0646 \u0635\u0641\u062d\u0647 \u0628\u0627\u0642\u06cc \u0645\u06cc\u200c\u0645\u0627\u0646\u062f."
+  },
+  "begin.planNeedProject": {
+    "en": "Choose a project above. If the list is empty, register a project folder first.",
+    "fa": "\u06cc\u06a9 \u067e\u0631\u0648\u0698\u0647 \u0627\u0632 \u0641\u0647\u0631\u0633\u062a \u0628\u0627\u0644\u0627 \u0627\u0646\u062a\u062e\u0627\u0628 \u06a9\u0646. \u0627\u06af\u0631 \u0641\u0647\u0631\u0633\u062a \u062e\u0627\u0644\u06cc \u0627\u0633\u062a\u060c \u0627\u0648\u0644 \u067e\u0648\u0634\u0647\u0654 \u067e\u0631\u0648\u0698\u0647 \u0631\u0627 \u062b\u0628\u062a \u06a9\u0646."
+  },
+  "begin.planNeedAgent": {
+    "en": "To save this plan, first add an assistant who can take a task.",
+    "fa": "\u0628\u0631\u0627\u06cc \u0630\u062e\u06cc\u0631\u0647\u0654 \u0628\u0631\u0646\u0627\u0645\u0647\u060c \u0627\u0648\u0644 \u06cc\u06a9 \u062f\u0633\u062a\u06cc\u0627\u0631 \u0622\u0645\u0627\u062f\u0647\u0654 \u062f\u0631\u06cc\u0627\u0641\u062a \u06a9\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646."
+  },
+  "begin.companyProblem": {
+    "en": "The workspace could not be loaded. Check the connection or selected workspace in Settings.",
+    "fa": "\u0641\u0636\u0627\u06cc \u06a9\u0627\u0631 \u0628\u0627\u0631\u06af\u06cc\u0631\u06cc \u0646\u0634\u062f. \u062f\u0631 \u062a\u0646\u0638\u06cc\u0645\u0627\u062a\u060c \u0627\u062a\u0635\u0627\u0644 \u06cc\u0627 \u0641\u0636\u0627\u06cc \u06a9\u0627\u0631 \u0627\u0646\u062a\u062e\u0627\u0628\u200c\u0634\u062f\u0647 \u0631\u0627 \u0628\u0631\u0631\u0633\u06cc \u06a9\u0646."
+  },
+  "begin.createCompany": {
+    "en": "Open Paperclip to create a workspace",
+    "fa": "\u0628\u0627\u0632 \u06a9\u0631\u062f\u0646 Paperclip \u0628\u0631\u0627\u06cc \u0633\u0627\u062e\u062a \u0641\u0636\u0627\u06cc \u06a9\u0627\u0631"
+  },
+  "begin.kicker": {
+    "en": "GET STARTED",
+    "fa": "شروع کار"
+  },
+  "begin.title": {
+    "en": "Set up your first team",
+    "fa": "اولین تیم خودت را راه بینداز"
+  },
+  "begin.intro": {
+    "en": "Start with one assistant and one small task. Add a second assistant when you’re ready. Nothing runs until you choose to send a task.",
+    "fa": "با یک دستیار و یک کار کوچک شروع کن. هر وقت آماده بودی، دستیار دوم را اضافه کن. تا خودت کاری را نفرستی، این راهنما چیزی را اجرا نمی‌کند."
+  },
+  "begin.setup": {
+    "en": "1. Open your workspace",
+    "fa": "۱. فضای کارت را باز کن"
+  },
+  "begin.agent": {
+    "en": "2. Add an assistant",
+    "fa": "۲. یک دستیار اضافه کن"
+  },
+  "begin.project": {
+    "en": "3. Choose a project",
+    "fa": "۳. یک پروژه انتخاب کن"
+  },
+  "begin.work": {
+    "en": "4. Assign and review a task",
+    "fa": "۴. یک کار بسپار و نتیجه را بررسی کن"
+  },
+  "begin.next": {
+    "en": "Next step",
+    "fa": "قدم بعدی"
+  },
+  "begin.done": {
+    "en": "Ready",
+    "fa": "آماده"
+  },
+  "begin.wait": {
+    "en": "Not checked yet",
+    "fa": "هنوز بررسی نشده"
+  },
+  "begin.offline": {
+    "en": "Open Settings and use the Service Center. If the dashboard itself won't open, double-click Start-Here.cmd in the app folder.",
+    "fa": "در تنظیمات، مرکز سرویس‌ها را باز کن. اگر خود داشبورد باز نمی‌شود، در پوشهٔ برنامه روی Start-Here.cmd دوبار کلیک کن."
+  },
+  "begin.checking": {
+    "en": "Checking whether Paperclip is available. You can open the Service Center if this takes too long.",
+    "fa": "در حال بررسی اتصال به Paperclip. اگر طول کشید، مرکز سرویس‌ها را باز کن."
+  },
+  "begin.ready": {
+    "en": "Workspace connected.",
+    "fa": "فضای کار وصل است."
+  },
+  "begin.company": {
+    "en": "Paperclip is running, but there\u2019s no workspace yet. Open it, create a workspace, then return here and press Refresh.",
+    "fa": "Paperclip \u0627\u062c\u0631\u0627 \u0634\u062f\u0647\u060c \u0627\u0645\u0627 \u0647\u0646\u0648\u0632 \u0641\u0636\u0627\u06cc \u06a9\u0627\u0631\u06cc \u0646\u062f\u0627\u0631\u06cc. \u0622\u0646\u062c\u0627 \u06cc\u06a9 \u0641\u0636\u0627\u06cc \u06a9\u0627\u0631 \u0628\u0633\u0627\u0632\u060c \u0628\u0639\u062f \u0628\u0647 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647 \u0628\u0631\u06af\u0631\u062f \u0648 \u00ab\u062a\u0627\u0632\u0647\u200c\u0633\u0627\u0632\u06cc\u00bb \u0631\u0627 \u0628\u0632\u0646."
+  },
+  "begin.agentHint": {
+    "en": "If Paperclip lists your assistant, use Direct. If you use a chat app yourself, start with Manual. Choose Herdr only for a compatible terminal assistant.",
+    "fa": "اگر Paperclip دستیار را می‌شناسد، «مستقیم» را بزن. اگر خودت با دستیار چت می‌کنی، با «دستی» شروع کن. Herdr فقط برای دستیار ترمینالیِ سازگار لازم است."
+  },
+  "begin.agentsReady": {
+    "en": "At least one assistant can be assigned a task. Add a second one to split a job. To set who reports to whom, use Edit agent.",
+    "fa": "حداقل یک دستیار قابل انتخاب است. برای تقسیم کار، دستیار دوم را اضافه کن. برای تعیین اینکه هر دستیار به چه کسی گزارش بدهد، از «ویرایش ایجنت» استفاده کن."
+  },
+  "begin.projectHint": {
+    "en": "Choose a project folder, review the folders found, and register the project you want. Scanning does not run files.",
+    "fa": "پوشهٔ پروژه را انتخاب کن، نتیجهٔ جست‌وجو را ببین و پروژهٔ موردنظر را ثبت کن. جست‌وجو هیچ فایلی را اجرا نمی‌کند."
+  },
+  "begin.projectReady": {
+    "en": "At least one project is available to choose.",
+    "fa": "حداقل یک پروژه برای انتخاب در دسترس است."
+  },
+  "begin.workHint": {
+    "en": "Create a plan, choose an assistant for each step, then save it. Open Tasks and Review to release a connected task or copy a manual handoff. Review the result before accepting it.",
+    "fa": "یک برنامه بنویس، برای هر مرحله دستیار انتخاب کن و ذخیره کن. در «وظایف و بازبینی»، کار را به دستیار متصل بسپار یا متن کار دستی را کپی کن. پیش از تأیید، نتیجه را ببین."
+  },
+  "begin.openServices": {
+    "en": "Open Service Center",
+    "fa": "باز کردن مرکز سرویس‌ها"
+  },
+  "begin.openSettings": {
+    "en": "Open connection settings",
+    "fa": "باز کردن تنظیمات اتصال"
+  },
+  "begin.openAgents": {
+    "en": "Open assistant list",
+    "fa": "دیدن دستیارها"
+  },
+  "begin.direct": {
+    "en": "Direct with Paperclip",
+    "fa": "مستقیم با Paperclip"
+  },
+  "begin.manual": {
+    "en": "Manual in my chat app",
+    "fa": "دستی در برنامهٔ چت خودم"
+  },
+  "begin.terminal": {
+    "en": "Connect a terminal assistant",
+    "fa": "اتصال دستیار ترمینالی"
+  },
+  "begin.openProject": {
+    "en": "Choose project folder",
+    "fa": "انتخاب پوشهٔ پروژه"
+  },
+  "begin.openPlan": {
+    "en": "Write first task",
+    "fa": "نوشتن اولین کار"
+  },
+  "begin.openTasks": {
+    "en": "Open tasks and results",
+    "fa": "دیدن کارها و نتیجه‌ها"
+  },
+  "begin.advanced": {
+    "en": "Optional: troubleshooting terminal assistants (Herdr)",
+    "fa": "اختیاری: عیب‌یابی دستیارهای ترمینالی (Herdr)"
+  },
+  "begin.enrollHint": {
+    "en": "Manual does not launch or monitor an assistant. Direct uses Paperclip; terminal mode needs a running assistant in Herdr.",
+    "fa": "حالت دستی دستیار را باز یا دنبال نمی‌کند. حالت مستقیم با Paperclip است. حالت ترمینالی به دستیارِ در حال اجرا در Herdr نیاز دارد."
+  },
+  "management.agentName": {
+    "en": "Agent name",
+    "fa": "نام ایجنت"
+  },
+  "management.agentRole": {
+    "en": "Team role",
+    "fa": "نقش در تیم"
+  },
+  "management.agentNameRequired": {
+    "en": "Enter an agent name.",
+    "fa": "نام ایجنت را وارد کنید."
+  },
+  "management.execution": {
+    "en": "Execution setup",
+    "fa": "روش اجرای ایجنت"
+  },
+  "management.currentRuntime": {
+    "en": "Currently:",
+    "fa": "وضعیت فعلی:"
+  },
+  "management.runtimeReadOnly": {
+    "en": "Team Desk cannot replace this runtime safely. To change its model or adapter, open its runtime settings in Paperclip.",
+    "fa": "تغییر مستقیم این محیط اجرا در میز کار ممکن نیست. برای تغییر مدل یا آداپتور، تنظیمات اجرا را در پیپرکلیپ باز کنید."
+  },
+  "management.runtimeBusy": {
+    "en": "Wait until the agent is idle or pause it to change its execution setup. You can still edit its profile.",
+    "fa": "برای تغییر روش اجرا، صبر کنید ایجنت بیکار شود یا آن را متوقف کنید. مشخصات ایجنت همچنان قابل ویرایش است."
+  },
+  "management.keepRuntime": {
+    "en": "Keep current setup",
+    "fa": "حفظ تنظیم فعلی"
+  },
+  "management.runtimeChoice": {
+    "en": "Change execution method",
+    "fa": "تغییر روش اجرا"
+  },
+  "management.runtimeNoRun": {
+    "en": "Saving settings does not run or assign any task. Use Check on the agent card after saving.",
+    "fa": "ذخیرهٔ تنظیمات کاری را اجرا یا واگذار نمی‌کند. بعد از ذخیره، از گزینهٔ بررسی روی کارت ایجنت استفاده کنید."
+  },
+  "management.refreshChoices": {
+    "en": "Refresh available choices",
+    "fa": "بازخوانی گزینه‌های موجود"
+  },
+  "management.herdrSession": {
+    "en": "Running Herdr session",
+    "fa": "نشست فعال هردر"
+  },
+  "management.herdrTarget": {
+    "en": "Detected CLI agent",
+    "fa": "ایجنت خط فرمان شناسایی‌شده"
+  },
+  "management.herdrProfile": {
+    "en": "Approved Herdr profile",
+    "fa": "پروفایل تأییدشدهٔ هردر"
+  },
+  "management.chooseVerifiedRuntime": {
+    "en": "Select an available Herdr target or profile, or keep the current setup.",
+    "fa": "یک مقصد یا پروفایل موجود هردر انتخاب کنید، یا تنظیم فعلی را نگه دارید."
+  },
+  "management.mode.native": {
+    "en": "Native Paperclip adapter",
+    "fa": "آداپتور بومی پیپرکلیپ"
+  },
+  "management.mode.external": {
+    "en": "Configured outside Team Desk",
+    "fa": "تنظیم‌شده خارج از میز کار"
+  },
+  "management.mode.manual": {
+    "en": "Manual handoff",
+    "fa": "تحویل دستی"
+  },
+  "management.mode.agent": {
+    "en": "Linked Herdr terminal",
+    "fa": "ترمینال متصل هردر"
+  },
+  "management.mode.managed": {
+    "en": "Managed Herdr profile",
+    "fa": "پروفایل مدیریت‌شدهٔ هردر"
+  },
+  "management.role.ceo": {
+    "en": "Chief executive",
+    "fa": "مدیرعامل"
+  },
+  "management.role.cto": {
+    "en": "Technology lead",
+    "fa": "مدیر فناوری"
+  },
+  "management.role.cmo": {
+    "en": "Marketing lead",
+    "fa": "مدیر بازاریابی"
+  },
+  "management.role.cfo": {
+    "en": "Finance lead",
+    "fa": "مدیر مالی"
+  },
+  "management.role.security": {
+    "en": "Security specialist",
+    "fa": "کارشناس امنیت"
+  },
+  "management.role.engineer": {
+    "en": "Engineer",
+    "fa": "مهندس"
+  },
+  "management.role.designer": {
+    "en": "Designer",
+    "fa": "طراح"
+  },
+  "management.role.pm": {
+    "en": "Project manager",
+    "fa": "مدیر پروژه"
+  },
+  "management.role.qa": {
+    "en": "Quality assurance",
+    "fa": "کنترل کیفیت"
+  },
+  "management.role.devops": {
+    "en": "DevOps",
+    "fa": "دوآپس"
+  },
+  "management.role.researcher": {
+    "en": "Researcher",
+    "fa": "پژوهشگر"
+  },
+  "management.role.general": {
+    "en": "General",
+    "fa": "عمومی"
+  },
+  "management.badResponse": {
+    "en": "Paperclip did not confirm the change. Refresh before retrying.",
+    "fa": "پیپرکلیپ تغییر را تأیید نکرد. پیش از تلاش دوباره صفحه را تازه کنید."
+  },
+  "management.changed": {
+    "en": "The record changed. Refresh before retrying.",
+    "fa": "رکورد تغییر کرده است. صفحه را تازه کنید."
+  },
+  "management.invalidManager": {
+    "en": "This manager would cause an invalid reporting chain.",
+    "fa": "این مدیر زنجیرهٔ گزارش‌دهی را نامعتبر می‌کند."
+  },
+  "management.agentProtected": {
+    "en": "Pause the agent first. The CEO cannot be deleted here.",
+    "fa": "اول ایجنت را متوقف کنید. مدیرعامل از اینجا حذف نمی‌شود."
+  },
+  "management.agentInUse": {
+    "en": "Transfer assigned tasks, reports and projects first.",
+    "fa": "ابتدا وظایف، زیردستان و پروژه‌های ایجنت را منتقل کنید."
+  },
+  "management.unsupported": {
+    "en": "Unsupported action.",
+    "fa": "عملیات پشتیبانی نمی‌شود."
+  },
+  "management.activeTask": {
+    "en": "This action is unavailable in the current task state.",
+    "fa": "این عملیات در وضعیت فعلی وظیفه در دسترس نیست."
+  },
+  "management.hasChildren": {
+    "en": "This task has subtasks and cannot be deleted here.",
+    "fa": "این وظیفه زیروظیفه دارد و از اینجا حذف نمی‌شود."
+  },
+  "management.save": {
+    "en": "Save changes",
+    "fa": "ذخیرهٔ تغییرات"
+  },
+  "management.close": {
+    "en": "Close",
+    "fa": "بستن"
+  },
+  "management.saved": {
+    "en": "Saved in Paperclip.",
+    "fa": "در پیپرکلیپ ذخیره شد."
+  },
+  "management.agentTitle": {
+    "en": "Role title",
+    "fa": "عنوان نقش"
+  },
+  "management.reportsTo": {
+    "en": "Reports to",
+    "fa": "مدیر مستقیم"
+  },
+  "management.none": {
+    "en": "Not set",
+    "fa": "تعیین نشده"
+  },
+  "management.agentSettings": {
+    "en": "Edit agent",
+    "fa": "ویرایش ایجنت"
+  },
+  "management.agentHint": {
+    "en": "Edit the profile, reporting manager and execution method where supported.",
+    "fa": "مشخصات، مدیر مستقیم و در صورت امکان روش اجرای ایجنت را تغییر دهید."
+  },
+  "management.projectLead": {
+    "en": "Project manager",
+    "fa": "مدیر پروژه"
+  },
+  "management.leadHint": {
+    "en": "Existing tasks will not be reassigned or started.",
+    "fa": "وظایف موجود جابه‌جا یا اجرا نمی‌شوند."
+  },
+  "management.runtime": {
+    "en": "Runtime settings",
+    "fa": "تنظیمات اجرا"
+  },
+  "management.pause": {
+    "en": "Pause",
+    "fa": "توقف"
+  },
+  "management.resume": {
+    "en": "Resume",
+    "fa": "ازسرگیری"
+  },
+  "management.deleteAgent": {
+    "en": "Delete agent",
+    "fa": "حذف ایجنت"
+  },
+  "management.assign": {
+    "en": "Assign task",
+    "fa": "واگذاری وظیفه"
+  },
+  "management.assignHint": {
+    "en": "This only changes the backlog owner; no agent is started.",
+    "fa": "فقط مسئول وظیفه تغییر می‌کند و ایجنتی اجرا نمی‌شود."
+  },
+  "management.cancel": {
+    "en": "Cancel task",
+    "fa": "لغو وظیفه"
+  },
+  "management.delete": {
+    "en": "Delete task",
+    "fa": "حذف وظیفه"
+  },
+  "management.cancelConfirm": {
+    "en": "Cancel {name}? Its history will remain.",
+    "fa": "وظیفهٔ {name} لغو شود؟ تاریخچه باقی می‌ماند."
+  },
+  "management.deleteConfirm": {
+    "en": "Permanently delete {name} and its associated data? This cannot be undone.",
+    "fa": "{name} و داده‌های وابسته برای همیشه حذف شوند؟ این کار قابل برگشت نیست."
+  },
+  "management.pauseConfirm": {
+    "en": "Pause {name} and cancel its active runs?",
+    "fa": "{name} متوقف و اجراهای فعالش لغو شوند؟"
+  },
+  "management.resumeConfirm": {
+    "en": "Resume {name}? It may pick up queued work.",
+    "fa": "{name} فعال شود؟ ممکن است کارهای در صف را شروع کند."
+  },
+  "storage.feedback.differentRoot": {
+    "en": "This session uses a different storage folder. To manage the saved folder, run manage-storage.cmd.",
+    "fa": "این نشست از پوشهٔ ذخیره‌سازی دیگری استفاده می‌کند. برای مدیریت پوشهٔ ذخیره‌شده، manage-storage.cmd را اجرا کنید."
+  },
+  "storage.feedback.unavailable": {
+    "en": "The storage manager is unavailable in this session. On Windows, you can run manage-storage.cmd.",
+    "fa": "مدیر ذخیره‌سازی در این نشست در دسترس نیست. در ویندوز می‌توانید manage-storage.cmd را اجرا کنید."
+  },
+  "storage.feedback.opened": {
+    "en": "Switch to the Windows dialog and follow its instructions.",
+    "fa": "کادر ویندوز را باز کنید و دستورهای آن را دنبال کنید."
+  },
+  "storage.feedback.failed": {
+    "en": "The dialog did not open. On Windows, you can run manage-storage.cmd.",
+    "fa": "کادر باز نشد. در ویندوز می‌توانید manage-storage.cmd را اجرا کنید."
+  },
+  "storage.feedback.opening": {
+    "en": "Opening the Windows dialog…",
+    "fa": "در حال باز کردن کادر ویندوز…"
+  },
+  "storage.kicker": {
+    "en": "LOCAL DATA",
+    "fa": "داده‌های محلی"
+  },
+  "storage.title": {
+    "en": "Storage & backup",
+    "fa": "ذخیره‌سازی و پشتیبان‌گیری"
+  },
+  "storage.intro": {
+    "en": "Choose another folder, make a backup, or restore an earlier copy.",
+    "fa": "پوشهٔ دیگری انتخاب کنید، نسخهٔ پشتیبان بگیرید یا نسخهٔ قبلی را بازیابی کنید."
+  },
+  "storage.open": {
+    "en": "Open storage manager",
+    "fa": "باز کردن مدیر ذخیره‌سازی"
+  },
+  "storage.current": {
+    "en": "Current folder",
+    "fa": "پوشهٔ فعلی"
+  },
+  "storage.offline": {
+    "en": "The Windows dialog opens separately. Close Team Desk and Paperclip before copying. The original files stay in place.",
+    "fa": "پنجرهٔ ویندوز جداگانه باز می‌شود. پیش از کپی Team Desk و Paperclip را ببندید. فایل‌های اصلی در جای خود می‌مانند."
+  },
+  "agents.check": {
+    "en": "Check readiness",
+    "fa": "بررسی آمادگی"
+  },
+  "agents.checkFail": {
+    "en": "{name}: not ready. {reason}",
+    "fa": "{name}: آماده نیست. {reason}"
+  },
+  "agents.checkLineFail": {
+    "en": "not ready: {reason}",
+    "fa": "آماده نیست: {reason}"
+  },
+  "agents.checkLineOk": {
+    "en": "ready",
+    "fa": "آماده"
+  },
+  "agents.checkOk": {
+    "en": "{name}: readiness check passed.",
+    "fa": "{name}: بررسی آمادگی موفق بود."
+  },
+  "agents.lastCheck": {
+    "en": "Last check: {time} · {result}",
+    "fa": "آخرین بررسی: {time} · {result}"
+  },
+  "agents.manualNote": {
+    "en": "Manual member: the desk sends no command and claims no execution capability.",
+    "fa": "عضو دستی: میز کار هیچ دستوری نمی‌فرستد و توانایی اجرا را ادعا نمی‌کند."
+  },
+  "agents.neverChecked": {
+    "en": "Last check: never. Run “Check readiness”.",
+    "fa": "آخرین بررسی: هنوز نه. «بررسی آمادگی» را بزنید."
+  },
+  "agents.stage.configured": {
+    "en": "Configured",
+    "fa": "تنظیم‌شده"
+  },
+  "agents.stage.identified": {
+    "en": "Identified",
+    "fa": "شناسایی‌شده"
+  },
+  "agents.stage.ready": {
+    "en": "Ready",
+    "fa": "آماده"
+  },
+  "agents.stage.tested": {
+    "en": "Tested",
+    "fa": "آزموده‌شده"
+  },
+  "agents.stage.unavailable": {
+    "en": "Available",
+    "fa": "در دسترس"
   },
   "app.company": {
     "en": "Paperclip company",
     "fa": "شرکت Paperclip"
   },
-  "nav.label": {
-    "en": "Desk navigation",
-    "fa": "بخش‌های میز کار"
-  },
-  "nav.plan": {
-    "en": "Task planner",
-    "fa": "میز تقسیم کار"
-  },
-  "nav.team": {
-    "en": "Agent team",
-    "fa": "تیم ایجنت‌ها"
-  },
-  "nav.work": {
-    "en": "Company work",
-    "fa": "کارهای شرکت"
-  },
-  "hero.kicker": {
-    "en": "01 / PLANNING DESK",
-    "fa": "۰۱ / میز برنامه‌ریزی"
-  },
-  "hero.title": {
-    "en": "Plan before you run.",
-    "fa": "تقسیم کار، پیش از اجرا"
-  },
-  "hero.body": {
-    "en": "Break a goal into small deliverables. Give each one a clear owner.",
-    "fa": "یک هدف را به خروجی‌های کوچک تقسیم کنید و برای هر خروجی یک مسئول بگذارید."
-  },
-  "hero.map": {
-    "en": "Assignment map",
-    "fa": "نقشهٔ واگذاری"
-  },
-  "plan.kicker": {
-    "en": "WORK PLAN",
-    "fa": "طرح کار"
-  },
-  "plan.heading": {
-    "en": "Build a task plan",
-    "fa": "ساخت زیرکارها"
-  },
-  "plan.badge": {
-    "en": "Saves to Backlog",
-    "fa": "ثبت در Backlog"
-  },
-  "plan.parent": {
-    "en": "Parent issue",
-    "fa": "کار اصلی"
-  },
-  "plan.newParent": {
-    "en": "+ Create a new parent issue",
-    "fa": "+ ساخت کار اصلی جدید"
-  },
-  "plan.title": {
-    "en": "New issue title",
-    "fa": "عنوان کار جدید"
-  },
-  "plan.example": {
-    "en": "e.g. Add search to the customer list",
-    "fa": "مثلاً: افزودن جست‌وجو به فهرست مشتریان"
-  },
-  "plan.steps": {
-    "en": "Subtasks and owners",
-    "fa": "زیرکار و مسئول"
-  },
-  "plan.hint": {
-    "en": "Each row becomes a separate issue in Paperclip.",
-    "fa": "هر ردیف یک تیکت جداگانه در Paperclip می‌شود."
-  },
-  "plan.template": {
-    "en": "Three-step template",
-    "fa": "الگوی سه‌مرحله‌ای"
-  },
-  "plan.add": {
-    "en": "+ Add subtask",
-    "fa": "+ افزودن زیرکار"
-  },
-  "plan.save": {
-    "en": "Save plan to Paperclip",
-    "fa": "ثبت طرح در Paperclip"
-  },
-  "plan.unlock": {
-    "en": "Unlock form",
-    "fa": "آزاد کردن فرم"
-  },
-  "plan.noWake": {
-    "en": "Saving a plan does not wake an agent.",
-    "fa": "ثبت طرح، ایجنت را بیدار نمی‌کند."
-  },
-  "step.number": {
-    "en": "Step {n}",
-    "fa": "مرحلهٔ {n}"
-  },
-  "step.remove": {
-    "en": "Remove",
-    "fa": "حذف"
-  },
-  "step.title": {
-    "en": "Subtask title",
-    "fa": "عنوان زیرکار"
-  },
-  "step.placeholder": {
-    "en": "What should this step deliver?",
-    "fa": "خروجی مشخص این مرحله"
-  },
-  "step.owner": {
-    "en": "Assigned agent",
-    "fa": "ایجنت مسئول"
-  },
-  "step.select": {
-    "en": "Select an owner…",
-    "fa": "انتخاب مسئول…"
-  },
-  "step.notes": {
-    "en": "Description & acceptance criteria (optional)",
-    "fa": "شرح و معیار پذیرش (اختیاری)"
-  },
-  "step.description": {
-    "en": "Subtask description",
-    "fa": "شرح زیرکار"
-  },
-  "side.members": {
-    "en": "COMPANY ROSTER",
-    "fa": "اعضای شرکت"
-  },
-  "side.team": {
-    "en": "Your team",
-    "fa": "تیم این میز"
-  },
-  "side.manage": {
-    "en": "+ Manage agents",
-    "fa": "+ افزودن یا مدیریت ایجنت"
-  },
-  "side.guide": {
-    "en": "SUGGESTED WORKFLOW",
-    "fa": "روال پیشنهادی"
-  },
-  "side.one": {
-    "en": "Set up the team",
-    "fa": "تیم را بچینید"
-  },
-  "side.oneHint": {
-    "en": "Link a Herdr session or use manual handoff.",
-    "fa": "نشست زندهٔ Herdr یا تحویل دستی."
-  },
-  "side.two": {
-    "en": "Save your plan",
-    "fa": "طرح را ثبت کنید"
-  },
-  "side.twoHint": {
-    "en": "Choose an owner for each subtask.",
-    "fa": "مسئول هر زیرکار را خودتان انتخاب می‌کنید."
-  },
-  "side.three": {
-    "en": "Hand off the work",
-    "fa": "کار را تحویل دهید"
-  },
-  "side.threeHint": {
-    "en": "Start ready items under Company work.",
-    "fa": "از «کارهای شرکت»، فقط کار آماده را شروع کنید."
-  },
-  "team.kicker": {
-    "en": "02 / COMPANY ROSTER",
-    "fa": "۰۲ / اعضای شرکت"
-  },
-  "team.intro": {
-    "en": "These are members of your Paperclip company, not a list of installed programs.",
-    "fa": "این‌ها اعضای شرکت شما در Paperclip هستند، نه فهرست برنامه‌های نصب‌شده."
-  },
-  "team.enroll": {
-    "en": "Register an agent",
-    "fa": "ثبت یک ایجنت"
-  },
-  "team.once": {
-    "en": "Once per member",
-    "fa": "یک‌بار برای هر عضو"
-  },
-  "team.preset": {
-    "en": "Preset",
-    "fa": "پیش‌تنظیم"
-  },
-  "team.other": {
-    "en": "Other agent",
-    "fa": "ایجنت دیگر"
-  },
-  "team.name": {
-    "en": "Name in Paperclip",
-    "fa": "نام در Paperclip"
-  },
-  "team.method": {
-    "en": "Handoff method",
-    "fa": "روش تحویل"
-  },
-  "team.manual": {
-    "en": "Manual — copy the work sheet",
-    "fa": "دستی — کپی برگهٔ کار در برنامه"
-  },
-  "team.linked": {
-    "en": "Linked — Herdr session",
-    "fa": "متصل — نشست Herdr"
-  },
-  "team.session": {
-    "en": "Live Herdr session",
-    "fa": "نشست زندهٔ Herdr"
-  },
-  "team.selectSession": {
-    "en": "Select a session…",
-    "fa": "انتخاب نشست…"
-  },
-  "team.scan": {
-    "en": "↻ Find sessions",
-    "fa": "↻ یافتن نشست‌ها"
-  },
-  "team.register": {
-    "en": "Register with company",
-    "fa": "ثبت در شرکت"
-  },
-  "team.roster": {
-    "en": "Registered members",
-    "fa": "اعضای ثبت‌شده"
-  },
-  "team.toPlan": {
-    "en": "Open planner →",
-    "fa": "رفتن به تقسیم کار ←"
-  },
-  "work.kicker": {
-    "en": "03 / ISSUE BOARD",
-    "fa": "۰۳ / تابلوی شرکت"
-  },
-  "work.intro": {
-    "en": "Track each subtask, its parent, owner and current status.",
-    "fa": "مسئول، کار مادر و وضعیت هر زیرکار را اینجا دنبال کنید."
-  },
-  "work.new": {
-    "en": "+ New plan",
-    "fa": "+ طرح جدید"
-  },
-  "work.heading": {
-    "en": "Open work",
-    "fa": "کارهای باز"
-  },
-  "work.owner": {
-    "en": "Owner",
-    "fa": "مسئول"
-  },
-  "work.all": {
-    "en": "All members",
-    "fa": "همهٔ اعضا"
-  },
-  "work.empty": {
-    "en": "No open issues match this view.",
-    "fa": "در این نما کار بازی وجود ندارد."
-  },
-  "work.unassigned": {
-    "en": "Unassigned",
-    "fa": "واگذار نشده"
-  },
-  "work.ownerLine": {
-    "en": "Owner: {name}",
-    "fa": "مسئول: {name}"
-  },
-  "work.parentLine": {
-    "en": "Parent: {name}",
-    "fa": "کار مادر: {name}"
-  },
-  "work.sheet": {
-    "en": "Work sheet",
-    "fa": "برگهٔ کار"
-  },
-  "work.split": {
-    "en": "Split this issue",
-    "fa": "تقسیم این کار"
-  },
-  "work.toReview": {
-    "en": "Ready for review",
-    "fa": "آمادهٔ بازبینی"
-  },
-  "work.startManual": {
-    "en": "Start manually",
-    "fa": "شروع دستی"
-  },
-  "work.release": {
-    "en": "Release to queue",
-    "fa": "ارسال به صف اجرا"
-  },
-  "work.boardReview": {
-    "en": "Review in Paperclip",
-    "fa": "بازبینی در Paperclip"
-  },
-  "work.boardIssue": {
-    "en": "Issue in Paperclip",
-    "fa": "تیکت در Paperclip"
+  "app.connecting": {
+    "en": "Connecting…",
+    "fa": "در حال اتصال…"
+  },
+  "app.herdrChecking": {
+    "en": "Herdr · Checking",
+    "fa": "Herdr · در حال بررسی"
+  },
+  "app.herdrDemo": {
+    "en": "Herdr · Demo",
+    "fa": "Herdr · نمایشی"
+  },
+  "app.herdrMissing": {
+    "en": "Herdr · Not found",
+    "fa": "Herdr · پیدا نشد"
+  },
+  "app.herdrUnreachable": {
+    "en": "Herdr · Unreachable",
+    "fa": "Herdr · در دسترس نیست"
+  },
+  "app.herdrLocalOnly": {
+    "en": "Herdr · Local only",
+    "fa": "Herdr · فقط روی میزبان"
+  },
+  "app.herdrStopped": {
+    "en": "Herdr · Stopped",
+    "fa": "Herdr · متوقف"
+  },
+  "app.herdrNoSession": {
+    "en": "Herdr · No active session",
+    "fa": "Herdr · بدون نشست فعال"
+  },
+  "app.herdrUnrecognized": {
+    "en": "Herdr · On, only unrecognized targets",
+    "fa": "Herdr · فعال، فقط عامل‌های ناشناخته"
+  },
+  "app.herdrNoAgents": {
+    "en": "Herdr · On, no recognized agents",
+    "fa": "Herdr · فعال، بدون عامل شناخته‌شده"
+  },
+  "app.herdrPending": {
+    "en": "Herdr · On, status incomplete",
+    "fa": "Herdr · فعال، وضعیت نامشخص"
+  },
+  "app.herdrReady": {
+    "en": "Herdr · {ready} ready",
+    "fa": "Herdr · {ready} آماده"
+  },
+  "app.herdrMixed": {
+    "en": "Herdr · {ready} ready, {waiting} not ready",
+    "fa": "Herdr · {ready} آماده، {waiting} ناآماده"
+  },
+  "app.herdrBusy": {
+    "en": "Herdr · {busy} busy",
+    "fa": "Herdr · {busy} مشغول"
+  },
+  "app.herdrBlocked": {
+    "en": "Herdr · {blocked} blocked",
+    "fa": "Herdr · {blocked} نیازمند اقدام"
+  },
+  "app.herdrBusyBlocked": {
+    "en": "Herdr · {busy} busy, {blocked} blocked",
+    "fa": "Herdr · {busy} مشغول، {blocked} نیازمند اقدام"
+  },
+  "app.herdrCounts": {
+    "en": "Detected in accessible sessions: {ready} ready, {busy} busy, {blocked} need setup or attention, {unknown} unknown. This is not a Paperclip run result.",
+    "fa": "در نشست‌های قابل‌دسترسی: {ready} آماده، {busy} مشغول، {blocked} نیازمند تنظیم یا رسیدگی، {unknown} نامشخص. این اعداد نتیجهٔ اجرای Paperclip نیستند."
+  },
+  "app.herdrPartial": {
+    "en": "Some sessions could not be inspected.",
+    "fa": "بررسی بعضی نشست‌ها ممکن نبود."
+  },
+  "app.language": {
+    "en": "Interface language",
+    "fa": "زبان رابط کاربری"
+  },
+  "app.name": {
+    "en": "Cyrus Asha Tech Team Desk",
+    "fa": "میز کار تیم Cyrus Asha Tech"
+  },
+  "app.offline": {
+    "en": "Paperclip unavailable",
+    "fa": "Paperclip در دسترس نیست"
+  },
+  "app.online": {
+    "en": "Paperclip online",
+    "fa": "Paperclip آنلاین"
+  },
+  "app.refresh": {
+    "en": "Refresh",
+    "fa": "تازه‌سازی"
+  },
+  "app.stale": {
+    "en": "Stale",
+    "fa": "قدیمی"
+  },
+  "app.staleAt": {
+    "en": "Stale · last valid data: {time}",
+    "fa": "قدیمی · آخرین دادهٔ معتبر: {time}"
+  },
+  "app.subtitle": {
+    "en": "Agent workspace",
+    "fa": "فضای کار ایجنت‌ها"
+  },
+  "app.title": {
+    "en": "Cyrus Asha Tech Team Desk · Paperclip × Herdr",
+    "fa": "میز کار تیم Cyrus Asha Tech · Paperclip × Herdr"
+  },
+  "app.updatedAt": {
+    "en": "Updated: {time}",
+    "fa": "به‌روزرسانی: {time}"
+  },
+  "app.workspace": {
+    "en": "Workspace",
+    "fa": "فضای کاری"
+  },
+  "appearance.dark": {
+    "en": "Dark",
+    "fa": "تاریک"
+  },
+  "appearance.light": {
+    "en": "Light",
+    "fa": "روشن"
+  },
+  "appearance.mode": {
+    "en": "Appearance mode",
+    "fa": "حالت نمایش"
+  },
+  "appearance.open": {
+    "en": "Appearance and palette",
+    "fa": "نمایش و پالت"
+  },
+  "appearance.palette": {
+    "en": "Palette",
+    "fa": "پالت"
+  },
+  "appearance.palette.amber": {
+    "en": "Amber",
+    "fa": "کهربایی"
+  },
+  "appearance.palette.amethyst": {
+    "en": "Amethyst",
+    "fa": "آمتیست"
+  },
+  "appearance.palette.aurora": {
+    "en": "Aurora prism",
+    "fa": "شفق منشوری"
+  },
+  "appearance.palette.copper": {
+    "en": "Copper clay",
+    "fa": "مس و سفال"
+  },
+  "appearance.palette.cyrusGold": {
+    "en": "Cyrus Gold",
+    "fa": "سایروس طلایی"
+  },
+  "appearance.palette.emerald": {
+    "en": "Emerald",
+    "fa": "زمردی"
+  },
+  "appearance.palette.forest": {
+    "en": "Forest jade",
+    "fa": "یشمی جنگلی"
+  },
+  "appearance.palette.indigo": {
+    "en": "Indigo",
+    "fa": "نیلی"
+  },
+  "appearance.palette.rose": {
+    "en": "Rose",
+    "fa": "رز"
+  },
+  "appearance.palette.sapphire": {
+    "en": "Sapphire",
+    "fa": "یاقوت آبی"
+  },
+  "appearance.palette.slate": {
+    "en": "Slate",
+    "fa": "اسلیتی"
+  },
+  "appearance.palette.teal": {
+    "en": "Teal",
+    "fa": "فیروزه‌ای"
+  },
+  "appearance.reduceMotion": {
+    "en": "Reduce motion",
+    "fa": "کاهش حرکت"
+  },
+  "appearance.system": {
+    "en": "System",
+    "fa": "سیستم"
+  },
+  "conn.checkedAt": {
+    "en": "Last check: {time}",
+    "fa": "آخرین بررسی: {time}"
+  },
+  "conn.demoNote": {
+    "en": "Not checked in demo mode. Exit demo to test real connections.",
+    "fa": "در حالت نمایش بررسی نمی‌شود. برای آزمون اتصال‌های واقعی از نمایش خارج شوید."
+  },
+  "conn.herdrOk": {
+    "en": "Herdr CLI works; {count} of {total} local sessions are running.",
+    "fa": "CLI هرردر کار می‌کند؛ {count} از {total} نشست محلی در حال اجراست."
+  },
+  "conn.notChecked": {
+    "en": "Not checked yet. Run the connection test.",
+    "fa": "هنوز بررسی نشده است. آزمون اتصال را اجرا کنید."
+  },
+  "conn.notConfigured": {
+    "en": "Not configured yet.",
+    "fa": "هنوز تنظیم نشده است."
+  },
+  "conn.openTests": {
+    "en": "Connection tests",
+    "fa": "آزمون‌های اتصال"
+  },
+  "conn.openclawApi": {
+    "en": "API reachable",
+    "fa": "دسترسی به API"
+  },
+  "conn.openclawAuth": {
+    "en": "OpenClaw rejected the key (HTTP {status}). Check the saved key.",
+    "fa": "OpenClaw کلید را نپذیرفت (HTTP {status}). کلید ذخیره‌شده را بررسی کنید."
+  },
+  "conn.openclawHttp": {
+    "en": "OpenClaw answered with HTTP {status}.",
+    "fa": "OpenClaw با کد HTTP {status} پاسخ داد."
+  },
+  "conn.openclawModel": {
+    "en": "Model access",
+    "fa": "دسترسی به مدل"
+  },
+  "conn.openclawModelDenied": {
+    "en": "The endpoint answered, but the configured model {model} was not in the model list.",
+    "fa": "نشانی پاسخ داد، اما مدل تنظیم‌شدهٔ {model} در فهرست مدل‌ها نبود."
+  },
+  "conn.openclawModelMissing": {
+    "en": "Choose a model in Settings before testing model access.",
+    "fa": "پیش از آزمون دسترسی به مدل، مدل را در تنظیمات انتخاب کنید."
+  },
+  "conn.openclawModelOkNoRun": {
+    "en": "API and model answered, but no verified test run was made. This is not “ready”.",
+    "fa": "API و مدل پاسخ دادند، اما اجرای آزمایشی تأییدشده انجام نشده. این «آماده» نیست."
+  },
+  "conn.openclawModelsEmpty": {
+    "en": "The endpoint answered without a model list. Model access is unknown.",
+    "fa": "نشانی بدون فهرست مدل پاسخ داد. دسترسی به مدل نامشخص است."
+  },
+  "conn.openclawOk": {
+    "en": "OpenClaw endpoint answered with HTTP {status}.",
+    "fa": "نشانی OpenClaw با کد HTTP {status} پاسخ داد."
+  },
+  "conn.openclawRun": {
+    "en": "Verified test run",
+    "fa": "اجرای آزمایشی تأییدشده"
+  },
+  "conn.openclawRunAction": {
+    "en": "Run verified test",
+    "fa": "اجرای آزمایشی تأییدشده"
+  },
+  "conn.openclawRunBad": {
+    "en": "The test request for model {model} did not return a valid completion.",
+    "fa": "درخواست آزمایشی مدل {model} پاسخ تکمیل معتبر برنگرداند."
+  },
+  "conn.openclawRunConfirm": {
+    "en": "Send one tiny test request to the configured OpenClaw model? This may use a small amount of quota.",
+    "fa": "یک درخواست آزمایشی کوچک به مدل تنظیم‌شدهٔ OpenClaw فرستاده شود؟ ممکن است مقدار کمی از سهمیه کم شود."
+  },
+  "conn.openclawRunNotRun": {
+    "en": "Not run",
+    "fa": "اجرا نشده"
+  },
+  "conn.openclawUnreachable": {
+    "en": "Cannot reach the OpenClaw endpoint. Check the address and service.",
+    "fa": "اتصال به نشانی OpenClaw برقرار نشد. نشانی و سرویس را بررسی کنید."
+  },
+  "conn.openclawVerified": {
+    "en": "Verified test run succeeded with model {model}.",
+    "fa": "اجرای آزمایشی تأییدشده با مدل {model} موفق بود."
+  },
+  "conn.paperclipDown": {
+    "en": "Paperclip is not ready. Check the npm start terminal.",
+    "fa": "Paperclip آماده نیست؛ پنجرهٔ npm start را بررسی کنید."
+  },
+  "conn.paperclipNotReady": {
+    "en": "Paperclip is not ready: {state}.",
+    "fa": "Paperclip آماده نیست: {state}."
+  },
+  "conn.paperclipOk": {
+    "en": "Paperclip is ready at {url} (company: {company}).",
+    "fa": "Paperclip در {url} آماده است (شرکت: {company})."
+  },
+  "conn.paperclipReady": {
+    "en": "Paperclip health is ok. This is service readiness, not agent readiness.",
+    "fa": "سلامت Paperclip خوب است. این آمادگی سرویس است، نه آمادگی ایجنت."
+  },
+  "conn.portNote": {
+    "en": "A running session or open port is not proof that an agent can accept work.",
+    "fa": "روشن بودن نشست یا باز بودن پورت دلیل نمی‌شود که ایجنت آمادهٔ گرفتن کار است."
+  },
+  "conn.stateFail": {
+    "en": "Not ready",
+    "fa": "آماده نیست"
+  },
+  "conn.stateNo": {
+    "en": "No",
+    "fa": "خیر"
+  },
+  "conn.stateOk": {
+    "en": "Ready",
+    "fa": "آماده"
+  },
+  "conn.stateUnchecked": {
+    "en": "Not checked",
+    "fa": "بررسی‌نشده"
+  },
+  "conn.stateUnknown": {
+    "en": "Unknown",
+    "fa": "نامشخص"
+  },
+  "conn.stateYes": {
+    "en": "Yes",
+    "fa": "بله"
+  },
+  "conn.test": {
+    "en": "Test connection",
+    "fa": "آزمون اتصال"
+  },
+  "conn.testsHint": {
+    "en": "All connection tests live here. A result is a single check with its own time; it is not permanent readiness.",
+    "fa": "همهٔ آزمون‌های اتصال اینجا هستند. هر نتیجه یک بررسی با زمان خودش است و آمادگی دائمی نیست."
+  },
+  "conn.testsTitle": {
+    "en": "Connection tests",
+    "fa": "آزمون‌های اتصال"
+  },
+  "demo.badge": {
+    "en": "Demo data",
+    "fa": "دادهٔ نمایشی"
+  },
+  "demo.banner": {
+    "en": "Synthetic demo data — not connected to Paperclip",
+    "fa": "دادهٔ نمایشی ساختگی — اتصال واقعی برقرار نیست"
+  },
+  "demo.body": {
+    "en": "This sample is separate from Paperclip, Herdr and every real company. It contains no customer data.",
+    "fa": "این نمونه از Paperclip، Herdr و هر شرکت واقعی جدا است. هیچ دادهٔ مشتری در آن نیست."
+  },
+  "demo.exit": {
+    "en": "Exit demo",
+    "fa": "خروج از نمایش"
+  },
+  "demo.failed": {
+    "en": "Could not load the demo file.",
+    "fa": "فایل نمایشی بارگیری نشد."
+  },
+  "demo.kicker": {
+    "en": "SAMPLE DATA",
+    "fa": "نمونهٔ نمایشی"
+  },
+  "demo.readOnly": {
+    "en": "Demo mode is read-only. Exit demo to change real data.",
+    "fa": "حالت نمایش فقط‌خواندنی است. برای تغییر دادهٔ واقعی از نمایش خارج شوید."
+  },
+  "demo.start": {
+    "en": "Start demo",
+    "fa": "ورود به نمایش"
+  },
+  "demo.title": {
+    "en": "Demo project and synthetic documents",
+    "fa": "دموی پروژه و اسناد ساختگی"
+  },
+  "diag.binaryFound": {
+    "en": "CLI found",
+    "fa": "CLI پیدا شد"
+  },
+  "diag.binaryMissing": {
+    "en": "CLI not found",
+    "fa": "CLI پیدا نشد"
+  },
+  "diag.binding": {
+    "en": "Local binding",
+    "fa": "نشانی محلی"
+  },
+  "diag.company": {
+    "en": "Company",
+    "fa": "شرکت"
+  },
+  "diag.endpointConfigured": {
+    "en": "address set",
+    "fa": "نشانی تنظیم‌شده"
+  },
+  "diag.endpointMissing": {
+    "en": "no address",
+    "fa": "بدون نشانی"
+  },
+  "diag.execution": {
+    "en": "Execution policy",
+    "fa": "سیاست اجرا"
+  },
+  "diag.herdr": {
+    "en": "Herdr",
+    "fa": "Herdr"
+  },
+  "diag.keyConfigured": {
+    "en": "key saved",
+    "fa": "کلید ذخیره‌شده"
+  },
+  "diag.keyMissing": {
+    "en": "no key",
+    "fa": "بدون کلید"
+  },
+  "diag.loopback": {
+    "en": "loopback only",
+    "fa": "فقط محلی"
+  },
+  "diag.network": {
+    "en": "network binding",
+    "fa": "در دسترس شبکه"
+  },
+  "diag.networkNotReady": {
+    "en": "Loopback only · not tested or ready for network/multi-user use",
+    "fa": "فقط loopback · برای شبکه یا چند کاربر آزمون و آماده نشده"
+  },
+  "diag.noAuth": {
+    "en": "no login",
+    "fa": "بدون ورود"
+  },
+  "diag.openclaw": {
+    "en": "OpenClaw",
+    "fa": "OpenClaw"
+  },
+  "diag.paperclip": {
+    "en": "Paperclip",
+    "fa": "Paperclip"
+  },
+  "diag.projects": {
+    "en": "Registered folders",
+    "fa": "پوشه‌های ثبت‌شده"
+  },
+  "diag.raw": {
+    "en": "Raw diagnostics (sanitized)",
+    "fa": "خروجی خام عیب‌یابی (پاک‌سازی‌شده)"
+  },
+  "diag.secretsStore": {
+    "en": "Secret store",
+    "fa": "مخزن کلیدها"
+  },
+  "diag.sessions": {
+    "en": "sessions",
+    "fa": "نشست‌ها"
+  },
+  "diag.settingsFile": {
+    "en": "Settings file",
+    "fa": "فایل تنظیمات"
+  },
+  "diag.version": {
+    "en": "Desk version",
+    "fa": "نسخهٔ میز کار"
   },
   "dialog.close": {
     "en": "Close",
     "fa": "بستن"
   },
+  "dialog.copied": {
+    "en": "Copied.",
+    "fa": "کپی شد."
+  },
   "dialog.copy": {
     "en": "Copy text",
     "fa": "کپی متن"
   },
-  "dialog.text": {
-    "en": "Work sheet or terminal output",
-    "fa": "متن برگهٔ کار یا خروجی ترمینال"
+  "dialog.empty": {
+    "en": "No output yet.",
+    "fa": "خروجی خالی است."
   },
-  "dialog.copied": {
-    "en": "Copied.",
-    "fa": "کپی شد."
+  "dialog.loading": {
+    "en": "Reading…",
+    "fa": "در حال خواندن…"
+  },
+  "dialog.manual": {
+    "en": "Copy this text into the agent application, not a shell prompt.",
+    "fa": "متن را در خودِ برنامهٔ ایجنت (نه خط فرمان شل) بچسبانید."
+  },
+  "dialog.output": {
+    "en": "Recent Herdr output",
+    "fa": "خروجی اخیر Herdr"
+  },
+  "dialog.parent": {
+    "en": "Parent issue: {name}",
+    "fa": "کار اصلی: {name}"
+  },
+  "dialog.read": {
+    "en": "Issue text for review or manual handoff:",
+    "fa": "متن این تیکت برای بررسی یا تحویل دستی:"
   },
   "dialog.selectCopy": {
     "en": "Text selected. Press Ctrl+C to copy.",
@@ -355,465 +1079,305 @@
     "en": "Work handoff sheet",
     "fa": "برگهٔ تحویل کار"
   },
-  "dialog.manual": {
-    "en": "Copy this text into the agent application, not a shell prompt.",
-    "fa": "متن را در خودِ برنامهٔ ایجنت (نه خط فرمان شل) بچسبانید."
-  },
-  "dialog.read": {
-    "en": "Issue text for review or manual handoff:",
-    "fa": "متن این تیکت برای بررسی یا تحویل دستی:"
-  },
-  "dialog.parent": {
-    "en": "Parent issue: {name}",
-    "fa": "کار اصلی: {name}"
-  },
-  "dialog.output": {
-    "en": "Recent Herdr output",
-    "fa": "خروجی اخیر Herdr"
-  },
-  "dialog.loading": {
-    "en": "Reading…",
-    "fa": "در حال خواندن…"
-  },
-  "dialog.empty": {
-    "en": "No output yet.",
-    "fa": "خروجی خالی است."
+  "dialog.text": {
+    "en": "Work sheet or terminal output",
+    "fa": "متن برگهٔ کار یا خروجی ترمینال"
   },
   "dialog.unavailable": {
     "en": "Output unavailable.",
     "fa": "خروجی در دسترس نیست."
   },
-  "state.backlog": {
-    "en": "Backlog",
-    "fa": "در صف برنامه‌ریزی"
+  "discovery.adapterKnown": {
+    "en": "Suggested adapter: {adapter}",
+    "fa": "آداپتور پیشنهادی: {adapter}"
   },
-  "state.todo": {
+  "discovery.adapterUnknown": {
+    "en": "Kind “{kind}” is not recognized; it enrols with the process adapter.",
+    "fa": "نوع «{kind}» شناخته‌شده نیست؛ با آداپتور process ثبت می‌شود."
+  },
+  "discovery.bound": {
+    "en": "Linked to {name}",
+    "fa": "متصل به {name}"
+  },
+  "discovery.broken.ambiguous": {
+    "en": "Multiple targets named {target} were found",
+    "fa": "چند هدف با نام {target} پیدا شد"
+  },
+  "discovery.broken.missing": {
+    "en": "Target not found in session {session}",
+    "fa": "هدف در نشست {session} پیدا نشد"
+  },
+  "discovery.broken.session_stopped": {
+    "en": "Session {session} is not running",
+    "fa": "نشست {session} خاموش است"
+  },
+  "discovery.broken.session_unknown": {
+    "en": "Session {session} is unknown",
+    "fa": "نشست {session} شناخته نشده است"
+  },
+  "discovery.brokenTitle": {
+    "en": "Bindings that need attention",
+    "fa": "اتصال‌هایی که به رسیدگی نیاز دارند"
+  },
+  "discovery.cardBroken": {
+    "en": "Broken bindings",
+    "fa": "اتصال‌های شکسته"
+  },
+  "discovery.cardUnbound": {
+    "en": "Detected, not enrolled",
+    "fa": "شناسایی‌شده، ثبت‌نشده"
+  },
+  "discovery.colAction": {
+    "en": "Action",
+    "fa": "اقدام"
+  },
+  "discovery.colBinding": {
+    "en": "Binding",
+    "fa": "اتصال"
+  },
+  "discovery.colKind": {
+    "en": "Kind / adapter",
+    "fa": "نوع / آداپتور"
+  },
+  "discovery.colReadiness": {
+    "en": "Readiness",
+    "fa": "آمادگی"
+  },
+  "discovery.colSession": {
+    "en": "Session",
+    "fa": "نشست"
+  },
+  "discovery.colTarget": {
+    "en": "Target",
+    "fa": "هدف"
+  },
+  "discovery.confirmEnroll": {
+    "en": "Register “{target}” from session {session} as a linked member in Paperclip?",
+    "fa": "ایجنت «{target}» از نشست {session} به‌عنوان عضو متصل در Paperclip ثبت شود؟"
+  },
+  "discovery.confirmMigrate": {
+    "en": "Replace the legacy mapping for “{member}” with an explicit link to {session} · {target} ({kind}) and the desk worker? The .env map stays untouched for other members.",
+    "fa": "نگاشت قدیمی عضو «{member}» با اتصال صریح به {session} · {target} ({kind}) و worker داشبورد جایگزین شود؟ نقشهٔ .env برای سایر اعضا دست‌نخورده می‌ماند."
+  },
+  "discovery.demo": {
+    "en": "Demo data; live discovery is off.",
+    "fa": "دادهٔ نمایشی؛ کشف زنده غیرفعال است."
+  },
+  "discovery.empty": {
+    "en": "No running session with a detected agent was found.",
+    "fa": "هیچ نشست زنده‌ای با ایجنت شناسایی‌شده پیدا نشد."
+  },
+  "discovery.enroll": {
+    "en": "Quick enroll",
+    "fa": "ثبت سریع"
+  },
+  "discovery.enrolling": {
+    "en": "Registering {name}…",
+    "fa": "در حال ثبت {name}…"
+  },
+  "discovery.error": {
+    "en": "Live discovery is unavailable: {reason}",
+    "fa": "کشف زنده در دسترس نیست: {reason}"
+  },
+  "discovery.hint": {
+    "en": "Read-only: live Herdr sessions and their detected agents are compared with Paperclip members. Nothing is enrolled without an explicit click and no prompt is sent.",
+    "fa": "فقط‌خواندنی: نشست‌های زندهٔ Herdr و ایجنت‌های شناسایی‌شدهٔ آن‌ها با اعضای Paperclip مقایسه می‌شوند. هیچ عضوی بدون ثبت صریح ساخته نمی‌شود و هیچ پرامپتی فرستاده نمی‌شود."
+  },
+  "discovery.kicker": {
+    "en": "Herdr live discovery",
+    "fa": "کشف زندهٔ Herdr"
+  },
+  "discovery.legacy.ambiguous": {
+    "en": "Ambiguous target",
+    "fa": "چند هدف هم‌نام"
+  },
+  "discovery.legacy.matched": {
+    "en": "Matched",
+    "fa": "یافت شد"
+  },
+  "discovery.legacy.missing": {
+    "en": "Target missing",
+    "fa": "هدف پیدا نشد"
+  },
+  "discovery.legacy.no_member": {
+    "en": "No matching member",
+    "fa": "عضو متناظر نیست"
+  },
+  "discovery.legacy.ready": {
     "en": "Ready",
-    "fa": "آمادهٔ اجرا"
+    "fa": "آماده"
   },
-  "state.in_progress": {
-    "en": "In progress",
-    "fa": "در حال انجام"
+  "discovery.legacyBridge": {
+    "en": "Legacy bridge",
+    "fa": "پل قدیمی"
   },
-  "state.in_review": {
-    "en": "In review",
-    "fa": "در بازبینی"
+  "discovery.legacyBridgeHint": {
+    "en": "Read-only HERDR_AGENT_MAP member. Migrate it from the discovery panel above to enable automated handoff.",
+    "fa": "عضو فقط‌خواندنی HERDR_AGENT_MAP. برای فعال‌کردن تحویل خودکار، آن را از پنل کشف بالا مهاجرت دهید."
   },
-  "state.blocked": {
-    "en": "Blocked",
-    "fa": "متوقف"
+  "discovery.legacyHint": {
+    "en": "These members can only read terminal output. Use “Quick enroll” to create a fresh linked member for automated handoff; the legacy map is never rewritten automatically.",
+    "fa": "این اعضا فقط خروجی ترمینال را می‌خوانند. برای تحویل خودکار، از دکمهٔ «ثبت سریع» یک عضو متصل تازه بسازید؛ نقشهٔ قدیمی خودکار تغییر نمی‌کند."
   },
-  "state.done": {
-    "en": "Done",
-    "fa": "پایان‌یافته"
+  "discovery.legacyTitle": {
+    "en": "Legacy HERDR_AGENT_MAP (read-only)",
+    "fa": "نقشهٔ قدیمی HERDR_AGENT_MAP (فقط‌خواندنی)"
   },
-  "state.cancelled": {
-    "en": "Cancelled",
-    "fa": "لغو"
+  "discovery.migrate": {
+    "en": "Migrate to linked worker",
+    "fa": "مهاجرت به worker متصل"
   },
-  "state.idle": {
-    "en": "Idle",
-    "fa": "آزاد"
+  "discovery.migrated": {
+    "en": "Migrated {name} to an explicit Herdr link.",
+    "fa": "عضو {name} به اتصال صریح Herdr مهاجرت کرد."
   },
-  "state.active": {
-    "en": "Active",
-    "fa": "فعال"
+  "discovery.migrating": {
+    "en": "Migrating {name}…",
+    "fa": "در حال مهاجرت {name}…"
   },
-  "state.running": {
-    "en": "Running",
-    "fa": "در حال اجرا"
+  "discovery.migrationNote": {
+    "en": "Migration only runs after confirmation and changes the adapter to the desk worker; nothing is rewritten silently.",
+    "fa": "مهاجرت فقط پس از تأیید انجام می‌شود و آداپتور را به worker داشبورد تغییر می‌دهد؛ هیچ چیز خاموش بازنویسی نمی‌شود."
   },
-  "state.working": {
-    "en": "Working",
+  "discovery.overviewAction": {
+    "en": "Review in Agents",
+    "fa": "بررسی در ایجنت‌ها"
+  },
+  "discovery.overviewNotice": {
+    "en": "{unbound} detected agent(s) not enrolled and {broken} broken binding(s) need attention.",
+    "fa": "{unbound} ایجنت شناسایی‌شده ثبت‌نشده و {broken} اتصال شکسته در انتظار بررسی است."
+  },
+  "discovery.paperclipOffline": {
+    "en": "Paperclip is offline; discovery is shown without roster reconciliation.",
+    "fa": "Paperclip در دسترس نیست؛ فهرست کشف بدون تطبیق اعضا نمایش داده می‌شود."
+  },
+  "discovery.readiness.blocked": {
+    "en": "Blocked (dialog)",
+    "fa": "مسدود (دیالوگ تأیید)"
+  },
+  "discovery.readiness.busy": {
+    "en": "Busy",
     "fa": "مشغول"
   },
-  "state.pending_approval": {
-    "en": "Pending approval",
-    "fa": "منتظر تأیید"
+  "discovery.readiness.onboarding": {
+    "en": "Onboarding / sign-in",
+    "fa": "در حال ورود/راه‌اندازی"
   },
-  "state.paused": {
-    "en": "Paused",
-    "fa": "مکث"
+  "discovery.readiness.ready": {
+    "en": "Ready",
+    "fa": "آماده"
   },
-  "state.terminated": {
-    "en": "Terminated",
-    "fa": "خاتمه‌یافته"
-  },
-  "state.error": {
-    "en": "Run error",
-    "fa": "خطای اجرا"
-  },
-  "state.unknown": {
+  "discovery.readiness.unknown": {
     "en": "Unknown",
     "fa": "نامشخص"
   },
-  "msg.offline": {
-    "en": "Paperclip is not ready. Check the npm start terminal.",
-    "fa": "Paperclip آماده نیست؛ پنجرهٔ npm start را بررسی کنید."
+  "discovery.refresh": {
+    "en": "Discover again",
+    "fa": "کشف دوباره"
   },
-  "msg.readOnly": {
-    "en": "Read-only view. To manage work, open the local dashboard on its host computer.",
-    "fa": "حالت فقط‌خواندنی. برای مدیریت، داشبورد را روی رایانهٔ میزبان با آدرس محلی باز کنید."
+  "discovery.refreshing": {
+    "en": "Discovering…",
+    "fa": "در حال کشف…"
   },
-  "msg.firstMember": {
-    "en": "Register your first member under Agent team.",
-    "fa": "اولین عضو را در «تیم ایجنت‌ها» ثبت کنید."
+  "discovery.sessionError": {
+    "en": "Session {session} error: {reason}",
+    "fa": "خطای نشست {session}: {reason}"
   },
-  "msg.parentGone": {
-    "en": "That issue is no longer open. Check the selected parent.",
-    "fa": "کار انتخابی دیگر در فهرست باز نیست. کار اصلی را دوباره بررسی کنید."
+  "discovery.stalled.blocked": {
+    "en": "The pane is blocked by a permission or confirmation dialog. Answer it in the terminal; the desk never approves dialogs.",
+    "fa": "پنجره با دیالوگ مجوز یا تأیید مسدود است. آن را در ترمینال پاسخ دهید؛ داشبورد هرگز دیالوگ را تأیید نمی‌کند."
   },
-  "msg.maxSteps": {
-    "en": "A plan can have up to 20 subtasks.",
-    "fa": "حداکثر ۲۰ زیرکار در هر طرح."
+  "discovery.stalled.marker_missing": {
+    "en": "The agent never printed the PAPERCLIP_DONE_<run> completion marker. Inspect the terminal before retrying; the task stays open.",
+    "fa": "ایجنت هرگز نشانگر پایان PAPERCLIP_DONE_<run> را چاپ نکرد. پیش از تلاش دوباره ترمینال را بررسی کنید؛ کار باز می‌ماند."
   },
-  "msg.needParent": {
-    "en": "Enter a parent title or select an existing issue first.",
-    "fa": "ابتدا عنوان کار اصلی را بنویسید یا یک کار موجود را انتخاب کنید."
+  "discovery.stalled.onboarding": {
+    "en": "The agent is still on its sign-in or onboarding screen. Finish it in the terminal before releasing work.",
+    "fa": "ایجنت هنوز در صفحهٔ ورود یا راه‌اندازی است. پیش از آزادسازی کار، آن را در ترمینال تمام کنید."
   },
-  "msg.templateFull": {
-    "en": "Not enough room for three more subtasks.",
-    "fa": "برای الگوی سه‌مرحله‌ای جا نیست."
+  "discovery.stalled.target_missing": {
+    "en": "The bound session or terminal is gone. Use Quick enroll to register a fresh linked member.",
+    "fa": "نشست یا ترمینال متصل از بین رفته است. با «ثبت سریع» یک عضو متصل تازه ثبت کنید."
   },
-  "template.define": {
-    "en": "Define requirements and acceptance criteria",
-    "fa": "تعریف نیاز و معیار پذیرش"
+  "discovery.stalled.unknown": {
+    "en": "Prompt outcome unknown. Inspect the terminal before retrying.",
+    "fa": "نتیجهٔ پرامپت نامشخص است. پیش از تلاش دوباره ترمینال را بررسی کنید."
   },
-  "template.build": {
-    "en": "Implement the change",
-    "fa": "پیاده‌سازی تغییر"
+  "discovery.stalled.unknown_kind": {
+    "en": "Herdr has no known detection rule for kind “{kind}”; it may report agent_prompt_stalled, and the worker then waits for the PAPERCLIP_DONE_<run> marker.",
+    "fa": "Herdr برای نوع «{kind}» قاعدهٔ تشخیص شناخته‌شده‌ای ندارد؛ ممکن است agent_prompt_stalled گزارش کند و worker در آن صورت منتظر نشانگر PAPERCLIP_DONE_<run> می‌ماند."
   },
-  "template.test": {
-    "en": "Test and report the result",
-    "fa": "آزمون و گزارش نتیجه"
+  "discovery.stamp": {
+    "en": "Last discovered: {time}",
+    "fa": "آخرین کشف: {time}"
   },
-  "msg.template": {
-    "en": "Edit these suggested titles and choose an owner for each row.",
-    "fa": "این یک الگوی قابل ویرایش است. عنوان‌ها را متناسب با کار تغییر دهید و مسئول هر ردیف را انتخاب کنید."
+  "discovery.summary": {
+    "en": "{targets} detected · {ready} ready · {unbound} unbound · {broken} broken binding(s)",
+    "fa": "{targets} شناسایی‌شده · {ready} آماده · {unbound} ثبت‌نشده · {broken} اتصال شکسته"
   },
-  "msg.saving": {
-    "en": "Saving to Paperclip…",
-    "fa": "در حال ثبت در Paperclip…"
+  "discovery.title": {
+    "en": "Detected agents and binding status",
+    "fa": "ایجنت‌های شناسایی‌شده و وضعیت اتصال"
   },
-  "msg.saved": {
-    "en": "Saved {id} and its subtasks ({count}) in Paperclip. Nothing has been started.",
-    "fa": "کار اصلی {id} و {count} زیرکار در Paperclip ثبت شدند. هنوز هیچ کاری اجرا نشده است."
-  },
-  "msg.viewWork": {
-    "en": "View work →",
-    "fa": "دیدن کارها ←"
-  },
-  "msg.retryHelp": {
-    "en": "Retry continues this exact request. Check saved issues before changing the plan.",
-    "fa": "تلاش مجدد همین درخواست را ادامه می‌دهد. پیش از تغییر طرح، کارهای ثبت‌شده را بررسی کنید."
-  },
-  "msg.retry": {
-    "en": "Retry this plan",
-    "fa": "تلاش مجدد همین طرح"
-  },
-  "msg.unlockConfirm": {
-    "en": "Some rows may already be saved. Have you checked them before starting a new request?",
-    "fa": "ممکن است بعضی ردیف‌ها ثبت شده باشند. قبل از ارسال یک طرح جدید، آن‌ها را بررسی کرده‌اید؟"
-  },
-  "msg.unlocked": {
-    "en": "Form unlocked. To continue a saved issue, select it as the parent.",
-    "fa": "فرم آزاد شد. برای ادامهٔ یک کار ثبت‌شده، آن را به عنوان کار اصلی انتخاب کنید."
-  },
-  "team.manualHint": {
-    "en": "Open the agent (e.g. Freebuff) and paste its work sheet there. The desk sends no keystrokes.",
-    "fa": "برنامهٔ ایجنت، مثلاً Freebuff، را باز کنید و برگهٔ کار را آنجا بچسبانید. میز کار هیچ کلیدی به پنجره نمی‌فرستد."
-  },
-  "team.linkedHint": {
-    "en": "Open herdr in a project terminal. Inside its pane start the agent (agy for Antigravity). Select the server session, then the agent in that session.",
-    "fa": "در ترمینال پروژه herdr را باز کنید؛ داخل پنجرهٔ آن ایجنت را اجرا کنید (برای Antigravity: دستور agy). اول نشست سرور و بعد ایجنت همان نشست را انتخاب کنید."
-  },
-  "team.shortManual": {
-    "en": "Manual handoff",
-    "fa": "تحویل دستی"
-  },
-  "team.scanning": {
-    "en": "Reading live sessions…",
-    "fa": "در حال خواندن نشست‌ها…"
-  },
-  "team.match": {
-    "en": "Choose the detected agent in {session}.",
-    "fa": "ایجنت شناسایی‌شده در نشست {session} را انتخاب کنید."
-  },
-  "team.noDetected": {
-    "en": "Session {session} is running, but no bindable coding agent was found. Start agy inside its Herdr pane, complete sign-in, then check: herdr --session {session} agent list. An ordinary shell is not an agent.",
-    "fa": "نشست {session} روشن است، اما ایجنت قابل اتصال پیدا نشد. داخل پنجرهٔ همان Herdr دستور agy را اجرا کنید، ورود را کامل کنید و بعد herdr --session {session} agent list را بررسی کنید. شل خالی ایجنت نیست."
-  },
-  "team.pickAgain": {
-    "en": "Select the live session again.",
-    "fa": "نشست زنده را دوباره انتخاب کنید."
-  },
-  "team.saving": {
-    "en": "Registering member…",
-    "fa": "در حال ثبت عضو…"
-  },
-  "team.exists": {
-    "en": "{name} is already a member of this company.",
-    "fa": "{name} از قبل عضو همین شرکت است."
-  },
-  "team.saved": {
-    "en": "Registered {name} in Paperclip.",
-    "fa": "{name} در Paperclip ثبت شد."
-  },
-  "team.approveHint": {
-    "en": "Review the hire under Paperclip → Approvals before assigning work.",
-    "fa": "در Paperclip، بخش Approvals، استخدام را بررسی کنید؛ سپس می‌توانید کار واگذار کنید."
-  },
-  "team.readyHint": {
-    "en": "You can assign work once the member is ready.",
-    "fa": "وقتی وضعیت عضو فعال یا آزاد شد، در میز تقسیم کار قابل انتخاب است."
-  },
-  "team.empty": {
-    "en": "No members yet. Registered agents and their status will appear here.",
-    "fa": "هنوز عضوی در دسترس نیست. بعد از ثبت، نام و وضعیت تأیید اینجا نمایش داده می‌شود."
-  },
-  "team.awaiting": {
-    "en": "Awaiting a hiring decision in Paperclip → Approvals.",
-    "fa": "در انتظار تأیید استخدام در Paperclip ← Approvals"
-  },
-  "team.memberWork": {
-    "en": "Member’s work",
-    "fa": "کارهای این عضو"
-  },
-  "team.approvals": {
-    "en": "Review hire",
-    "fa": "تأیید استخدام"
-  },
-  "team.board": {
-    "en": "Member in Paperclip",
-    "fa": "عضو در Paperclip"
-  },
-  "team.wake": {
-    "en": "Wake agent",
-    "fa": "بیدارباش"
-  },
-  "team.confirmWake": {
-    "en": "Request a Paperclip run for {name}?",
-    "fa": "برای {name} در Paperclip درخواست اجرا ارسال شود؟"
-  },
-  "team.woke": {
-    "en": "Wake request sent to Paperclip.",
-    "fa": "درخواست بیدارباش به Paperclip ارسال شد."
-  },
-  "team.output": {
-    "en": "Herdr output",
-    "fa": "خروجی Herdr"
-  },
-  "work.confirmReview": {
-    "en": "Is this manual task ready for review?",
-    "fa": "این کار دستی آمادهٔ بازبینی است؟"
-  },
-  "work.confirmManual": {
-    "en": "Start this task manually? Nothing will be sent to a terminal.",
-    "fa": "این کار را دستی شروع می‌کنید؟ متنی به ترمینال ارسال نمی‌شود."
-  },
-  "work.confirmRelease": {
-    "en": "Move this issue from Backlog to Todo? Paperclip may run the assigned agent.",
-    "fa": "این کار از Backlog وارد Todo شود؟ Paperclip ممکن است ایجنت مسئول را اجرا کند."
-  },
-  "work.reviewed": {
-    "en": "Human review requested. Open “Review in Paperclip” to check the result.",
-    "fa": "درخواست بازبینی انسانی روی تیکت ثبت شد. از «بازبینی در Paperclip» نتیجه را بررسی کنید."
-  },
-  "work.started": {
-    "en": "Manual work started. Copy the work sheet.",
-    "fa": "کار دستی شروع شد؛ برگهٔ کار را کپی کنید."
-  },
-  "work.released": {
-    "en": "Queued for the assigned agent. Check the actual status in Paperclip.",
-    "fa": "کار به صف اجرای مسئول رفت. وضعیت واقعی را در Paperclip پیگیری کنید."
-  },
-  "msg.network": {
-    "en": "Cannot read the dashboard response. Check the connection and try again.",
-    "fa": "پاسخ داشبورد خوانده نشد. اتصال را بررسی و دوباره تلاش کنید."
-  },
-  "err.local": {
-    "en": "Open the dashboard at its local address.",
-    "fa": "از آدرس محلی داشبورد استفاده کنید."
-  },
-  "err.localTargets": {
-    "en": "Session discovery is available only on the host computer.",
-    "fa": "فهرست نشست‌ها فقط روی همین رایانه در دسترس است."
-  },
-  "err.origin": {
-    "en": "Cross-origin action denied.",
-    "fa": "درخواست تغییر از مبدأ دیگر مجاز نیست."
-  },
-  "err.localWrite": {
-    "en": "To make changes, open the dashboard locally on the host computer.",
-    "fa": "برای تغییرات، داشبورد را با آدرس محلی روی رایانهٔ میزبان باز کنید."
-  },
-  "err.companyChanged": {
-    "en": "Company selection changed. Refresh the page.",
-    "fa": "شرکت عوض شده است؛ صفحه را تازه کنید."
-  },
-  "err.localHire": {
-    "en": "Local hiring requires Paperclip on this computer with the same file paths.",
-    "fa": "ثبت ایجنت محلی به Paperclip روی همین رایانه و همان مسیر فایل‌ها نیاز دارد."
-  },
-  "err.notFound": {
-    "en": "Not found.",
-    "fa": "پیدا نشد."
-  },
-  "err.media": {
-    "en": "Expected an application/json request.",
-    "fa": "نوع درخواست باید application/json باشد."
-  },
-  "err.size": {
-    "en": "Request body is empty or too large.",
-    "fa": "بدنهٔ درخواست خالی یا بیش از حد بزرگ است."
-  },
-  "err.json": {
-    "en": "Invalid JSON.",
-    "fa": "JSON نامعتبر است."
-  },
-  "err.object": {
-    "en": "Expected a JSON object.",
-    "fa": "بدنه باید یک شیء JSON باشد."
+  "discovery.unbound": {
+    "en": "Not enrolled",
+    "fa": "ثبت‌نشده"
   },
   "err.agent": {
     "en": "Agent not found in this company.",
     "fa": "ایجنت در این شرکت پیدا نشد."
   },
-  "err.manualWake": {
-    "en": "Use the work sheet for a manual agent.",
-    "fa": "برای ایجنت دستی از کپی برگهٔ کار استفاده کنید."
+  "err.alreadyLinked": {
+    "en": "This member already has an explicit binding.",
+    "fa": "این عضو از قبل اتصال صریح دارد."
   },
-  "err.localOutput": {
-    "en": "Terminal output is available only on the host computer.",
-    "fa": "خروجی ترمینال فقط روی همین رایانه در دسترس است."
-  },
-  "err.outputArgs": {
-    "en": "Invalid output source or line count.",
-    "fa": "منبع خروجی یا تعداد خطوط نامعتبر است."
-  },
-  "err.target": {
-    "en": "Invalid Herdr target.",
-    "fa": "هدف Herdr معتبر نیست."
-  },
-  "err.manualOutput": {
-    "en": "This is a manual member. Read the output in its application.",
-    "fa": "این عضو دستی است؛ خروجی را در خود برنامه ببینید."
-  },
-  "err.outputMap": {
-    "en": "No unique Herdr target found. Set HERDR_AGENT_MAP for this member’s output.",
-    "fa": "هدف یکتایی در Herdr پیدا نشد. برای خروجی این عضو HERDR_AGENT_MAP را تنظیم کنید."
-  },
-  "err.health": {
-    "en": "Unexpected /api/health response. Check the Paperclip URL and port.",
-    "fa": "پاسخ /api/health غیرمنتظره بود. آدرس و پورت Paperclip را بررسی کنید."
-  },
-  "err.unknownCompany": {
-    "en": "Unknown PAPERCLIP_COMPANY_ID. Clear or correct it in dashboard/.env and restart the dashboard.",
-    "fa": "شناسهٔ PAPERCLIP_COMPANY_ID شناخته نشد. آن را در dashboard/.env اصلاح یا خالی کنید و داشبورد را دوباره اجرا کنید."
-  },
-  "err.companyList": {
-    "en": "Expected a company list from Paperclip.",
-    "fa": "پاسخ Paperclip فهرست شرکت‌ها نبود."
-  },
-  "err.createCompany": {
-    "en": "Create a company in Paperclip ({url}); the dashboard will retry automatically.",
-    "fa": "در Paperclip ({url}) یک شرکت بسازید؛ داشبورد خودکار دوباره بررسی می‌کند."
-  },
-  "err.chooseCompany": {
-    "en": "Multiple companies. Choose an id from /api/companies, set PAPERCLIP_COMPANY_ID in dashboard/.env and restart the dashboard.",
-    "fa": "چند شرکت پیدا شد. شناسهٔ شرکت را از /api/companies بردارید، در dashboard/.env برای PAPERCLIP_COMPANY_ID بگذارید و داشبورد را دوباره اجرا کنید."
-  },
-  "err.companyId": {
-    "en": "Paperclip returned a company without an id.",
-    "fa": "شرکتی بدون شناسه از Paperclip دریافت شد."
-  },
-  "err.list": {
-    "en": "Expected a list from the Paperclip API.",
-    "fa": "پاسخ Paperclip یک فهرست معتبر نیست."
-  },
-  "err.connection": {
-    "en": "Paperclip connection: {state}. Check PAPERCLIP_API_URL and the npm start terminal.",
-    "fa": "وضعیت اتصال Paperclip: {state}. آدرس PAPERCLIP_API_URL و پنجرهٔ npm start را بررسی کنید."
-  },
-  "err.refused": {
-    "en": "refused",
-    "fa": "اتصال رد شد"
-  },
-  "err.timeout": {
-    "en": "timeout",
-    "fa": "پایان مهلت اتصال"
-  },
-  "err.url": {
-    "en": "PAPERCLIP_API_URL must be an HTTP(S) base URL without credentials, query or fragment.",
-    "fa": "PAPERCLIP_API_URL باید آدرس پایهٔ HTTP یا HTTPS بدون اطلاعات ورود، پارامتر یا قطعهٔ نشانی باشد."
+  "err.assignee": {
+    "en": "A subtask owner is not an active, approved member of this company.",
+    "fa": "مسئول یکی از زیرکارها فعال یا تأییدشدهٔ همین شرکت نیست."
   },
   "err.auth": {
     "en": "Paperclip HTTP {status}: check PAPERCLIP_API_KEY and its permissions.",
     "fa": "خطای HTTP {status} در Paperclip: مجوزها و PAPERCLIP_API_KEY را بررسی کنید."
   },
-  "err.http": {
-    "en": "Paperclip returned HTTP {status} for {path}.",
-    "fa": "Paperclip برای {path} خطای HTTP {status} داد."
+  "err.checkFailed": {
+    "en": "Readiness check failed for a local reason. Check Herdr and the member binding.",
+    "fa": "بررسی آمادگی به دلیل محلی ناموفق بود. Herdr و اتصال عضو را بررسی کنید."
   },
-  "err.unreachable": {
-    "en": "Cannot reach Paperclip. Check PAPERCLIP_API_URL and the npm start terminal.",
-    "fa": "اتصال به Paperclip برقرار نشد. PAPERCLIP_API_URL و پنجرهٔ npm start را بررسی کنید."
+  "err.chooseCompany": {
+    "en": "Multiple companies. Choose an id from /api/companies, set PAPERCLIP_COMPANY_ID in dashboard/.env and restart the dashboard.",
+    "fa": "چند شرکت پیدا شد. شناسهٔ شرکت را از /api/companies بردارید، در dashboard/.env برای PAPERCLIP_COMPANY_ID بگذارید و داشبورد را دوباره اجرا کنید."
   },
-  "err.upstreamJson": {
-    "en": "Expected JSON from Paperclip. Check PAPERCLIP_API_URL (base URL without /api).",
-    "fa": "پاسخ Paperclip از نوع JSON نبود. PAPERCLIP_API_URL باید آدرس پایه و بدون /api باشد."
+  "err.closed": {
+    "en": "The parent issue is closed. Choose an open issue.",
+    "fa": "کار اصلی بسته شده است؛ یک کار باز را انتخاب کنید."
   },
-  "err.pendingReview": {
-    "en": "Review request is not pending. Check the issue in Paperclip.",
-    "fa": "درخواست بازبینی در وضعیت انتظار نیست. تیکت را در Paperclip بررسی کنید."
+  "err.companyChanged": {
+    "en": "Company selection changed. Refresh the page.",
+    "fa": "شرکت عوض شده است؛ صفحه را تازه کنید."
   },
-  "err.reviewStatus": {
-    "en": "Review transition not confirmed. Check the issue in Paperclip.",
-    "fa": "تغییر وضعیت بازبینی تأیید نشد. تیکت را در Paperclip بررسی کنید."
+  "err.companyId": {
+    "en": "Paperclip returned a company without an id.",
+    "fa": "شرکتی بدون شناسه از Paperclip دریافت شد."
   },
-  "err.herdrMissing": {
-    "en": "Herdr was not found by the dashboard. Check herdr --version in a new terminal, then restart the desk. Windows: Get-Command herdr.exe. Manual handoff needs no Herdr.",
-    "fa": "داشبورد برنامهٔ Herdr را پیدا نکرد. در یک ترمینال تازه herdr --version و در ویندوز Get-Command herdr.exe را بررسی کنید، سپس میز را دوباره باز کنید. تحویل دستی به Herdr نیاز ندارد."
+  "err.companyList": {
+    "en": "Expected a company list from Paperclip.",
+    "fa": "پاسخ Paperclip فهرست شرکت‌ها نبود."
   },
-  "err.herdrJson": {
-    "en": "Herdr did not return an API result. Check herdr --version and the selected session’s status.",
-    "fa": "پاسخ API مورد انتظار از Herdr دریافت نشد. herdr --version و وضعیت نشست انتخابی را بررسی کنید."
+  "err.confirmRequired": {
+    "en": "Confirmation before a status change cannot be disabled.",
+    "fa": "تأیید پیش از تغییر وضعیت را نمی‌توان خاموش کرد."
   },
-  "err.herdrList": {
-    "en": "Unexpected agent list. Check the selected session’s herdr agent list output; result.agents must be an array.",
-    "fa": "قالب فهرست ایجنت‌ها شناخته نشد. در همان نشست، پاسخ herdr agent list را بررسی کنید؛ result.agents باید آرایه باشد."
+  "err.connection": {
+    "en": "Paperclip connection: {state}. Check PAPERCLIP_API_URL and the npm start terminal.",
+    "fa": "وضعیت اتصال Paperclip: {state}. آدرس PAPERCLIP_API_URL و پنجرهٔ npm start را بررسی کنید."
   },
-  "err.herdrBinding": {
-    "en": "The Herdr session no longer matches the registered binding.",
-    "fa": "نشست Herdr دیگر با اتصال ثبت‌شده مطابقت ندارد."
+  "err.createCompany": {
+    "en": "Create a company in Paperclip ({url}); the dashboard will retry automatically.",
+    "fa": "در Paperclip ({url}) یک شرکت بسازید؛ داشبورد خودکار دوباره بررسی می‌کند."
   },
-  "err.fields": {
-    "en": "Unknown field or invalid input.",
-    "fa": "فیلد ناشناخته یا ورودی نامعتبر است."
-  },
-  "err.fieldText": {
-    "en": "“{field}” must be valid text of at most {limit} characters.",
-    "fa": "«{field}» باید متن معتبر تا {limit} نویسه باشد."
-  },
-  "err.unicode": {
-    "en": "Text must be valid Unicode.",
-    "fa": "متن ورودی یونیکد معتبر نیست."
-  },
-  "err.roster": {
-    "en": "Paperclip returned an invalid agent roster.",
-    "fa": "پاسخ فهرست ایجنت‌ها از Paperclip معتبر نیست."
-  },
-  "err.handoff": {
-    "en": "Choose a live session or manual handoff.",
-    "fa": "یک نشست زنده انتخاب کنید یا تحویل دستی را بزنید."
-  },
-  "err.reselect": {
-    "en": "Select the Herdr session again.",
-    "fa": "نشست Herdr را دوباره از فهرست انتخاب کنید."
-  },
-  "err.oldBinding": {
-    "en": "The existing binding points to another session and was not changed. Check the member in Paperclip.",
-    "fa": "اتصال قبلی به نشست دیگری تعلق دارد و تغییر نکرد. تنظیم عضو را در Paperclip بررسی کنید."
+  "err.createIssue": {
+    "en": "Issue creation not confirmed.",
+    "fa": "پاسخ ثبت کار نامشخص است."
   },
   "err.duplicateName": {
     "en": "Name already registered; the existing member was not changed. Choose another name.",
@@ -823,89 +1387,393 @@
     "en": "This Herdr agent is already linked to a company member.",
     "fa": "این ایجنت Herdr از قبل به یک عضو شرکت وصل است."
   },
-  "err.staleTarget": {
-    "en": "No unique matching live session. Refresh the Herdr list.",
-    "fa": "نشست یکتا و زنده پیدا نشد. فهرست Herdr را تازه کنید."
+  "err.endpoint": {
+    "en": "Enter an http(s) endpoint without credentials, query or fragment.",
+    "fa": "نشانی http یا https بدون اطلاعات ورود، پارامتر یا قطعهٔ نشانی وارد کنید."
   },
-  "err.hire": {
-    "en": "Hire not confirmed. Check the roster and Approvals in Paperclip.",
-    "fa": "پاسخ استخدام نامشخص است. فهرست ایجنت‌ها و Approvals را بررسی کنید."
+  "err.fieldText": {
+    "en": "“{field}” must be valid text of at most {limit} characters.",
+    "fa": "«{field}» باید متن معتبر تا {limit} نویسه باشد."
   },
-  "err.otherCompany": {
-    "en": "The issue does not belong to the selected company.",
-    "fa": "این کار متعلق به شرکت انتخاب‌شده نیست."
+  "err.fields": {
+    "en": "Unknown field or invalid input.",
+    "fa": "فیلد ناشناخته یا ورودی نامعتبر است."
   },
-  "err.planId": {
-    "en": "Invalid plan request ID.",
-    "fa": "شناسهٔ ثبت طرح نامعتبر است."
+  "err.handoff": {
+    "en": "Choose a live session or manual handoff.",
+    "fa": "یک نشست زنده انتخاب کنید یا تحویل دستی را بزنید."
   },
-  "err.stepCount": {
-    "en": "Enter between 1 and 20 subtasks per plan.",
-    "fa": "برای هر طرح بین ۱ تا ۲۰ زیرکار وارد کنید."
+  "err.health": {
+    "en": "Unexpected /api/health response. Check the Paperclip URL and port.",
+    "fa": "پاسخ /api/health غیرمنتظره بود. آدرس و پورت Paperclip را بررسی کنید."
   },
-  "err.assignee": {
-    "en": "A subtask owner is not an active, approved member of this company.",
-    "fa": "مسئول یکی از زیرکارها فعال یا تأییدشدهٔ همین شرکت نیست."
+  "err.herdrAccess": {
+    "en": "Cannot access the local Herdr session. Use the same OS account, Windows/WSL environment and elevation for both programs.",
+    "fa": "دسترسی به نشست محلی Herdr برقرار نشد. هر دو برنامه را با همان حساب، در همان محیط ویندوز یا WSL و با سطح دسترسی یکسان باز کنید."
   },
-  "err.createIssue": {
-    "en": "Issue creation not confirmed.",
-    "fa": "پاسخ ثبت کار نامشخص است."
-  },
-  "err.replay": {
-    "en": "This request was already used for a different issue. Check company work.",
-    "fa": "این درخواست قبلاً برای کار دیگری ثبت شده است. فهرست کارها را بررسی کنید."
-  },
-  "err.closed": {
-    "en": "The parent issue is closed. Choose an open issue.",
-    "fa": "کار اصلی بسته شده است؛ یک کار باز را انتخاب کنید."
-  },
-  "err.partial": {
-    "en": "Parent {id} is saved; {count} of {total} subtasks confirmed. Retry the same plan to avoid duplicates. {reason}",
-    "fa": "کار اصلی {id} ثبت است؛ ثبت {count} از {total} زیرکار تأیید شد. همین طرح را دوباره بفرستید؛ موارد ثبت‌شده تکرار نمی‌شوند. {reason}"
-  },
-  "err.ownerChanged": {
-    "en": "The owner changed or is unavailable. Refresh the list.",
-    "fa": "مسئول کار تغییر کرده یا در دسترس نیست. فهرست را تازه کنید."
-  },
-  "err.transition": {
-    "en": "This action is not allowed for the current status. Refresh the list.",
-    "fa": "این تغییر برای وضعیت فعلی کار مجاز نیست. فهرست را تازه کنید."
-  },
-  "err.targetNotReady": {
-    "en": "Herdr target {target} is not ready ({state}): it is still on an onboarding or sign-in screen. Finish that screen in its Herdr pane, then release the task again. The ticket was not changed.",
-    "fa": "هدف Herdr با نام {target} آماده نیست ({state}) و هنوز روی صفحهٔ onboarding یا ورود است. همان صفحه را در پنجرهٔ Herdr کامل کنید و بعد کار را دوباره ارسال کنید؛ تیکت تغییر نکرد."
+  "err.herdrBinding": {
+    "en": "The Herdr session no longer matches the registered binding.",
+    "fa": "نشست Herdr دیگر با اتصال ثبت‌شده مطابقت ندارد."
   },
   "err.herdrBlocked": {
     "en": "Herdr target {target} is waiting for an approval in its pane. Answer that permission, question or trust dialog in Herdr, then release the task again. No second prompt was sent and the task was left open, not marked reviewed or done.",
     "fa": "هدف Herdr با نام {target} در پنجرهٔ خود منتظر اجازه است. همان دیالوگ اجازه، سؤال یا اعتماد را در Herdr پاسخ دهید و بعد کار را دوباره ارسال کنید. پرامپت دومی فرستاده نشد و تیکت باز ماند؛ نه بازبینی‌شده و نه انجام‌شده ثبت نشد."
   },
+  "err.herdrExe": {
+    "en": "HERDR_DESK_EXE must name an existing absolute path to herdr (herdr.exe on Windows). Check the local install path.",
+    "fa": "مسیر HERDR_DESK_EXE باید مسیر کامل فایل موجود herdr باشد (در ویندوز herdr.exe). مسیر نصب محلی را بررسی کنید."
+  },
+  "err.herdrExit": {
+    "en": "Herdr exited with code {code}. Run herdr session list --json and the selected session’s agent list in the same terminal to see the local error.",
+    "fa": "Herdr با کد {code} خارج شد. در همان ترمینال herdr session list --json و سپس agent list نشست انتخابی را اجرا کنید تا خطای محلی را ببینید."
+  },
+  "err.herdrJson": {
+    "en": "Herdr did not return an API result. Check herdr --version and the selected session’s status.",
+    "fa": "پاسخ API مورد انتظار از Herdr دریافت نشد. herdr --version و وضعیت نشست انتخابی را بررسی کنید."
+  },
+  "err.herdrList": {
+    "en": "Unexpected agent list. Check the selected session’s herdr agent list output; result.agents must be an array.",
+    "fa": "قالب فهرست ایجنت‌ها شناخته نشد. در همان نشست، پاسخ herdr agent list را بررسی کنید؛ result.agents باید آرایه باشد."
+  },
+  "err.herdrMissing": {
+    "en": "Herdr was not found by the dashboard. Check herdr --version in a new terminal, then restart the desk. Windows: Get-Command herdr.exe. Manual handoff needs no Herdr.",
+    "fa": "داشبورد برنامهٔ Herdr را پیدا نکرد. در یک ترمینال تازه herdr --version و در ویندوز Get-Command herdr.exe را بررسی کنید، سپس میز را دوباره باز کنید. تحویل دستی به Herdr نیاز ندارد."
+  },
+  "err.herdrProtocol": {
+    "en": "The Herdr client and running server use different protocols. Check herdr status and the installed version. Save active work before updating or restarting anything.",
+    "fa": "نسخهٔ پروتکل CLI و سرور در حال اجرای Herdr یکسان نیست. herdr status و نسخه را بررسی کنید؛ قبل از به‌روزرسانی یا راه‌اندازی مجدد، کار باز را حفظ کنید."
+  },
+  "err.herdrStart": {
+    "en": "The Herdr executable could not start. Check herdr --version and the complete native installation, not just a copied .exe.",
+    "fa": "فایل اجرایی Herdr راه نیفتاد. herdr --version و نصب کامل نسخهٔ بومی را بررسی کنید؛ کپی کردن فقط فایل exe ممکن است کافی نباشد."
+  },
+  "err.herdrStopped": {
+    "en": "The CLI is installed, but no Herdr server is listening in the selected session. Open herdr in the project terminal, then rescan.",
+    "fa": "CLI نصب است، اما سرور نشست انتخاب‌شده در دسترس نیست. در ترمینال پروژه herdr را باز کنید؛ سپس دوباره نشست‌ها را پیدا کنید."
+  },
+  "err.herdrTimeout": {
+    "en": "The Herdr command timed out. Check herdr status in the selected session; this is not an empty agent list.",
+    "fa": "مهلت پاسخ Herdr تمام شد. herdr status را در همان نشست بررسی کنید؛ این خطا به معنی خالی بودن فهرست ایجنت‌ها نیست."
+  },
+  "err.herdrVersion": {
+    "en": "This Herdr CLI did not recognize the command. Check herdr --version and herdr session list --json in the terminal that starts the desk.",
+    "fa": "این نسخهٔ CLI دستور را نشناخت. در ترمینال راه‌انداز میز، herdr --version و herdr session list --json را بررسی کنید."
+  },
+  "err.hermesOutput": {
+    "en": "This native Hermes adapter has no linked Herdr terminal. Inspect its runs in Paperclip instead.",
+    "fa": "این آداپتور بومی Hermes به ترمینال Herdr وصل نیست. گزارش اجراهایش را در خود Paperclip ببینید."
+  },
+  "err.hire": {
+    "en": "Hire not confirmed. Check the roster and Approvals in Paperclip.",
+    "fa": "پاسخ استخدام نامشخص است. فهرست ایجنت‌ها و Approvals را بررسی کنید."
+  },
+  "err.http": {
+    "en": "Paperclip returned HTTP {status} for {path}.",
+    "fa": "Paperclip برای {path} خطای HTTP {status} داد."
+  },
+  "err.internal": {
+    "en": "The desk could not complete this request. Check the Paperclip service and try again.",
+    "fa": "میز کار نتوانست این درخواست را کامل کند. سرویس Paperclip را بررسی کنید و دوباره تلاش کنید."
+  },
+  "err.json": {
+    "en": "Invalid JSON.",
+    "fa": "JSON نامعتبر است."
+  },
+  "err.legacyChanged": {
+    "en": "The legacy map entry changed. Refresh discovery and try again.",
+    "fa": "ورودی نقشهٔ قدیمی تغییر کرده است. کشف را تازه کنید و دوباره تلاش کنید."
+  },
+  "err.list": {
+    "en": "Expected a list from the Paperclip API.",
+    "fa": "پاسخ Paperclip یک فهرست معتبر نیست."
+  },
+  "err.local": {
+    "en": "Open the dashboard at its local address.",
+    "fa": "از آدرس محلی داشبورد استفاده کنید."
+  },
+  "err.localHire": {
+    "en": "Local hiring requires Paperclip on this computer with the same file paths.",
+    "fa": "ثبت ایجنت محلی به Paperclip روی همین رایانه و همان مسیر فایل‌ها نیاز دارد."
+  },
+  "err.localOutput": {
+    "en": "Terminal output is available only on the host computer.",
+    "fa": "خروجی ترمینال فقط روی همین رایانه در دسترس است."
+  },
+  "err.localSettings": {
+    "en": "Settings, paths and diagnostics are available only on the host computer.",
+    "fa": "تنظیمات، مسیرها و عیب‌یابی فقط روی همین رایانه در دسترس است."
+  },
+  "err.localTargets": {
+    "en": "Session discovery is available only on the host computer.",
+    "fa": "فهرست نشست‌ها فقط روی همین رایانه در دسترس است."
+  },
+  "err.localWrite": {
+    "en": "To make changes, open the dashboard locally on the host computer.",
+    "fa": "برای تغییرات، داشبورد را با آدرس محلی روی رایانهٔ میزبان باز کنید."
+  },
+  "err.manualOutput": {
+    "en": "This is a manual member. Read the output in its application.",
+    "fa": "این عضو دستی است؛ خروجی را در خود برنامه ببینید."
+  },
+  "err.manualWake": {
+    "en": "Use the work sheet for a manual agent.",
+    "fa": "برای ایجنت دستی از کپی برگهٔ کار استفاده کنید."
+  },
+  "err.media": {
+    "en": "Expected an application/json request.",
+    "fa": "نوع درخواست باید application/json باشد."
+  },
+  "err.migrate": {
+    "en": "Paperclip did not confirm the migration.",
+    "fa": "Paperclip مهاجرت را تأیید نکرد."
+  },
+  "err.noBackup": {
+    "en": "There is no previous settings snapshot to restore.",
+    "fa": "نسخهٔ قبلی تنظیمات برای بازیابی وجود ندارد."
+  },
+  "err.noScheduler": {
+    "en": "Scheduled or automatic execution is not available in this local version.",
+    "fa": "اجرای زمان‌بندی‌شده یا خودکار در این نسخهٔ محلی در دسترس نیست."
+  },
+  "err.notFound": {
+    "en": "Not found.",
+    "fa": "پیدا نشد."
+  },
+  "err.notLegacy": {
+    "en": "This member has no legacy HERDR_AGENT_MAP entry to migrate.",
+    "fa": "این عضو ورودی قدیمی HERDR_AGENT_MAP برای مهاجرت ندارد."
+  },
+  "err.notReady": {
+    "en": "Paperclip has not admitted this member for execution. Check its lifecycle and configuration on the board.",
+    "fa": "Paperclip هنوز مجوز اجرای این عضو را نداده است. وضعیت آماده‌سازی و تنظیماتش را در تابلوی شرکت بررسی کنید."
+  },
+  "err.object": {
+    "en": "Expected a JSON object.",
+    "fa": "بدنه باید یک شیء JSON باشد."
+  },
+  "err.oldBinding": {
+    "en": "The existing binding points to another session and was not changed. Check the member in Paperclip.",
+    "fa": "اتصال قبلی به نشست دیگری تعلق دارد و تغییر نکرد. تنظیم عضو را در Paperclip بررسی کنید."
+  },
+  "err.origin": {
+    "en": "Cross-origin action denied.",
+    "fa": "درخواست تغییر از مبدأ دیگر مجاز نیست."
+  },
+  "err.otherCompany": {
+    "en": "The issue does not belong to the selected company.",
+    "fa": "این کار متعلق به شرکت انتخاب‌شده نیست."
+  },
+  "err.outputArgs": {
+    "en": "Invalid output source or line count.",
+    "fa": "منبع خروجی یا تعداد خطوط نامعتبر است."
+  },
+  "err.outputMap": {
+    "en": "No unique Herdr target found. Set HERDR_AGENT_MAP for this member’s output.",
+    "fa": "هدف یکتایی در Herdr پیدا نشد. برای خروجی این عضو HERDR_AGENT_MAP را تنظیم کنید."
+  },
+  "err.ownerChanged": {
+    "en": "The owner changed or is unavailable. Refresh the list.",
+    "fa": "مسئول کار تغییر کرده یا در دسترس نیست. فهرست را تازه کنید."
+  },
+  "err.partial": {
+    "en": "Parent {id} is saved; {count} of {total} subtasks confirmed. Retry the same plan to avoid duplicates. {reason}",
+    "fa": "کار اصلی {id} ثبت است؛ ثبت {count} از {total} زیرکار تأیید شد. همین طرح را دوباره بفرستید؛ موارد ثبت‌شده تکرار نمی‌شوند. {reason}"
+  },
+  "err.pathTaken": {
+    "en": "Another registered project already uses this folder path.",
+    "fa": "پروژهٔ ثبت‌شدهٔ دیگری از همین مسیر پوشه استفاده می‌کند."
+  },
+  "err.pendingReview": {
+    "en": "Review request is not pending. Check the issue in Paperclip.",
+    "fa": "درخواست بازبینی در وضعیت انتظار نیست. تیکت را در Paperclip بررسی کنید."
+  },
+  "err.pickFolder": {
+    "en": "The folder chooser is not available here. Enter the full path manually.",
+    "fa": "انتخاب پوشه در این محیط در دسترس نیست. مسیر کامل را دستی وارد کنید."
+  },
+  "err.planId": {
+    "en": "Invalid plan request ID.",
+    "fa": "شناسهٔ ثبت طرح نامعتبر است."
+  },
+  "err.projectBound": {
+    "en": "That Paperclip project is already linked to another folder. Use “Fix path” instead.",
+    "fa": "آن پروژهٔ Paperclip از قبل به پوشهٔ دیگری وصل است. به‌جای آن از «اصلاح مسیر» استفاده کنید."
+  },
+  "err.projectCreate": {
+    "en": "Paperclip did not confirm the new project. Check the board before retrying.",
+    "fa": "Paperclip ساخت پروژهٔ جدید را تأیید نکرد. پیش از تلاش دوباره تابلوی شرکت را بررسی کنید."
+  },
+  "err.projectList": {
+    "en": "Could not read Paperclip projects.",
+    "fa": "پروژه‌های Paperclip خوانده نشد."
+  },
+  "err.projectMismatch": {
+    "en": "The project does not match the parent task's project.",
+    "fa": "پروژه با پروژهٔ کار اصلی یکسان نیست."
+  },
+  "err.projectMissing": {
+    "en": "The selected Paperclip project or local project was not found.",
+    "fa": "پروژهٔ انتخاب‌شدهٔ Paperclip یا پروژهٔ محلی پیدا نشد."
+  },
+  "err.projectName": {
+    "en": "Project name or ID must be valid text of at most {limit} characters.",
+    "fa": "نام یا شناسهٔ پروژه باید متن معتبر تا {limit} نویسه باشد."
+  },
+  "err.projectRequired": {
+    "en": "Choose a Paperclip project for this plan.",
+    "fa": "برای این طرح یک پروژهٔ Paperclip انتخاب کنید."
+  },
+  "err.refused": {
+    "en": "refused",
+    "fa": "اتصال رد شد"
+  },
+  "err.registry": {
+    "en": "The local project registry is unreadable. It was not overwritten.",
+    "fa": "فایل محلی پروژه‌ها خوانده نشد و بازنویسی هم نشد."
+  },
+  "err.replay": {
+    "en": "This request was already used for a different issue. Check company work.",
+    "fa": "این درخواست قبلاً برای کار دیگری ثبت شده است. فهرست کارها را بررسی کنید."
+  },
+  "err.reselect": {
+    "en": "Select the Herdr session again.",
+    "fa": "نشست Herdr را دوباره از فهرست انتخاب کنید."
+  },
+  "err.reviewStatus": {
+    "en": "Review transition not confirmed. Check the issue in Paperclip.",
+    "fa": "تغییر وضعیت بازبینی تأیید نشد. تیکت را در Paperclip بررسی کنید."
+  },
+  "err.roster": {
+    "en": "Paperclip returned an invalid agent roster.",
+    "fa": "پاسخ فهرست ایجنت‌ها از Paperclip معتبر نیست."
+  },
+  "err.scanAbsolute": {
+    "en": "Enter a full absolute folder path.",
+    "fa": "مسیر کامل و مطلق پوشه را وارد کنید."
+  },
+  "err.scanId": {
+    "en": "Invalid scan request ID.",
+    "fa": "شناسهٔ درخواست اسکن نامعتبر است."
+  },
+  "err.scanLink": {
+    "en": "Use a real folder, not a shortcut, symlink or junction.",
+    "fa": "از پوشهٔ واقعی استفاده کنید، نه میان‌بر، symlink یا Junction."
+  },
+  "err.scanMissing": {
+    "en": "This folder does not exist.",
+    "fa": "این پوشه وجود ندارد."
+  },
+  "err.scanNotDir": {
+    "en": "The path is not a folder.",
+    "fa": "این مسیر یک پوشه نیست."
+  },
+  "err.scanPath": {
+    "en": "Folder path must be valid text of at most {limit} characters.",
+    "fa": "مسیر پوشه باید متن معتبر تا {limit} نویسه باشد."
+  },
+  "err.scanRoots": {
+    "en": "Each suggested root must be an existing absolute folder path (up to 10).",
+    "fa": "هر ریشهٔ پیشنهادی باید مسیر مطلق پوشهٔ موجود باشد (حداکثر ۱۰ مورد)."
+  },
+  "err.secretFormat": {
+    "en": "The key must be a single line of text without control characters.",
+    "fa": "کلید باید یک خط متن بدون نویسهٔ کنترلی باشد."
+  },
+  "err.sessionList": {
+    "en": "Unexpected session list. Check that herdr session list --json returns a sessions array.",
+    "fa": "فهرست نشست‌ها قابل خواندن نبود. خروجی herdr session list --json باید آرایهٔ sessions داشته باشد."
+  },
+  "err.sessionName": {
+    "en": "Select a valid Herdr server session before linking an agent.",
+    "fa": "قبل از اتصال ایجنت، یک نشست معتبر سرور Herdr انتخاب کنید."
+  },
+  "err.size": {
+    "en": "Request body is empty or too large.",
+    "fa": "بدنهٔ درخواست خالی یا بیش از حد بزرگ است."
+  },
+  "err.staleTarget": {
+    "en": "No unique matching live session. Refresh the Herdr list.",
+    "fa": "نشست یکتا و زنده پیدا نشد. فهرست Herdr را تازه کنید."
+  },
+  "err.starting": {
+    "en": "starting",
+    "fa": "در حال راه‌اندازی"
+  },
+  "err.stepCount": {
+    "en": "Enter between 1 and 20 subtasks per plan.",
+    "fa": "برای هر طرح بین ۱ تا ۲۰ زیرکار وارد کنید."
+  },
+  "err.target": {
+    "en": "Invalid Herdr target.",
+    "fa": "هدف Herdr معتبر نیست."
+  },
+  "err.targetNotReady": {
+    "en": "Herdr target {target} is not ready ({state}): it is still on an onboarding or sign-in screen. Finish that screen in its Herdr pane, then release the task again. The ticket was not changed.",
+    "fa": "هدف Herdr با نام {target} آماده نیست ({state}) و هنوز روی صفحهٔ onboarding یا ورود است. همان صفحه را در پنجرهٔ Herdr کامل کنید و بعد کار را دوباره ارسال کنید؛ تیکت تغییر نکرد."
+  },
   "err.targetUnavailable": {
     "en": "The linked Herdr target {target} cannot be checked right now. Refresh the Herdr list and release again. The ticket was not changed.",
     "fa": "هدف متصل Herdr ({target}) الان قابل بررسی نیست. فهرست Herdr را تازه کنید و دوباره ارسال کنید؛ تیکت تغییر نکرد."
+  },
+  "err.timeout": {
+    "en": "timeout",
+    "fa": "پایان مهلت اتصال"
+  },
+  "err.transition": {
+    "en": "This action is not allowed for the current status. Refresh the list.",
+    "fa": "این تغییر برای وضعیت فعلی کار مجاز نیست. فهرست را تازه کنید."
+  },
+  "err.unicode": {
+    "en": "Text must be valid Unicode.",
+    "fa": "متن ورودی یونیکد معتبر نیست."
+  },
+  "err.unknownCompany": {
+    "en": "Unknown PAPERCLIP_COMPANY_ID. Clear or correct it in dashboard/.env and restart the dashboard.",
+    "fa": "شناسهٔ PAPERCLIP_COMPANY_ID شناخته نشد. آن را در dashboard/.env اصلاح یا خالی کنید و داشبورد را دوباره اجرا کنید."
+  },
+  "err.unreachable": {
+    "en": "Cannot reach Paperclip. Check PAPERCLIP_API_URL and the npm start terminal.",
+    "fa": "اتصال به Paperclip برقرار نشد. PAPERCLIP_API_URL و پنجرهٔ npm start را بررسی کنید."
+  },
+  "err.unreadableTitle": {
+    "en": "{field}: the title contains question-mark placeholders or a replacement character. Re-enter a readable title before saving.",
+    "fa": "{field}: در عنوان، کلمه‌ای از علامت سؤال یا نویسهٔ جایگزین دیده شد. پیش از ثبت، عنوان خوانا وارد کنید."
   },
   "err.update": {
     "en": "Status change not confirmed. Check the issue in Paperclip.",
     "fa": "وضعیت درخواستی تأیید نشد؛ کار را در Paperclip بررسی کنید."
   },
-  "field.name": {
-    "en": "Agent name",
-    "fa": "نام ایجنت"
+  "err.upstreamJson": {
+    "en": "Expected JSON from Paperclip. Check PAPERCLIP_API_URL (base URL without /api).",
+    "fa": "پاسخ Paperclip از نوع JSON نبود. PAPERCLIP_API_URL باید آدرس پایه و بدون /api باشد."
   },
-  "field.target": {
-    "en": "Herdr session",
-    "fa": "نشست Herdr"
+  "err.url": {
+    "en": "PAPERCLIP_API_URL must be an HTTP(S) base URL without credentials, query or fragment.",
+    "fa": "PAPERCLIP_API_URL باید آدرس پایهٔ HTTP یا HTTPS بدون اطلاعات ورود، پارامتر یا قطعهٔ نشانی باشد."
+  },
+  "field.agent": {
+    "en": "Agent ID",
+    "fa": "شناسهٔ عضو"
+  },
+  "field.companyId": {
+    "en": "Company ID",
+    "fa": "شناسهٔ شرکت"
+  },
+  "field.issue": {
+    "en": "Issue ID",
+    "fa": "شناسهٔ کار"
   },
   "field.kind": {
     "en": "Session kind",
     "fa": "نوع نشست"
   },
-  "field.terminal": {
-    "en": "Session terminal",
-    "fa": "ترمینال نشست"
+  "field.model": {
+    "en": "Model",
+    "fa": "مدل"
   },
-  "field.issue": {
-    "en": "Issue ID",
-    "fa": "شناسهٔ کار"
+  "field.name": {
+    "en": "Agent name",
+    "fa": "نام ایجنت"
   },
   "field.parent": {
     "en": "Existing issue",
@@ -915,144 +1783,1960 @@
     "en": "Parent issue title",
     "fa": "عنوان کار اصلی"
   },
-  "err.herdrExe": {
-    "en": "HERDR_DESK_EXE must name an existing absolute path to herdr (herdr.exe on Windows). Check the local install path.",
-    "fa": "مسیر HERDR_DESK_EXE باید مسیر کامل فایل موجود herdr باشد (در ویندوز herdr.exe). مسیر نصب محلی را بررسی کنید."
+  "field.project": {
+    "en": "Project",
+    "fa": "پروژه"
   },
-  "err.herdrStopped": {
-    "en": "The CLI is installed, but no Herdr server is listening in the selected session. Open herdr in the project terminal, then rescan.",
-    "fa": "CLI نصب است، اما سرور نشست انتخاب‌شده در دسترس نیست. در ترمینال پروژه herdr را باز کنید؛ سپس دوباره نشست‌ها را پیدا کنید."
+  "field.target": {
+    "en": "Herdr session",
+    "fa": "نشست Herdr"
   },
-  "err.herdrProtocol": {
-    "en": "The Herdr client and running server use different protocols. Check herdr status and the installed version. Save active work before updating or restarting anything.",
-    "fa": "نسخهٔ پروتکل CLI و سرور در حال اجرای Herdr یکسان نیست. herdr status و نسخه را بررسی کنید؛ قبل از به‌روزرسانی یا راه‌اندازی مجدد، کار باز را حفظ کنید."
+  "field.terminal": {
+    "en": "Session terminal",
+    "fa": "ترمینال نشست"
   },
-  "err.herdrAccess": {
-    "en": "Cannot access the local Herdr session. Use the same OS account, Windows/WSL environment and elevation for both programs.",
-    "fa": "دسترسی به نشست محلی Herdr برقرار نشد. هر دو برنامه را با همان حساب، در همان محیط ویندوز یا WSL و با سطح دسترسی یکسان باز کنید."
+  "hero.body": {
+    "en": "Break a goal into small deliverables. Give each one a clear owner.",
+    "fa": "یک هدف را به خروجی‌های کوچک تقسیم کنید و برای هر خروجی یک مسئول بگذارید."
   },
-  "err.herdrVersion": {
-    "en": "This Herdr CLI did not recognize the command. Check herdr --version and herdr session list --json in the terminal that starts the desk.",
-    "fa": "این نسخهٔ CLI دستور را نشناخت. در ترمینال راه‌انداز میز، herdr --version و herdr session list --json را بررسی کنید."
+  "hero.kicker": {
+    "en": "01 / PLANNING DESK",
+    "fa": "۰۱ / میز برنامه‌ریزی"
   },
-  "err.herdrExit": {
-    "en": "Herdr exited with code {code}. Run herdr session list --json and the selected session’s agent list in the same terminal to see the local error.",
-    "fa": "Herdr با کد {code} خارج شد. در همان ترمینال herdr session list --json و سپس agent list نشست انتخابی را اجرا کنید تا خطای محلی را ببینید."
+  "hero.map": {
+    "en": "Assignment map",
+    "fa": "نقشهٔ واگذاری"
   },
-  "err.herdrTimeout": {
-    "en": "The Herdr command timed out. Check herdr status in the selected session; this is not an empty agent list.",
-    "fa": "مهلت پاسخ Herdr تمام شد. herdr status را در همان نشست بررسی کنید؛ این خطا به معنی خالی بودن فهرست ایجنت‌ها نیست."
+  "hero.title": {
+    "en": "Plan before you run.",
+    "fa": "تقسیم کار، پیش از اجرا"
   },
-  "err.herdrStart": {
-    "en": "The Herdr executable could not start. Check herdr --version and the complete native installation, not just a copied .exe.",
-    "fa": "فایل اجرایی Herdr راه نیفتاد. herdr --version و نصب کامل نسخهٔ بومی را بررسی کنید؛ کپی کردن فقط فایل exe ممکن است کافی نباشد."
+  "msg.firstMember": {
+    "en": "Register your first member under Agent team.",
+    "fa": "اولین عضو را در «تیم ایجنت‌ها» ثبت کنید."
   },
-  "err.sessionName": {
-    "en": "Select a valid Herdr server session before linking an agent.",
-    "fa": "قبل از اتصال ایجنت، یک نشست معتبر سرور Herdr انتخاب کنید."
+  "msg.maxSteps": {
+    "en": "A plan can have up to 20 subtasks.",
+    "fa": "حداکثر ۲۰ زیرکار در هر طرح."
   },
-  "err.sessionList": {
-    "en": "Unexpected session list. Check that herdr session list --json returns a sessions array.",
-    "fa": "فهرست نشست‌ها قابل خواندن نبود. خروجی herdr session list --json باید آرایهٔ sessions داشته باشد."
+  "msg.needParent": {
+    "en": "Enter a parent title or select an existing issue first.",
+    "fa": "ابتدا عنوان کار اصلی را بنویسید یا یک کار موجود را انتخاب کنید."
   },
-  "err.notReady": {
-    "en": "Paperclip has not admitted this member for execution. Check its lifecycle and configuration on the board.",
-    "fa": "Paperclip هنوز مجوز اجرای این عضو را نداده است. وضعیت آماده‌سازی و تنظیماتش را در تابلوی شرکت بررسی کنید."
+  "msg.network": {
+    "en": "Cannot read the dashboard response. Check the connection and try again.",
+    "fa": "پاسخ داشبورد خوانده نشد. اتصال را بررسی و دوباره تلاش کنید."
   },
-  "team.sessionAgent": {
-    "en": "Detected agent in this session",
-    "fa": "ایجنت شناسایی‌شده در این نشست"
+  "msg.offline": {
+    "en": "Paperclip is not ready. Check the npm start terminal.",
+    "fa": "Paperclip آماده نیست؛ پنجرهٔ npm start را بررسی کنید."
   },
-  "team.selectAgent": {
-    "en": "Select a detected agent…",
-    "fa": "انتخاب ایجنت شناسایی‌شده…"
+  "msg.parentGone": {
+    "en": "That issue is no longer open. Check the selected parent.",
+    "fa": "کار انتخابی دیگر در فهرست باز نیست. کار اصلی را دوباره بررسی کنید."
   },
-  "team.noServer": {
-    "en": "No running local Herdr server session was found. Open herdr in a project terminal, leave it running and rescan. Windows and WSL sessions are separate.",
-    "fa": "هیچ نشست سرور محلی Herdr در حال اجرا پیدا نشد. در ترمینال پروژه herdr را باز کنید، آن را باز بگذارید و دوباره جست‌وجو کنید. نشست‌های ویندوز و WSL جدا هستند."
+  "msg.readOnly": {
+    "en": "Read-only view. To manage work, open the local dashboard on its host computer.",
+    "fa": "حالت فقط‌خواندنی. برای مدیریت، داشبورد را روی رایانهٔ میزبان با آدرس محلی باز کنید."
   },
-  "team.chooseServer": {
-    "en": "Select the server session that owns the agent pane; names can repeat across sessions.",
-    "fa": "نشست سروری را که پنجرهٔ ایجنت در آن باز است انتخاب کنید؛ نام ایجنت‌ها بین نشست‌ها می‌تواند تکراری باشد."
+  "msg.retry": {
+    "en": "Retry this plan",
+    "fa": "تلاش مجدد همین طرح"
   },
-  "team.useManual": {
-    "en": "Continue with manual handoff",
-    "fa": "ادامه با تحویل دستی"
+  "msg.retryHelp": {
+    "en": "Retry continues this exact request. Check saved issues before changing the plan.",
+    "fa": "تلاش مجدد همین درخواست را ادامه می‌دهد. پیش از تغییر طرح، کارهای ثبت‌شده را بررسی کنید."
   },
-  "team.configureTest": {
-    "en": "Configuration & agent test",
-    "fa": "تنظیمات و آزمون اجرا"
+  "msg.saved": {
+    "en": "Saved {id} and its subtasks ({count}) in Paperclip. Nothing has been started.",
+    "fa": "کار اصلی {id} و {count} زیرکار در Paperclip ثبت شدند. هنوز هیچ کاری اجرا نشده است."
   },
-  "team.verifyHint": {
-    "en": "Paperclip is withholding runs. Open the saved agent’s configuration, choose Run test, then Test details. Fix the first error or warning before choosing Retry now.",
-    "fa": "Paperclip هنوز اجازهٔ اجرا نمی‌دهد. تنظیمات همین عضو را باز کنید و Run test سپس Test details را بزنید. اول علت خطا یا هشدار را رفع کنید، بعد Retry now را بزنید."
+  "msg.saving": {
+    "en": "Saving to Paperclip…",
+    "fa": "در حال ثبت در Paperclip…"
   },
-  "state.verifying": {
-    "en": "Verifying execution",
-    "fa": "در حال تأیید اجرا"
+  "msg.template": {
+    "en": "Edit these suggested titles and choose an owner for each row.",
+    "fa": "این یک الگوی قابل ویرایش است. عنوان‌ها را متناسب با کار تغییر دهید و مسئول هر ردیف را انتخاب کنید."
   },
-  "state.verificationFailed": {
-    "en": "Verification failed",
-    "fa": "تأیید اجرا ناموفق"
-  },
-  "state.preparing": {
-    "en": "Preparing",
-    "fa": "در حال آماده‌سازی"
-  },
-  "state.resuming": {
-    "en": "Resuming",
-    "fa": "در حال ادامه"
-  },
-  "state.pausing": {
-    "en": "Pausing",
-    "fa": "در حال مکث"
-  },
-  "state.terminating": {
-    "en": "Terminating",
-    "fa": "در حال خاتمه"
-  },
-  "state.cleaning_up": {
-    "en": "Cleaning up",
-    "fa": "در حال پاک‌سازی"
-  },
-  "state.rejected": {
-    "en": "Rejected",
-    "fa": "ردشده"
-  },
-  "work.titleWarning": {
-    "en": "{id} is the issue ID. If the title is also unreadable in Paperclip, click the title on that same issue and enter one that matches its description. The placeholders cannot tell us the original words.",
-    "fa": "{id} شناسهٔ تیکت است. اگر عنوان در خود Paperclip هم ناخواناست، روی عنوان همان تیکت کلیک کنید و عنوانی مطابق شرح کار بنویسید. از روی این نشانه‌ها نمی‌شود کلمات اصلی را بازیابی کرد."
-  },
-  "work.suggestDashboardTitle": {
-    "en": "If this task is to build the dashboard, a possible title is:",
-    "fa": "اگر کار این تیکت ساخت داشبورد است، عنوان پیشنهادی:"
-  },
-  "work.dashboardTitleExample": {
-    "en": "Build a unified Paperclip+Herdr dashboard",
-    "fa": "ایجاد داشبورد یکپارچه Paperclip+Herdr"
+  "msg.templateFull": {
+    "en": "Not enough room for three more subtasks.",
+    "fa": "برای الگوی سه‌مرحله‌ای جا نیست."
   },
   "msg.templateTitle": {
     "en": "The template did not copy the unreadable title. Correct the parent title first or enter the subtask titles yourself.",
     "fa": "الگو عنوان ناخوانا را کپی نکرد. ابتدا عنوان کار اصلی را اصلاح کنید یا عنوان زیرکارها را خودتان بنویسید."
   },
-  "err.unreadableTitle": {
-    "en": "{field}: the title contains question-mark placeholders or a replacement character. Re-enter a readable title before saving.",
-    "fa": "{field}: در عنوان، کلمه‌ای از علامت سؤال یا نویسهٔ جایگزین دیده شد. پیش از ثبت، عنوان خوانا وارد کنید."
+  "msg.readTimeout": {
+    "fa": "\u062e\u0648\u0627\u0646\u062f\u0646 \u0648\u0636\u0639\u06cc\u062a \u0628\u06cc\u0634 \u0627\u0632 \u062d\u062f \u0637\u0648\u0644 \u06a9\u0634\u06cc\u062f. \u062f\u0648\u0628\u0627\u0631\u0647 \u0628\u0631\u0631\u0633\u06cc \u06a9\u0646\u06cc\u062f.",
+    "en": "The status check took too long. Refresh to check again."
   },
-  "work.checkTitle": {
-    "en": "Check the saved title",
-    "fa": "عنوان ذخیره‌شده را بررسی کنید"
+  "msg.invalidResponse": {
+    "fa": "\u067e\u0627\u0633\u062e \u0633\u0631\u0648\u06cc\u0633 \u0642\u0627\u0628\u0644 \u062e\u0648\u0627\u0646\u062f\u0646 \u0646\u0628\u0648\u062f. \u062f\u0648\u0628\u0627\u0631\u0647 \u0628\u0631\u0631\u0633\u06cc \u06a9\u0646\u06cc\u062f.",
+    "en": "The service returned an unreadable response. Refresh to check again."
   },
-  "work.editTitle": {
-    "en": "Edit the title in Paperclip",
-    "fa": "اصلاح عنوان در Paperclip"
+  "msg.timeoutUnknown": {
+    "en": "Request outcome unknown (timeout). Check Paperclip before trying again; do not retry blindly.",
+    "fa": "نتیجهٔ درخواست نامشخص است (پایان مهلت). پیش از تلاش دوباره Paperclip را بررسی کنید؛ کورکورانه تکرار نکنید."
+  },
+  "msg.unlockConfirm": {
+    "en": "Some rows may already be saved. Have you checked them before starting a new request?",
+    "fa": "ممکن است بعضی ردیف‌ها ثبت شده باشند. قبل از ارسال یک طرح جدید، آن‌ها را بررسی کرده‌اید؟"
+  },
+  "msg.unlocked": {
+    "en": "Form unlocked. To continue a saved issue, select it as the parent.",
+    "fa": "فرم آزاد شد. برای ادامهٔ یک کار ثبت‌شده، آن را به عنوان کار اصلی انتخاب کنید."
+  },
+  "msg.viewWork": {
+    "en": "View work →",
+    "fa": "دیدن کارها ←"
+  },
+  "nav.agents": {
+    "en": "Agents",
+    "fa": "ایجنت‌ها"
+  },
+  "nav.label": {
+    "en": "Desk navigation",
+    "fa": "بخش‌های میز کار"
+  },
+  "nav.overview": {
+    "en": "Overview",
+    "fa": "نمای کلی"
+  },
+  "nav.plan": {
+    "en": "Task planner",
+    "fa": "میز تقسیم کار"
+  },
+  "nav.projects": {
+    "en": "Projects",
+    "fa": "پروژه‌ها"
+  },
+  "nav.settings": {
+    "en": "Settings & diagnostics",
+    "fa": "تنظیمات و عیب‌یابی"
+  },
+  "nav.tasks": {
+    "en": "Tasks & review",
+    "fa": "وظایف و بازبینی"
+  },
+  "nav.team": {
+    "en": "Agent team",
+    "fa": "تیم ایجنت‌ها"
+  },
+  "nav.work": {
+    "en": "Company work",
+    "fa": "کارهای شرکت"
+  },
+  "overview.actionApprove": {
+    "en": "Open approvals",
+    "fa": "باز کردن تأییدها"
+  },
+  "overview.actionCheckAgent": {
+    "en": "Check readiness",
+    "fa": "بررسی آمادگی"
+  },
+  "overview.actionCheckStatus": {
+    "en": "Check status",
+    "fa": "بررسی وضعیت"
+  },
+  "overview.actionInspect": {
+    "en": "Open task",
+    "fa": "باز کردن کار"
+  },
+  "overview.actionOpenTasks": {
+    "en": "Open review queue",
+    "fa": "باز کردن صف بازبینی"
+  },
+  "overview.actionRelease": {
+    "en": "Release with confirmation",
+    "fa": "ارسال با تأیید"
+  },
+  "overview.actionReview": {
+    "en": "Review in Paperclip",
+    "fa": "بازبینی در Paperclip"
+  },
+  "overview.actionSettings": {
+    "en": "Open connection tests",
+    "fa": "باز کردن آزمون‌های اتصال"
+  },
+  "overview.allProjects": {
+    "en": "All projects",
+    "fa": "همهٔ پروژه‌ها"
+  },
+  "overview.body": {
+    "en": "Find the project, see which connections are ready, and choose which task goes to which agent.",
+    "fa": "پروژه را پیدا کنید، اتصال‌های آماده را ببینید و معلوم کنید کدام کار به کدام ایجنت می‌رسد."
+  },
+  "overview.checkingStatus": {
+    "en": "Checking run status in Paperclip…",
+    "fa": "در حال بررسی وضعیت اجرا در Paperclip…"
+  },
+  "overview.checkingStatusDone": {
+    "en": "Checked: {status}. If it is still unknown, inspect the ticket in Paperclip.",
+    "fa": "بررسی شد: {status}. اگر هنوز نامشخص است، تیکت را در Paperclip ببینید."
+  },
+  "overview.connHint": {
+    "en": "An open port does not mean the agent is ready. Each test is separate and shows its own time.",
+    "fa": "باز بودن یک پورت به معنی آماده بودن ایجنت نیست. نتیجهٔ هر آزمون جدا و با زمان ثبت می‌شود."
+  },
+  "overview.connKicker": {
+    "en": "CONNECTIONS",
+    "fa": "اتصال‌ها"
+  },
+  "overview.connTitle": {
+    "en": "Which connection is not ready?",
+    "fa": "کدام اتصال آماده نیست؟"
+  },
+  "overview.ctaDemo": {
+    "en": "Open synthetic demo",
+    "fa": "نمایش با دادهٔ ساختگی"
+  },
+  "overview.ctaScan": {
+    "en": "Choose a project folder",
+    "fa": "انتخاب پوشهٔ پروژه"
+  },
+  "overview.groupBlocked": {
+    "en": "Agent or connection blocked",
+    "fa": "ایجنت یا اتصال مسدود"
+  },
+  "overview.groupReady": {
+    "en": "Ready to send",
+    "fa": "آماده برای ارسال"
+  },
+  "overview.groupReview": {
+    "en": "Waiting for my review",
+    "fa": "منتظر بازبینی من"
+  },
+  "overview.kicker": {
+    "en": "01 / COMMAND DESK",
+    "fa": "۰۱ / میز فرمان"
+  },
+  "overview.kindBlocked": {
+    "en": "Blocked",
+    "fa": "متوقف"
+  },
+  "overview.kindHire": {
+    "en": "Hiring approval",
+    "fa": "تأیید استخدام"
+  },
+  "overview.kindReview": {
+    "en": "Human review",
+    "fa": "بازبینی انسانی"
+  },
+  "overview.kindVerify": {
+    "en": "Execution verification",
+    "fa": "تأیید اجرا"
+  },
+  "overview.lastState": {
+    "en": "Last state: {time}",
+    "fa": "آخرین وضعیت: {time}"
+  },
+  "overview.never": {
+    "en": "No timestamp yet",
+    "fa": "هنوز زمانی ثبت نشده"
+  },
+  "overview.nextAgent": {
+    "en": "Register an agent",
+    "fa": "یک ایجنت ثبت کنید"
+  },
+  "overview.nextAgentHint": {
+    "en": "Register a member under Agents. Manual members need no Herdr session.",
+    "fa": "در بخش ایجنت‌ها یک عضو ثبت کنید. عضو دستی به نشست Herdr نیاز ندارد."
+  },
+  "overview.nextBlocked": {
+    "en": "Inspect the blocked task",
+    "fa": "کار متوقف را بررسی کنید"
+  },
+  "overview.nextBlockedHint": {
+    "en": "Check the run and terminal in Paperclip before sending any work again.",
+    "fa": "پیش از فرستادن دوبارهٔ کار، اجرا و ترمینال را در Paperclip بررسی کنید."
+  },
+  "overview.nextConnect": {
+    "en": "Connect Paperclip first",
+    "fa": "اول Paperclip را وصل کنید"
+  },
+  "overview.nextConnectHint": {
+    "en": "Open Settings, check the Paperclip address and run the connection test.",
+    "fa": "تنظیمات را باز کنید، نشانی Paperclip را بررسی و آزمون اتصال را اجرا کنید."
+  },
+  "overview.nextDemo": {
+    "en": "You are viewing synthetic demo data",
+    "fa": "دادهٔ نمایشی ساختگی را می‌بینید"
+  },
+  "overview.nextDemoHint": {
+    "en": "Demo mode is read-only and separated from Paperclip. Exit to return to real data.",
+    "fa": "حالت نمایش فقط‌خواندنی است و از Paperclip جدا است. برای بازگشت به دادهٔ واقعی خارج شوید."
+  },
+  "overview.nextIdle": {
+    "en": "No action is waiting",
+    "fa": "کاری منتظر شما نیست"
+  },
+  "overview.nextIdleHint": {
+    "en": "Keep an eye on running work. The desk does not start scheduled or automatic runs.",
+    "fa": "کارهای در حال اجرا را دنبال کنید. میز کار اجرای زمان‌بندی‌شده یا خودکار شروع نمی‌کند."
+  },
+  "overview.nextKicker": {
+    "en": "NEXT STEP",
+    "fa": "قدم بعدی"
+  },
+  "overview.nextRelease": {
+    "en": "Release a ready task",
+    "fa": "یک کار آماده را آزاد کنید"
+  },
+  "overview.nextReleaseHint": {
+    "en": "Open Tasks, choose a backlog task with an owner and release it with the warning shown.",
+    "fa": "وظایف را باز کنید، یک کار دارای مسئول را انتخاب کنید و با دیدن هشدار آزاد کنید."
+  },
+  "overview.nextReview": {
+    "en": "Review finished work",
+    "fa": "نتیجهٔ آماده را بازبینی کنید"
+  },
+  "overview.nextReviewHint": {
+    "en": "Open the review queue and decide each item in Paperclip.",
+    "fa": "صف بازبینی را باز کنید و دربارهٔ هر مورد در Paperclip تصمیم بگیرید."
+  },
+  "overview.nextScan": {
+    "en": "Add your first project folder",
+    "fa": "اولین پوشهٔ پروژه را اضافه کنید"
+  },
+  "overview.nextScanHint": {
+    "en": "Open Projects, enter a folder path and review the read-only scan preview.",
+    "fa": "پروژه‌ها را باز کنید، مسیر پوشه را بنویسید و پیش‌نمایش اسکن فقط‌خواندنی را ببینید."
+  },
+  "overview.nextTitle": {
+    "en": "Where do I start?",
+    "fa": "از کجا شروع کنم؟"
+  },
+  "overview.openSettings": {
+    "en": "Open settings",
+    "fa": "باز کردن تنظیمات"
+  },
+  "overview.openTasks": {
+    "en": "Open tasks",
+    "fa": "باز کردن وظایف"
+  },
+  "overview.projectsCount": {
+    "en": "{count} projects",
+    "fa": "{count} پروژه"
+  },
+  "overview.projectsTitle": {
+    "en": "Projects at a glance",
+    "fa": "پروژه‌ها در یک نگاه"
+  },
+  "overview.queueEmpty": {
+    "en": "Nothing needs your decision right now.",
+    "fa": "الان کاری منتظر تصمیم شما نیست."
+  },
+  "overview.queueKicker": {
+    "en": "ACTION QUEUE",
+    "fa": "صف اقدام"
+  },
+  "overview.queueTitle": {
+    "en": "What should I do now?",
+    "fa": "الان چه کار کنم؟"
+  },
+  "overview.reasonAgentApproval": {
+    "en": "This member is waiting for hiring approval.",
+    "fa": "این عضو منتظر تأیید استخدام است."
+  },
+  "overview.reasonAgentPaused": {
+    "en": "This member is not available for work.",
+    "fa": "این عضو برای کار در دسترس نیست."
+  },
+  "overview.reasonAgentVerify": {
+    "en": "This member failed verification in Paperclip.",
+    "fa": "بررسی این عضو در Paperclip ناموفق بود."
+  },
+  "overview.reasonBlockedTask": {
+    "en": "The task is blocked. Check its run and notes in Paperclip.",
+    "fa": "کار مسدود است. اجرا و یادداشت‌های آن را در Paperclip بررسی کنید."
+  },
+  "overview.reasonConnFail": {
+    "en": "The last connection test failed. Check the settings and run the test again.",
+    "fa": "آخرین آزمون اتصال ناموفق بود. تنظیمات را بررسی و آزمون را دوباره اجرا کنید."
+  },
+  "overview.reasonPaperclipOffline": {
+    "en": "Paperclip did not answer. Check the address and service.",
+    "fa": "Paperclip پاسخ نداد. نشانی و سرویس را بررسی کنید."
+  },
+  "overview.reasonReady": {
+    "en": "Draft is in Backlog and the owner is eligible. Release starts the next step.",
+    "fa": "پیش‌نویس در Backlog است و مسئول واجد شرایط است. ارسال گام بعدی را شروع می‌کند."
+  },
+  "overview.reasonReview": {
+    "en": "Marked in review. Check the result in Paperclip before you accept it.",
+    "fa": "در وضعیت بازبینی است. پیش از تأیید، نتیجه را در Paperclip ببینید."
+  },
+  "overview.reasonRunUnknown": {
+    "en": "Run status is unknown; the adapter has not confirmed a stop. Do not run it again.",
+    "fa": "وضعیت اجرا نامشخص است و آداپتور توقف را تأیید نکرده. دوباره اجرا نکنید."
+  },
+  "overview.reviewCount": {
+    "en": "{count} in review",
+    "fa": "{count} در بازبینی"
+  },
+  "overview.runIdLabel": {
+    "en": "Run: {id}",
+    "fa": "اجرا: {id}"
+  },
+  "overview.runsTitle": {
+    "en": "Recent runs",
+    "fa": "اجراهای اخیر"
+  },
+  "overview.ticketLabel": {
+    "en": "Ticket: {id}",
+    "fa": "تیکت: {id}"
+  },
+  "overview.title": {
+    "en": "Pick a folder, assign the work, decide yourself",
+    "fa": "پوشه را انتخاب کن، کار را بسپار، خودت تصمیم بگیر"
+  },
+  "overview.waitingEmpty": {
+    "en": "Nothing needs your decision right now.",
+    "fa": "الان کاری منتظر تصمیم شما نیست."
+  },
+  "overview.waitingKicker": {
+    "en": "WAITING FOR YOU",
+    "fa": "منتظر شما"
+  },
+  "overview.waitingTitle": {
+    "en": "What is waiting for me?",
+    "fa": "چه کاری منتظر من است؟"
+  },
+  "plan.add": {
+    "en": "+ Add subtask",
+    "fa": "+ افزودن زیرکار"
+  },
+  "plan.applyTemplate": {
+    "en": "Fill draft from template",
+    "fa": "پر کردن پیش‌نویس از الگو"
+  },
+  "plan.badge": {
+    "en": "Saves to Backlog",
+    "fa": "ثبت در Backlog"
+  },
+  "plan.example": {
+    "en": "e.g. Add search to the customer list",
+    "fa": "مثلاً: افزودن جست‌وجو به فهرست مشتریان"
+  },
+  "plan.heading": {
+    "en": "Build a task plan",
+    "fa": "ساخت زیرکارها"
+  },
+  "plan.hint": {
+    "en": "Each row becomes a separate issue in Paperclip.",
+    "fa": "هر ردیف یک تیکت جداگانه در Paperclip می‌شود."
+  },
+  "plan.kicker": {
+    "en": "WORK PLAN",
+    "fa": "طرح کار"
+  },
+  "plan.newParent": {
+    "en": "+ Create a new parent issue",
+    "fa": "+ ساخت کار اصلی جدید"
+  },
+  "plan.noWake": {
+    "en": "Saving a plan does not wake an agent.",
+    "fa": "ثبت طرح، ایجنت را بیدار نمی‌کند."
+  },
+  "plan.parent": {
+    "en": "Parent issue",
+    "fa": "کار اصلی"
+  },
+  "plan.project": {
+    "en": "Paperclip project",
+    "fa": "پروژهٔ Paperclip"
+  },
+  "plan.projectNote": {
+    "en": "New tasks and subtasks will be created under: {name}",
+    "fa": "کار اصلی و زیرکارها زیر این پروژه ساخته می‌شوند: {name}"
+  },
+  "plan.projectRequired": {
+    "en": "Choose a Paperclip project first.",
+    "fa": "ابتدا یک پروژهٔ Paperclip انتخاب کنید."
+  },
+  "plan.save": {
+    "en": "Save plan to Paperclip",
+    "fa": "ثبت طرح در Paperclip"
+  },
+  "plan.steps": {
+    "en": "Subtasks and owners",
+    "fa": "زیرکار و مسئول"
+  },
+  "plan.template": {
+    "en": "Three-step template",
+    "fa": "الگوی سه‌مرحله‌ای"
+  },
+  "plan.templateLabel": {
+    "en": "Draft template",
+    "fa": "الگوی پیش‌نویس"
+  },
+  "plan.templateNone": {
+    "en": "Choose a template…",
+    "fa": "یک الگو انتخاب کنید…"
+  },
+  "plan.title": {
+    "en": "New issue title",
+    "fa": "عنوان کار جدید"
+  },
+  "plan.unlock": {
+    "en": "Unlock form",
+    "fa": "آزاد کردن فرم"
+  },
+  "projects.boardTarget": {
+    "en": "Paperclip project",
+    "fa": "پروژهٔ Paperclip"
+  },
+  "projects.cancel": {
+    "en": "Cancel scan",
+    "fa": "لغو اسکن"
+  },
+  "projects.cancelled": {
+    "en": "Scan cancelled. Nothing was registered.",
+    "fa": "اسکن لغو شد. چیزی ثبت نشد."
+  },
+  "projects.cancelling": {
+    "en": "Cancelling the scan…",
+    "fa": "در حال لغو اسکن…"
+  },
+  "projects.chooseFolder": {
+    "en": "Choose folder…",
+    "fa": "انتخاب پوشه…"
+  },
+  "projects.chooseFolderHint": {
+    "en": "Opens the local folder chooser and fills the root path. Only the chosen root is used; links are not followed.",
+    "fa": "پنجرهٔ محلی انتخاب پوشه را باز می‌کند و مسیر ریشه را پر می‌کند. فقط ریشهٔ انتخاب‌شده استفاده می‌شود و لینک‌ها دنبال نمی‌شوند."
+  },
+  "projects.chooseResult": {
+    "en": "Select one detected folder from the results.",
+    "fa": "یکی از پوشه‌های شناسایی‌شده را انتخاب کنید."
+  },
+  "projects.colAction": {
+    "en": "Action",
+    "fa": "اقدام"
+  },
+  "projects.colPaperclip": {
+    "en": "Paperclip project",
+    "fa": "پروژهٔ Paperclip"
+  },
+  "projects.colProject": {
+    "en": "Project",
+    "fa": "پروژه"
+  },
+  "projects.colReview": {
+    "en": "Review",
+    "fa": "بازبینی"
+  },
+  "projects.colRun": {
+    "en": "Last real run",
+    "fa": "آخرین اجرای واقعی"
+  },
+  "projects.colState": {
+    "en": "State",
+    "fa": "وضعیت"
+  },
+  "projects.confidence.detected": {
+    "en": "Detected",
+    "fa": "شناسایی‌شده"
+  },
+  "projects.confidence.needs_review": {
+    "en": "Needs review",
+    "fa": "نیازمند بررسی"
+  },
+  "projects.created": {
+    "en": "{name} was created in Paperclip and linked to {path}.",
+    "fa": "{name} در Paperclip ساخته و به {path} وصل شد."
+  },
+  "projects.discoverKicker": {
+    "en": "STEP 1",
+    "fa": "گام ۱"
+  },
+  "projects.discoverTitle": {
+    "en": "Choose a project folder or a parent folder",
+    "fa": "پوشهٔ پروژه یا پوشهٔ مادر را انتخاب کنید"
+  },
+  "projects.empty": {
+    "en": "No project folder is registered yet. Scan a folder to add one.",
+    "fa": "هنوز پوشهٔ پروژه‌ای ثبت نشده است. برای افزودن، یک پوشه را اسکن کنید."
+  },
+  "projects.exists": {
+    "en": "{name} is already registered for {path}.",
+    "fa": "{name} از قبل برای {path} ثبت شده است."
+  },
+  "projects.fixPath": {
+    "en": "Fix path",
+    "fa": "اصلاح مسیر"
+  },
+  "projects.intro": {
+    "en": "The scan is read-only. It never runs, installs, overwrites or deletes any file.",
+    "fa": "اسکن فقط‌خواندنی است. هیچ فایلی اجرا، نصب، بازنویسی یا حذف نمی‌شود."
+  },
+  "projects.kicker": {
+    "en": "02 / PROJECTS",
+    "fa": "۰۲ / پروژه‌ها"
+  },
+  "projects.linked": {
+    "en": "{name} was linked to {path}.",
+    "fa": "{name} به {path} وصل شد."
+  },
+  "projects.markers": {
+    "en": "Markers: {markers}",
+    "fa": "نشانگرها: {markers}"
+  },
+  "projects.needName": {
+    "en": "Enter a project name.",
+    "fa": "نام پروژه را وارد کنید."
+  },
+  "projects.needPath": {
+    "en": "Enter a full folder path first.",
+    "fa": "ابتدا مسیر کامل پوشه را وارد کنید."
+  },
+  "projects.needsReview": {
+    "en": "Only a weak marker was found. Check that this is really the project folder.",
+    "fa": "فقط یک نشانگر ضعیف پیدا شد. بررسی کنید که این واقعاً پوشهٔ پروژه است."
+  },
+  "projects.newPath": {
+    "en": "New path",
+    "fa": "مسیر جدید"
+  },
+  "projects.newProject": {
+    "en": "Create or reuse a Paperclip project with this name",
+    "fa": "ساخت یا استفاده از پروژهٔ Paperclip با همین نام"
+  },
+  "projects.newTask": {
+    "en": "New task",
+    "fa": "کار جدید"
+  },
+  "projects.noneFound": {
+    "en": "No project markers were found in this folder within the scan limits.",
+    "fa": "در این پوشه و در محدودهٔ اسکن، نشانگر پروژه پیدا نشد."
+  },
+  "projects.openReview": {
+    "en": "Review queue",
+    "fa": "صف بازبینی"
+  },
+  "projects.path": {
+    "en": "Full folder path",
+    "fa": "مسیر کامل پوشه"
+  },
+  "projects.pathPlaceholder": {
+    "en": "e.g. D:\\Workspace or C:\\Users\\Me\\Projects\\My App",
+    "fa": "مثلاً D:\\Workspace یا C:\\Users\\Me\\Projects\\My App"
+  },
+  "projects.pickCancelled": {
+    "en": "Folder selection was cancelled. You can still type the path.",
+    "fa": "انتخاب پوشه لغو شد. همچنان می‌توانید مسیر را بنویسید."
+  },
+  "projects.projectName": {
+    "en": "Project name in the desk",
+    "fa": "نام پروژه در میز کار"
+  },
+  "projects.projectTasks": {
+    "en": "Open this project's tasks",
+    "fa": "باز کردن کارهای این پروژه"
+  },
+  "projects.readOnly": {
+    "en": "Read-only",
+    "fa": "فقط‌خواندنی"
+  },
+  "projects.reason.denied": {
+    "en": "access denied",
+    "fa": "دسترسی رد شد"
+  },
+  "projects.reason.unlinked": {
+    "en": "link or junction skipped",
+    "fa": "میان‌بر یا Junction رد شد"
+  },
+  "projects.reason.unreadable": {
+    "en": "folder unreadable",
+    "fa": "پوشه خوانده نشد"
+  },
+  "projects.recent": {
+    "en": "Recent paths",
+    "fa": "مسیرهای اخیر"
+  },
+  "projects.recentEmpty": {
+    "en": "No recent paths yet.",
+    "fa": "هنوز مسیر اخیر ثبت نشده."
+  },
+  "projects.register": {
+    "en": "Register project",
+    "fa": "ثبت پروژه"
+  },
+  "projects.registerExistingHint": {
+    "en": "The chosen folder is linked to the selected Paperclip project.",
+    "fa": "پوشهٔ انتخابی به پروژهٔ انتخاب‌شدهٔ Paperclip وصل می‌شود."
+  },
+  "projects.registerKicker": {
+    "en": "STEP 2",
+    "fa": "گام ۲"
+  },
+  "projects.registerNewHint": {
+    "en": "The desk reuses a Paperclip project with the same name or creates one.",
+    "fa": "میز کار پروژهٔ هم‌نام Paperclip را برمی‌دارد یا یکی می‌سازد."
+  },
+  "projects.registerTitle": {
+    "en": "Register under the right Paperclip project",
+    "fa": "ثبت در پروژهٔ درست Paperclip"
+  },
+  "projects.registeredKicker": {
+    "en": "REGISTERED",
+    "fa": "ثبت‌شده‌ها"
+  },
+  "projects.registeredTitle": {
+    "en": "Desk projects",
+    "fa": "پروژه‌های میز کار"
+  },
+  "projects.registering": {
+    "en": "Registering project in Paperclip…",
+    "fa": "در حال ثبت پروژه در Paperclip…"
+  },
+  "projects.rejectPreview": {
+    "en": "Discard preview",
+    "fa": "رد پیش‌نمایش"
+  },
+  "projects.rejected": {
+    "en": "Preview discarded. Nothing was registered.",
+    "fa": "پیش‌نمایش رد شد. چیزی ثبت نشد."
+  },
+  "projects.relocateAction": {
+    "en": "Fix path",
+    "fa": "اصلاح مسیر"
+  },
+  "projects.relocateNeed": {
+    "en": "Select a project and its new folder path.",
+    "fa": "پروژه و مسیر جدید آن را انتخاب کنید."
+  },
+  "projects.relocateNote": {
+    "en": "The Paperclip project and its issues are not deleted.",
+    "fa": "پروژه و کارهای Paperclip حذف نمی‌شوند."
+  },
+  "projects.relocateProject": {
+    "en": "Project",
+    "fa": "پروژه"
+  },
+  "projects.relocateTitle": {
+    "en": "Fix the path of a moved folder",
+    "fa": "اصلاح مسیر پوشهٔ جابه‌جاشده"
+  },
+  "projects.relocated": {
+    "en": "Path updated for {name}: {path}",
+    "fa": "مسیر {name} به‌روز شد: {path}"
+  },
+  "projects.scan": {
+    "en": "Scan folder",
+    "fa": "بررسی پوشه"
+  },
+  "projects.scanDone": {
+    "en": "Scan finished: {count} candidate folder(s). Choose one to register.",
+    "fa": "اسکن تمام شد: {count} پوشهٔ نامزد. برای ثبت یکی را انتخاب کنید."
+  },
+  "projects.scanElapsed": {
+    "en": "Scan finished in {ms} ms ({dirs} folders).",
+    "fa": "اسکن در {ms} میلی‌ثانیه تمام شد ({dirs} پوشه)."
+  },
+  "projects.scanNote": {
+    "en": "Only marker file names are checked; file contents, keys and logs are never read.",
+    "fa": "فقط نام نشانگرها بررسی می‌شود؛ محتوای فایل‌ها، کلیدها و لاگ‌ها خوانده نمی‌شود."
+  },
+  "projects.scanTruncated": {
+    "en": "Scan hit a limit; {count} candidate folder(s) shown.",
+    "fa": "اسکن به سقف رسید؛ {count} پوشهٔ نامزد نمایش داده شد."
+  },
+  "projects.scanning": {
+    "en": "Scanning folder names only…",
+    "fa": "در حال بررسی نام پوشه‌ها…"
+  },
+  "projects.selectProject": {
+    "en": "Select a project…",
+    "fa": "انتخاب پروژه…"
+  },
+  "projects.selectedForPlan": {
+    "en": "Selected project for new tasks: {name}",
+    "fa": "پروژهٔ انتخاب‌شده برای کار جدید: {name}"
+  },
+  "projects.state.linked": {
+    "en": "Linked to Paperclip",
+    "fa": "متصل به Paperclip"
+  },
+  "projects.state.missing": {
+    "en": "Missing in Paperclip",
+    "fa": "در Paperclip پیدا نشد"
+  },
+  "projects.state.unverified": {
+    "en": "Paperclip offline; not verified",
+    "fa": "Paperclip در دسترس نیست؛ تأییدنشده"
+  },
+  "projects.streamNote": {
+    "en": "Results appear while the folder is scanned. Cancel stops the walk between entries.",
+    "fa": "نتیجه‌ها هنگام اسکن پوشه نمایش داده می‌شوند. لغو، پیمایش را بین ورودی‌ها متوقف می‌کند."
+  },
+  "projects.title": {
+    "en": "Folder discovery and Paperclip registration",
+    "fa": "کشف پوشه و ثبت در Paperclip"
+  },
+  "projects.truncated": {
+    "en": "The folder is large; results were capped. Scan a narrower folder.",
+    "fa": "پوشه بزرگ است و نتایج محدود شد. پوشهٔ محدودتری را اسکن کنید."
+  },
+  "projects.viewTasks": {
+    "en": "Tasks ({count})",
+    "fa": "کارها ({count})"
+  },
+  "projects.warning": {
+    "en": "Skipped {path}: {reason}",
+    "fa": "رد شد {path}: {reason}"
+  },
+  "review.empty": {
+    "en": "No task is waiting for human review.",
+    "fa": "هیچ کاری منتظر بازبینی انسانی نیست."
+  },
+  "review.hint": {
+    "en": "“In review” is not “done”. Check the result in Paperclip and accept or reject it.",
+    "fa": "«در بازبینی» به معنی پایان کار نیست. نتیجه را در Paperclip بررسی و تأیید یا رد کنید."
+  },
+  "review.kicker": {
+    "en": "HUMAN REVIEW",
+    "fa": "بازبینی انسانی"
+  },
+  "review.title": {
+    "en": "Review queue",
+    "fa": "صف بازبینی"
+  },
+  "run.colCost": {
+    "en": "Cost / usage",
+    "fa": "هزینه / مصرف"
+  },
+  "run.colId": {
+    "en": "Run ID",
+    "fa": "شناسهٔ اجرا"
+  },
+  "run.colStatus": {
+    "en": "Status",
+    "fa": "وضعیت"
+  },
+  "run.colTime": {
+    "en": "Time",
+    "fa": "زمان"
+  },
+  "run.costLine": {
+    "en": "Cost: {cost}",
+    "fa": "هزینه: {cost}"
+  },
+  "run.costUnknown": {
+    "en": "Unknown",
+    "fa": "نامشخص"
+  },
+  "run.none": {
+    "en": "No run recorded",
+    "fa": "اجرایی ثبت نشده"
+  },
+  "run.statusCancelled": {
+    "en": "Cancelled",
+    "fa": "لغوشده"
+  },
+  "run.statusFailed": {
+    "en": "Failed",
+    "fa": "ناموفق"
+  },
+  "run.statusQueued": {
+    "en": "Queued",
+    "fa": "در صف"
+  },
+  "run.statusRunning": {
+    "en": "Running",
+    "fa": "در حال اجرا"
+  },
+  "run.statusSucceeded": {
+    "en": "Succeeded",
+    "fa": "موفق"
+  },
+  "run.statusUnknown": {
+    "en": "Run status unknown",
+    "fa": "وضعیت اجرا نامشخص"
+  },
+  "run.unavailable": {
+    "en": "Run history unavailable",
+    "fa": "تاریخچهٔ اجرا در دسترس نیست"
+  },
+  "run.usageLine": {
+    "en": "In {input} · Out {output}",
+    "fa": "ورودی {input} · خروجی {output}"
+  },
+  "run.usageUnknown": {
+    "en": "Usage: unknown",
+    "fa": "مصرف: نامشخص"
+  },
+  "settings.appearance.hint": {
+    "en": "System/light/dark mode, palette and reduced motion are chosen from the single appearance button in the header.",
+    "fa": "حالت سیستم/روشن/تاریک، پالت و کاهش حرکت از همان یک دکمهٔ ظاهر در سربرگ انتخاب می‌شوند."
+  },
+  "settings.appearance.open": {
+    "en": "Open appearance picker",
+    "fa": "باز کردن انتخاب ظاهر"
+  },
+  "settings.appearance.title": {
+    "en": "Appearance and language",
+    "fa": "ظاهر و زبان"
+  },
+  "settings.clearKey": {
+    "en": "Remove the saved key",
+    "fa": "پاک کردن کلید ذخیره‌شده"
+  },
+  "settings.confirmRevert": {
+    "en": "Restore the previous settings and local key file?",
+    "fa": "تنظیمات قبلی و فایل محلی کلیدها بازیابی شوند؟"
+  },
+  "settings.diagnosticsEmpty": {
+    "en": "Run the local check to see status and counts.",
+    "fa": "برای دیدن وضعیت و شمارش‌ها بررسی محلی را اجرا کنید."
+  },
+  "settings.diagnosticsHint": {
+    "en": "Status and counts only; no keys, private paths or terminal output.",
+    "fa": "فقط وضعیت و شمارش؛ بدون کلید، مسیر خصوصی یا خروجی ترمینال."
+  },
+  "settings.workspaceStop": {
+    "en": "Stop workspace",
+    "fa": "توقف کل برنامه"
+  },
+  "settings.workspaceStopConfirm": {
+    "en": "Stop this dashboard, its Herdr session and Paperclip (including its embedded database)? Unrelated services are not stopped.",
+    "fa": "داشبورد، نشست Herdr و Paperclip همین اجرا به همراه دیتابیس داخلی بسته شوند؟ سرویس‌های دیگر دست‌نخورده می‌مانند."
+  },
+  "settings.workspaceStopRequested": {
+    "en": "Shutdown started. Check the launcher window for final confirmation.",
+    "fa": "خاموش کردن شروع شد. تأیید نهایی را در پنجرهٔ ستاپ ببینید."
+  },
+  "settings.dashboardRestart": {
+    "en": "Restart dashboard only",
+    "fa": "فقط داشبورد را دوباره راه‌اندازی کن"
+  },
+  "settings.dashboardRestartConfirm": {
+    "en": "Restart this dashboard now? Paperclip and Herdr will keep running. Save any unsaved work first.",
+    "fa": "داشبورد همین حالا دوباره راه‌اندازی شود؟ Paperclip و Herdr به کار ادامه می‌دهند. تغییرات ذخیره‌نشده را ابتدا ذخیره کنید."
+  },
+  "settings.dashboardRestartStarting": {
+    "en": "Waiting for the dashboard to restart. Paperclip and Herdr are not restarted.",
+    "fa": "در انتظار راه‌اندازی دوبارهٔ داشبورد. Paperclip و Herdr دوباره راه‌اندازی نمی‌شوند."
+  },
+  "settings.dashboardRestartUnknown": {
+    "en": "Could not verify that a new dashboard instance is running. Refresh this page, or use the local launcher. Do not repeat the restart while this is unresolved.",
+    "fa": "راه‌اندازی نمونهٔ جدید داشبورد تأیید نشد. صفحه را تازه کنید یا از راه‌انداز محلی استفاده کنید. تا روشن شدن وضعیت دوباره راه‌اندازی نکنید."
+  },
+  "settings.dashboardRestartRejected": {
+    "en": "The dashboard restart was not accepted: {reason}",
+    "fa": "درخواست راه‌اندازی دوبارهٔ داشبورد پذیرفته نشد: {reason}"
+  },
+  "settings.diagnosticsTitle": {
+    "en": "Local diagnostics",
+    "fa": "عیب‌یابی محلی"
+  },
+  "settings.execution.auto": {
+    "en": "Automatic execution: off",
+    "fa": "اجرای خودکار: خاموش"
+  },
+  "settings.execution.concurrent": {
+    "en": "At most one run per newly enrolled member: on",
+    "fa": "حداکثر یک اجرا برای هر عضو تازه: فعال"
+  },
+  "settings.execution.concurrentShort": {
+    "en": "Max 1 concurrent run",
+    "fa": "حداکثر ۱ اجرای هم‌زمان"
+  },
+  "settings.execution.confirm": {
+    "en": "Warning and confirmation before every status change: on",
+    "fa": "هشدار و تأیید پیش از هر تغییر وضعیت: روشن"
+  },
+  "settings.execution.confirmShort": {
+    "en": "Confirm required",
+    "fa": "تأیید لازم"
+  },
+  "settings.execution.schedule": {
+    "en": "Scheduled execution: off (not available in this version)",
+    "fa": "اجرای زمان‌بندی‌شده: خاموش (در این نسخه در دسترس نیست)"
+  },
+  "settings.execution.scheduleShort": {
+    "en": "Schedule off",
+    "fa": "زمان‌بندی خاموش"
+  },
+  "settings.execution.title": {
+    "en": "Execution policy",
+    "fa": "سیاست اجرا"
+  },
+  "settings.herdr.executable": {
+    "en": "Full path to the Herdr executable",
+    "fa": "مسیر کامل فایل اجرایی Herdr"
+  },
+  "settings.herdr.placeholder": {
+    "en": "C:\\Users\\Me\\AppData\\Local\\Programs\\Herdr\\bin\\herdr.exe",
+    "fa": "C:\\Users\\Me\\AppData\\Local\\Programs\\Herdr\\bin\\herdr.exe"
+  },
+  "settings.herdr.title": {
+    "en": "Herdr",
+    "fa": "Herdr"
+  },
+  "settings.intro": {
+    "en": "Configure and test paths, connections and execution policy separately. Keys stay in the local store only.",
+    "fa": "مسیرها، اتصال‌ها و سیاست اجرا را جدا تنظیم و آزمایش کنید. کلیدها فقط در مخزن محلی می‌مانند."
+  },
+  "settings.kicker": {
+    "en": "05 / SETTINGS",
+    "fa": "۰۵ / تنظیمات"
+  },
+  "settings.openclaw.apiKey": {
+    "en": "API key (optional)",
+    "fa": "کلید API (اختیاری)"
+  },
+  "settings.openclaw.endpoint": {
+    "en": "Service address",
+    "fa": "نشانی سرویس"
+  },
+  "settings.openclaw.model": {
+    "en": "Model",
+    "fa": "مدل"
+  },
+  "settings.openclaw.title": {
+    "en": "OpenClaw and model",
+    "fa": "OpenClaw و مدل"
+  },
+  "settings.paperclip.apiKey": {
+    "en": "API key (optional)",
+    "fa": "کلید API (اختیاری)"
+  },
+  "settings.paperclip.companyId": {
+    "en": "Company ID (optional)",
+    "fa": "شناسهٔ شرکت (اختیاری)"
+  },
+  "settings.paperclip.title": {
+    "en": "Paperclip and company",
+    "fa": "Paperclip و شرکت"
+  },
+  "settings.paperclip.url": {
+    "en": "Paperclip base URL",
+    "fa": "آدرس پایهٔ Paperclip"
+  },
+  "settings.paths.hint": {
+    "en": "Folder discovery never runs a found file; roots are suggestions only.",
+    "fa": "کشف پوشه هیچ فایل پیدا‌شده‌ای را اجرا نمی‌کند و مسیرها فقط پیشنهاد می‌شوند."
+  },
+  "settings.paths.placeholder": {
+    "en": "D:\\Workspace",
+    "fa": "D:\\Workspace"
+  },
+  "settings.paths.roots": {
+    "en": "Suggested scan roots (one path per line)",
+    "fa": "ریشه‌های پیشنهادی اسکن (هر خط یک مسیر)"
+  },
+  "settings.paths.title": {
+    "en": "Paths",
+    "fa": "مسیرها"
+  },
+  "settings.revert": {
+    "en": "Revert to previous settings",
+    "fa": "بازگشت به تنظیمات قبلی"
+  },
+  "settings.reverted": {
+    "en": "Previous settings restored.",
+    "fa": "تنظیمات قبلی بازیابی شد."
+  },
+  "settings.runDiagnostics": {
+    "en": "Run check",
+    "fa": "اجرای بررسی"
+  },
+  "settings.save": {
+    "en": "Save settings",
+    "fa": "ذخیرهٔ تنظیمات"
+  },
+  "settings.saved": {
+    "en": "Settings saved. Secret values are not shown.",
+    "fa": "تنظیمات ذخیره شد. مقدار کلیدها نمایش داده نمی‌شود."
+  },
+  "settings.secretConfigured": {
+    "en": "Key is saved locally",
+    "fa": "کلید به‌صورت محلی ذخیره شده است"
+  },
+  "settings.secretMissing": {
+    "en": "No key is saved",
+    "fa": "کلیدی ذخیره نشده است"
+  },
+  "settings.secretNote": {
+    "en": "Secrets are kept encrypted with Windows DPAPI in the local state folder (Git-ignored). They never appear in responses, UI, diagnostics or exports.",
+    "fa": "کلیدها با DPAPI ویندوز در پوشهٔ محلی state (خارج از Git) رمزنگاری می‌شوند و هرگز در پاسخ، نمایش، عیب‌یابی یا خروجی نمی‌آیند."
+  },
+  "side.guide": {
+    "en": "SUGGESTED WORKFLOW",
+    "fa": "روال پیشنهادی"
+  },
+  "side.manage": {
+    "en": "+ Manage agents",
+    "fa": "+ افزودن یا مدیریت ایجنت"
+  },
+  "side.members": {
+    "en": "COMPANY ROSTER",
+    "fa": "اعضای شرکت"
+  },
+  "side.one": {
+    "en": "Set up the team",
+    "fa": "تیم را بچینید"
+  },
+  "side.oneHint": {
+    "en": "Link a Herdr session or use manual handoff.",
+    "fa": "نشست زندهٔ Herdr یا تحویل دستی."
+  },
+  "side.team": {
+    "en": "Your team",
+    "fa": "تیم این میز"
+  },
+  "side.three": {
+    "en": "Hand off the work",
+    "fa": "کار را تحویل دهید"
+  },
+  "side.threeHint": {
+    "en": "Start ready items under Company work.",
+    "fa": "از «کارهای شرکت»، فقط کار آماده را شروع کنید."
+  },
+  "side.two": {
+    "en": "Save your plan",
+    "fa": "طرح را ثبت کنید"
+  },
+  "side.twoHint": {
+    "en": "Choose an owner for each subtask.",
+    "fa": "مسئول هر زیرکار را خودتان انتخاب می‌کنید."
+  },
+  "state.active": {
+    "en": "Active",
+    "fa": "فعال"
+  },
+  "state.backlog": {
+    "en": "Backlog",
+    "fa": "در صف برنامه‌ریزی"
+  },
+  "state.blocked": {
+    "en": "Blocked",
+    "fa": "متوقف"
+  },
+  "state.cancelled": {
+    "en": "Cancelled",
+    "fa": "لغو"
+  },
+  "state.cleaning_up": {
+    "en": "Cleaning up",
+    "fa": "در حال پاک‌سازی"
+  },
+  "state.done": {
+    "en": "Done",
+    "fa": "پایان‌یافته"
+  },
+  "state.error": {
+    "en": "Run error",
+    "fa": "خطای اجرا"
+  },
+  "state.idle": {
+    "en": "Idle",
+    "fa": "آزاد"
+  },
+  "state.in_progress": {
+    "en": "In progress",
+    "fa": "در حال انجام"
+  },
+  "state.in_review": {
+    "en": "In review",
+    "fa": "در بازبینی"
+  },
+  "state.paused": {
+    "en": "Paused",
+    "fa": "مکث"
+  },
+  "state.pausing": {
+    "en": "Pausing",
+    "fa": "در حال مکث"
+  },
+  "state.pending_approval": {
+    "en": "Pending approval",
+    "fa": "منتظر تأیید"
+  },
+  "state.preparing": {
+    "en": "Preparing",
+    "fa": "در حال آماده‌سازی"
+  },
+  "state.rejected": {
+    "en": "Rejected",
+    "fa": "ردشده"
+  },
+  "state.resuming": {
+    "en": "Resuming",
+    "fa": "در حال ادامه"
+  },
+  "state.running": {
+    "en": "Running",
+    "fa": "در حال اجرا"
+  },
+  "state.terminated": {
+    "en": "Terminated",
+    "fa": "خاتمه‌یافته"
+  },
+  "state.terminating": {
+    "en": "Terminating",
+    "fa": "در حال خاتمه"
+  },
+  "state.todo": {
+    "en": "Ready",
+    "fa": "آمادهٔ اجرا"
+  },
+  "state.unknown": {
+    "en": "Unknown",
+    "fa": "نامشخص"
+  },
+  "state.verificationFailed": {
+    "en": "Verification failed",
+    "fa": "تأیید اجرا ناموفق"
+  },
+  "state.verifying": {
+    "en": "Verifying execution",
+    "fa": "در حال تأیید اجرا"
+  },
+  "state.working": {
+    "en": "Working",
+    "fa": "مشغول"
+  },
+  "step.description": {
+    "en": "Subtask description",
+    "fa": "شرح زیرکار"
+  },
+  "step.notes": {
+    "en": "Description & acceptance criteria (optional)",
+    "fa": "شرح و معیار پذیرش (اختیاری)"
+  },
+  "step.number": {
+    "en": "Step {n}",
+    "fa": "مرحلهٔ {n}"
+  },
+  "step.owner": {
+    "en": "Assigned agent",
+    "fa": "ایجنت مسئول"
+  },
+  "step.placeholder": {
+    "en": "What should this step deliver?",
+    "fa": "خروجی مشخص این مرحله"
+  },
+  "step.remove": {
+    "en": "Remove",
+    "fa": "حذف"
+  },
+  "step.select": {
+    "en": "Select an owner…",
+    "fa": "انتخاب مسئول…"
+  },
+  "step.title": {
+    "en": "Subtask title",
+    "fa": "عنوان زیرکار"
+  },
+  "team.approvals": {
+    "en": "Review hire",
+    "fa": "تأیید استخدام"
+  },
+  "team.approveHint": {
+    "en": "Review the hire under Paperclip → Approvals before assigning work.",
+    "fa": "در Paperclip، بخش Approvals، استخدام را بررسی کنید؛ سپس می‌توانید کار واگذار کنید."
+  },
+  "team.awaiting": {
+    "en": "Awaiting a hiring decision in Paperclip → Approvals.",
+    "fa": "در انتظار تأیید استخدام در Paperclip ← Approvals"
+  },
+  "team.board": {
+    "en": "Member in Paperclip",
+    "fa": "عضو در Paperclip"
+  },
+  "team.chooseServer": {
+    "en": "Select the server session that owns the agent pane; names can repeat across sessions.",
+    "fa": "نشست سروری را که پنجرهٔ ایجنت در آن باز است انتخاب کنید؛ نام ایجنت‌ها بین نشست‌ها می‌تواند تکراری باشد."
+  },
+  "team.configureTest": {
+    "en": "Configuration & agent test",
+    "fa": "تنظیمات و آزمون اجرا"
+  },
+  "team.confirmWake": {
+    "en": "Request a Paperclip run for {name}?",
+    "fa": "برای {name} در Paperclip درخواست اجرا ارسال شود؟"
+  },
+  "team.empty": {
+    "en": "No members yet. Registered agents and their status will appear here.",
+    "fa": "هنوز عضوی در دسترس نیست. بعد از ثبت، نام و وضعیت تأیید اینجا نمایش داده می‌شود."
+  },
+  "team.enroll": {
+    "en": "Register an agent",
+    "fa": "ثبت یک ایجنت"
+  },
+  "team.exists": {
+    "en": "{name} is already a member of this company.",
+    "fa": "{name} از قبل عضو همین شرکت است."
+  },
+  "team.intro": {
+    "en": "These are members of your Paperclip company, not a list of installed programs.",
+    "fa": "این‌ها اعضای شرکت شما در Paperclip هستند، نه فهرست برنامه‌های نصب‌شده."
+  },
+  "team.kicker": {
+    "en": "02 / COMPANY ROSTER",
+    "fa": "۰۲ / اعضای شرکت"
+  },
+  "team.linked": {
+    "en": "Linked — Herdr session",
+    "fa": "متصل — نشست Herdr"
+  },
+  "team.linkedHint": {
+    "en": "Open herdr in a project terminal. Inside its pane start the agent (agy for Antigravity). Select the server session, then the agent in that session.",
+    "fa": "در ترمینال پروژه herdr را باز کنید؛ داخل پنجرهٔ آن ایجنت را اجرا کنید (برای Antigravity: دستور agy). اول نشست سرور و بعد ایجنت همان نشست را انتخاب کنید."
+  },
+  "team.manual": {
+    "en": "Manual — copy the work sheet",
+    "fa": "دستی — کپی برگهٔ کار در برنامه"
+  },
+  "team.native": {
+    "en": "Paperclip native (no Herdr)",
+    "fa": "اجرای مستقیم Paperclip (بدون Herdr)"
+  },
+  "team.nativeHint": {
+    "en": "If Paperclip supports the agent, choose its adapter and configure it in Paperclip. No Herdr session or profile is needed. Refresh Team Desk after the agent is saved.",
+    "fa": "اگر Paperclip از این ایجنت پشتیبانی می‌کند، نوع اجرا و تنظیماتش را همان‌جا انتخاب کنید. نیازی به نشست یا پروفایل Herdr نیست. پس از ذخیرهٔ ایجنت، فهرست Team Desk را تازه کنید."
+  },
+  "team.nativeSetup": {
+    "en": "Add native agent in Paperclip",
+    "fa": "افزودن ایجنت مستقیم در Paperclip"
+  },
+  "team.nativeUnavailable": {
+    "en": "Connect to a Paperclip team to open its agent setup.",
+    "fa": "برای باز کردن تنظیمات ایجنت، ابتدا به یک تیم Paperclip وصل شوید."
+  },
+  "management.nativeHint": {
+    "en": "Paperclip runs this agent directly. Herdr is not required. Configure its adapter, model and credentials on the Paperclip runtime page.",
+    "fa": "Paperclip این ایجنت را مستقیم اجرا می‌کند؛ Herdr لازم نیست. نوع اجرا، مدل و اطلاعات اتصال را در صفحهٔ اجرای Paperclip تنظیم کنید."
+  },
+  "team.manualHint": {
+    "en": "Open the agent (e.g. Freebuff) and paste its work sheet there. The desk sends no keystrokes.",
+    "fa": "برنامهٔ ایجنت، مثلاً Freebuff، را باز کنید و برگهٔ کار را آنجا بچسبانید. میز کار هیچ کلیدی به پنجره نمی‌فرستد."
+  },
+  "team.match": {
+    "en": "Choose the detected agent in {session}.",
+    "fa": "ایجنت شناسایی‌شده در نشست {session} را انتخاب کنید."
+  },
+  "team.memberWork": {
+    "en": "Member’s work",
+    "fa": "کارهای این عضو"
+  },
+  "team.method": {
+    "en": "Handoff method",
+    "fa": "روش تحویل"
+  },
+  "team.name": {
+    "en": "Name in Paperclip",
+    "fa": "نام در Paperclip"
   },
   "team.nativeHermes": {
     "en": "Native Paperclip adapter. It does not use a Herdr pane.",
     "fa": "این آداپتور را خود Paperclip اجرا می‌کند؛ از پنجرهٔ Herdr استفاده نمی‌کند."
   },
-  "err.hermesOutput": {
-    "en": "This native Hermes adapter has no linked Herdr terminal. Inspect its runs in Paperclip instead.",
-    "fa": "این آداپتور بومی Hermes به ترمینال Herdr وصل نیست. گزارش اجراهایش را در خود Paperclip ببینید."
+  "team.noDetected": {
+    "en": "Herdr session {session} is running, but no supported coding agent was detected. Open a pane in that session, start your agent CLI there (for example, agy or codex if installed), sign in if needed, then choose Find sessions. An ordinary shell is not an agent.",
+    "fa": "نشست {session} در Herdr فعال است، ولی عامل برنامه‌نویسی پشتیبانی‌شده‌ای پیدا نشد. در همان نشست یک پنجره باز کنید، ابزار خط فرمان عامل (مثلاً agy یا codex، اگر نصب است) را در آن اجرا کنید، در صورت نیاز وارد حساب شوید و دوباره «یافتن نشست‌ها» را بزنید. ترمینال خالی عامل نیست."
+  },
+  "team.discoveryStopped": {
+    "en": "Herdr found {count} stopped session(s), but none are running. Reopen Herdr on the host computer, then start a supported agent inside a pane and choose Find sessions.",
+    "fa": "Herdr تعداد {count} نشست متوقف‌شده پیدا کرد، ولی هیچ‌کدام فعال نیستند. روی رایانهٔ میزبان Herdr را دوباره باز کنید، یک عامل پشتیبانی‌شده را در پنجرهٔ همان نشست اجرا کنید و سپس «یافتن نشست‌ها» را بزنید."
+  },
+  "team.discoveryUnreachable": {
+    "en": "The dashboard cannot reach Herdr. Check the executable in Settings → Diagnostics, then run Herdr and the dashboard under the same OS account and environment (Windows or WSL). Details: {reason}",
+    "fa": "داشبورد به Herdr دسترسی ندارد. فایل اجرایی را در تنظیمات ← عیب‌یابی بررسی کنید و Herdr و داشبورد را با همان حساب کاربری و در یک محیط (ویندوز یا WSL) اجرا کنید. جزئیات: {reason}"
+  },
+  "team.discoveryFailed": {
+    "en": "Could not complete Herdr discovery: {reason} Check diagnostics, then retry Find sessions.",
+    "fa": "جست‌وجوی Herdr کامل نشد: {reason} عیب‌یابی را بررسی کنید و دوباره «یافتن نشست‌ها» را بزنید."
+  },
+  "team.discoveryDiagnostics": {
+    "en": "Open service diagnostics",
+    "fa": "باز کردن عیب‌یابی سرویس‌ها"
+  },
+  "team.discoveryBadResponse": {
+    "en": "The dashboard received an incomplete discovery response.",
+    "fa": "داشبورد پاسخ ناقصی برای جست‌وجو دریافت کرد."
+  },
+  "team.noServer": {
+    "en": "No running Herdr session was found. On the host computer, open Herdr in a terminal and leave the session open. Start a supported agent inside a pane, then choose Find sessions. Windows and WSL sessions are separate.",
+    "fa": "هیچ نشست فعالی در Herdr پیدا نشد. روی رایانهٔ میزبان، Herdr را در ترمینال باز کنید و نشست را باز بگذارید. یک عامل پشتیبانی‌شده را در یکی از پنجره‌های همان نشست اجرا کنید و سپس «یافتن نشست‌ها» را بزنید. نشست‌های ویندوز و WSL جدا هستند."
+  },
+  "team.once": {
+    "en": "Once per member",
+    "fa": "یک‌بار برای هر عضو"
+  },
+  "team.other": {
+    "en": "Other agent",
+    "fa": "ایجنت دیگر"
+  },
+  "team.output": {
+    "en": "Herdr output",
+    "fa": "خروجی Herdr"
+  },
+  "team.pickAgain": {
+    "en": "Select the live session again.",
+    "fa": "نشست زنده را دوباره انتخاب کنید."
+  },
+  "team.preset": {
+    "en": "Preset",
+    "fa": "پیش‌تنظیم"
+  },
+  "team.readyHint": {
+    "en": "You can assign work once the member is ready.",
+    "fa": "وقتی وضعیت عضو فعال یا آزاد شد، در میز تقسیم کار قابل انتخاب است."
+  },
+  "team.register": {
+    "en": "Register with company",
+    "fa": "ثبت در شرکت"
+  },
+  "team.roster": {
+    "en": "Registered members",
+    "fa": "اعضای ثبت‌شده"
+  },
+  "team.saved": {
+    "en": "Registered {name} in Paperclip.",
+    "fa": "{name} در Paperclip ثبت شد."
+  },
+  "team.saving": {
+    "en": "Registering member…",
+    "fa": "در حال ثبت عضو…"
+  },
+  "team.scan": {
+    "en": "↻ Find sessions",
+    "fa": "↻ یافتن نشست‌ها"
+  },
+  "team.scanning": {
+    "en": "Reading live sessions…",
+    "fa": "در حال خواندن نشست‌ها…"
+  },
+  "team.selectAgent": {
+    "en": "Select a detected agent…",
+    "fa": "انتخاب ایجنت شناسایی‌شده…"
+  },
+  "team.selectSession": {
+    "en": "Select a session…",
+    "fa": "انتخاب نشست…"
+  },
+  "team.session": {
+    "en": "Live Herdr session",
+    "fa": "نشست زندهٔ Herdr"
+  },
+  "team.sessionAgent": {
+    "en": "Detected agent in this session",
+    "fa": "ایجنت شناسایی‌شده در این نشست"
+  },
+  "team.shortManual": {
+    "en": "Manual handoff",
+    "fa": "تحویل دستی"
+  },
+  "team.toPlan": {
+    "en": "Open planner →",
+    "fa": "رفتن به تقسیم کار ←"
+  },
+  "team.useManual": {
+    "en": "Continue with manual handoff",
+    "fa": "ادامه با تحویل دستی"
+  },
+  "team.verifyHint": {
+    "en": "Paperclip is withholding runs. Open the saved agent’s configuration, choose Run test, then Test details. Fix the first error or warning before choosing Retry now.",
+    "fa": "Paperclip هنوز اجازهٔ اجرا نمی‌دهد. تنظیمات همین عضو را باز کنید و Run test سپس Test details را بزنید. اول علت خطا یا هشدار را رفع کنید، بعد Retry now را بزنید."
+  },
+  "team.wake": {
+    "en": "Wake agent",
+    "fa": "بیدارباش"
+  },
+  "team.woke": {
+    "en": "Wake request sent to Paperclip.",
+    "fa": "درخواست بیدارباش به Paperclip ارسال شد."
+  },
+  "template.applied": {
+    "en": "Draft filled from “{name}”. Nothing was sent or run.",
+    "fa": "پیش‌نویس با «{name}» پر شد. هیچ چیزی ارسال یا اجرا نشد."
+  },
+  "template.build": {
+    "en": "Implement the change",
+    "fa": "پیاده‌سازی تغییر"
+  },
+  "template.dcc.1": {
+    "en": "Prepare the DCC demo scenario and sample inputs",
+    "fa": "آماده کردن سناریوی دمو و ورودی‌های نمونهٔ DCC"
+  },
+  "template.dcc.2": {
+    "en": "Build the DCC handoff package and checklist",
+    "fa": "ساخت بستهٔ تحویل DCC و چک‌لیست"
+  },
+  "template.dcc.3": {
+    "en": "Run the handoff review and record open points",
+    "fa": "انجام بازبینی تحویل و ثبت نکات باز"
+  },
+  "template.dcc.name": {
+    "en": "DCC demo and handoff",
+    "fa": "دمو و تحویل DCC"
+  },
+  "template.define": {
+    "en": "Define requirements and acceptance criteria",
+    "fa": "تعریف نیاز و معیار پذیرش"
+  },
+  "template.needTitle": {
+    "en": "Enter a parent title first so the template can name the steps.",
+    "fa": "ابتدا عنوان کار اصلی را وارد کنید تا الگو نام گام‌ها را بسازد."
+  },
+  "template.noneSelected": {
+    "en": "Choose a draft template first.",
+    "fa": "ابتدا یک الگوی پیش‌نویس انتخاب کنید."
+  },
+  "template.ownerReason.fallback": {
+    "en": "Suggested: {name} — available eligible member",
+    "fa": "پیشنهاد: {name} — عضو واجد شرایط در دسترس"
+  },
+  "template.ownerReason.linked": {
+    "en": "Suggested: {name} — linked execution member",
+    "fa": "پیشنهاد: {name} — عضو متصل اجرایی"
+  },
+  "template.ownerReason.manual": {
+    "en": "Suggested: {name} — manual handoff member",
+    "fa": "پیشنهاد: {name} — عضو تحویل دستی"
+  },
+  "template.ownerReason.readyLinked": {
+    "en": "Suggested: {name} — linked and ready at the last check",
+    "fa": "پیشنهاد: {name} — متصل و آماده در آخرین بررسی"
+  },
+  "template.ownerReason.readyManual": {
+    "en": "Suggested: {name} — manual member, ready at the last check",
+    "fa": "پیشنهاد: {name} — عضو دستی، آماده در آخرین بررسی"
+  },
+  "template.ownerReason.user": {
+    "en": "Owner chosen by you",
+    "fa": "مسئول را خودتان انتخاب کردید"
+  },
+  "template.pdf.1": {
+    "en": "Extract the sample PDF text and keep the layout notes",
+    "fa": "استخراج متن PDF نمونه و ثبت نکات چیدمان"
+  },
+  "template.pdf.2": {
+    "en": "Translate the sample and apply the glossary",
+    "fa": "ترجمهٔ نمونه و اعمال واژه‌نامه"
+  },
+  "template.pdf.3": {
+    "en": "Compare source and translation, then report gaps",
+    "fa": "مقایسهٔ متن مبدأ و ترجمه و گزارش کاستی‌ها"
+  },
+  "template.pdf.name": {
+    "en": "PDF translation sample",
+    "fa": "نمونهٔ ترجمه PDF"
+  },
+  "template.research.1": {
+    "en": "Define the market questions and target segment",
+    "fa": "تعیین پرسش‌های بازار و بخش هدف"
+  },
+  "template.research.2": {
+    "en": "Collect public competitor facts and cite sources",
+    "fa": "گردآوری اطلاعات عمومی رقبا و ثبت منابع"
+  },
+  "template.research.3": {
+    "en": "Draft the short introduction and list open questions",
+    "fa": "نوشتن پیش‌نویس معرفی کوتاه و فهرست پرسش‌های باز"
+  },
+  "template.research.name": {
+    "en": "Market research and intro draft",
+    "fa": "تحقیق بازار و پیش‌نویس معرفی"
+  },
+  "template.test": {
+    "en": "Test and report the result",
+    "fa": "آزمون و گزارش نتیجه"
+  },
+  "wizard.current": {
+    "en": "Next step",
+    "fa": "قدم بعدی"
+  },
+  "wizard.hint": {
+    "en": "Each step is checked live; nothing is enrolled until you click Quick enroll.",
+    "fa": "هر مرحله به‌صورت زنده بررسی می‌شود؛ تا وقتی «ثبت سریع» را نزنید هیچ عضوی ثبت نمی‌شود."
+  },
+  "wizard.kicker": {
+    "en": "First-run setup",
+    "fa": "راه‌اندازی اولیه"
+  },
+  "wizard.openAgents": {
+    "en": "Open Agents",
+    "fa": "رفتن به ایجنت‌ها"
+  },
+  "wizard.openSettings": {
+    "en": "Open Settings",
+    "fa": "رفتن به تنظیمات"
+  },
+  "wizard.reason.herdrUnavailable": {
+    "en": "Herdr discovery failed: {reason}",
+    "fa": "کشف Herdr ناموفق بود: {reason}"
+  },
+  "wizard.reason.noCompany": {
+    "en": "No company found or selected. Set it in Settings.",
+    "fa": "شرکتی پیدا یا انتخاب نشد. آن را در تنظیمات مشخص کنید."
+  },
+  "wizard.reason.sessionStopped": {
+    "en": "The saved Herdr session is stopped. No Herdr terminal is open. In PowerShell, go to the dashboard project folder and run .\\setup-dashboard.cmd -OpenHerdr. In the Herdr pane, type your installed agent’s command (for example, codex), keep it open, then click Check Herdr again.",
+    "fa": "نشست ذخیره‌شدهٔ Herdr متوقف است. هیچ ترمینال Herdr باز نیست. در PowerShell از پوشهٔ پروژه، دستور .\\setup-dashboard.cmd -OpenHerdr را بزنید. داخل پنجرهٔ Herdr دستور ایجنت نصب‌شده‌تان، مثلاً codex، را اجرا کنید. پنجره را باز بگذارید و «بررسی دوبارهٔ Herdr» را بزنید."
+  },
+  "wizard.reason.partialTarget": {
+    "en": "Herdr is open, but the agent check was incomplete. Keep the terminal open, then click Check Herdr again.",
+    "fa": "Herdr باز است، اما بررسی ایجنت‌ها کامل نشد. پنجره را باز بگذارید و «بررسی دوبارهٔ Herdr» را بزنید."
+  },
+  "wizard.checkHerdr": {
+    "en": "Check Herdr again",
+    "fa": "بررسی دوبارهٔ Herdr"
+  },
+  "wizard.reason.noLinked": {
+    "en": "{unbound} detected agent(s) are waiting; use Quick enroll in Agents.",
+    "fa": "{unbound} ایجنت شناسایی‌شده در انتظار است؛ در بخش ایجنت‌ها از «ثبت سریع» استفاده کنید."
+  },
+  "wizard.reason.noSession": {
+    "en": "No Herdr terminal is open. In PowerShell, go to the dashboard project folder and run .\\setup-dashboard.cmd -OpenHerdr. In the Herdr pane, type your installed agent’s command (for example, codex), keep it open, then click Check Herdr again.",
+    "fa": "هیچ ترمینال Herdr باز نیست. در PowerShell از پوشهٔ پروژه، دستور .\\setup-dashboard.cmd -OpenHerdr را بزنید. داخل پنجرهٔ Herdr دستور ایجنت نصب‌شده‌تان، مثلاً codex، را اجرا کنید. پنجره را باز بگذارید و «بررسی دوبارهٔ Herdr» را بزنید."
+  },
+  "wizard.reason.noTarget": {
+    "en": "Herdr is open, but no supported coding agent was detected. In the open Herdr pane, type your installed agent’s command (for example, codex), finish sign-in if asked, then click Check Herdr again. A PowerShell prompt alone is not an agent.",
+    "fa": "Herdr باز است، اما ایجنت سازگاری پیدا نشد. داخل همان پنجرهٔ Herdr دستور ایجنت نصب‌شده‌تان، مثلاً codex، را بزنید. اگر ورود خواست، وارد شوید و «بررسی دوبارهٔ Herdr» را بزنید. باز بودن PowerShell به‌تنهایی کافی نیست."
+  },
+  "wizard.reason.paperclipOffline": {
+    "en": "Paperclip did not answer. Check that it is running and its URL in Settings.",
+    "fa": "Paperclip پاسخ نداد. اجرا بودن آن و نشانی‌اش را در تنظیمات بررسی کنید."
+  },
+  "wizard.step.company": {
+    "en": "Select a company",
+    "fa": "انتخاب شرکت"
+  },
+  "wizard.step.enroll": {
+    "en": "Link the detected agent",
+    "fa": "اتصال ایجنت شناسایی‌شده"
+  },
+  "wizard.step.herdr": {
+    "en": "Check the Herdr connection",
+    "fa": "بررسی اتصال Herdr"
+  },
+  "wizard.step.paperclip": {
+    "en": "Check the Paperclip connection",
+    "fa": "بررسی اتصال Paperclip"
+  },
+  "wizard.step.session": {
+    "en": "Open a Herdr terminal",
+    "fa": "باز کردن ترمینال Herdr"
+  },
+  "wizard.step.target": {
+    "en": "Start a coding agent inside Herdr",
+    "fa": "اجرای ایجنت برنامه‌نویسی داخل Herdr"
+  },
+  "wizard.title": {
+    "en": "Connect Paperclip, Herdr and your first agent",
+    "fa": "Paperclip، Herdr و اولین ایجنت را وصل کنید"
+  },
+  "work.all": {
+    "en": "All members",
+    "fa": "همهٔ اعضا"
+  },
+  "work.allProjects": {
+    "en": "All projects",
+    "fa": "همهٔ پروژه‌ها"
+  },
+  "work.boardIssue": {
+    "en": "Issue in Paperclip",
+    "fa": "تیکت در Paperclip"
+  },
+  "work.boardReview": {
+    "en": "Review in Paperclip",
+    "fa": "بازبینی در Paperclip"
+  },
+  "work.checkTitle": {
+    "en": "Check the saved title",
+    "fa": "عنوان ذخیره‌شده را بررسی کنید"
+  },
+  "work.colActions": {
+    "en": "Actions",
+    "fa": "اقدام‌ها"
+  },
+  "work.colOwner": {
+    "en": "Owner",
+    "fa": "مسئول"
+  },
+  "work.colProject": {
+    "en": "Project",
+    "fa": "پروژه"
+  },
+  "work.colRun": {
+    "en": "Run",
+    "fa": "اجرا"
+  },
+  "work.colStatus": {
+    "en": "Status",
+    "fa": "وضعیت"
+  },
+  "work.colTask": {
+    "en": "Task",
+    "fa": "کار"
+  },
+  "work.confirmManual": {
+    "en": "Start this task manually? Nothing will be sent to a terminal.",
+    "fa": "این کار را دستی شروع می‌کنید؟ متنی به ترمینال ارسال نمی‌شود."
+  },
+  "work.confirmRelease": {
+    "en": "Move this issue from Backlog to Todo? Paperclip may run the assigned agent.",
+    "fa": "این کار از Backlog وارد Todo شود؟ Paperclip ممکن است ایجنت مسئول را اجرا کند."
+  },
+  "work.confirmReview": {
+    "en": "Is this manual task ready for review?",
+    "fa": "این کار دستی آمادهٔ بازبینی است؟"
+  },
+  "work.dashboardTitleExample": {
+    "en": "Build a unified Paperclip+Herdr dashboard",
+    "fa": "ایجاد داشبورد یکپارچه Paperclip+Herdr"
+  },
+  "work.editTitle": {
+    "en": "Edit the title in Paperclip",
+    "fa": "اصلاح عنوان در Paperclip"
+  },
+  "work.empty": {
+    "en": "No open issues match this view.",
+    "fa": "در این نما کار بازی وجود ندارد."
+  },
+  "work.heading": {
+    "en": "Open work",
+    "fa": "کارهای باز"
+  },
+  "work.intro": {
+    "en": "Track each subtask, its parent, owner and current status.",
+    "fa": "مسئول، کار مادر و وضعیت هر زیرکار را اینجا دنبال کنید."
+  },
+  "work.kicker": {
+    "en": "03 / ISSUE BOARD",
+    "fa": "۰۳ / تابلوی شرکت"
+  },
+  "work.new": {
+    "en": "+ New plan",
+    "fa": "+ طرح جدید"
+  },
+  "work.owner": {
+    "en": "Owner",
+    "fa": "مسئول"
+  },
+  "work.ownerLine": {
+    "en": "Owner: {name}",
+    "fa": "مسئول: {name}"
+  },
+  "work.parentLine": {
+    "en": "Parent: {name}",
+    "fa": "کار مادر: {name}"
+  },
+  "work.project": {
+    "en": "Project",
+    "fa": "پروژه"
+  },
+  "work.projectFiltered": {
+    "en": "Project: {name}",
+    "fa": "پروژه: {name}"
+  },
+  "work.projectRequiredHint": {
+    "en": "Choose a project in the planner before creating a new task.",
+    "fa": "پیش از ساخت کار جدید، پروژه را در طرح کار انتخاب کنید."
+  },
+  "work.release": {
+    "en": "Release to queue",
+    "fa": "ارسال به صف اجرا"
+  },
+  "work.releaseWarning": {
+    "en": "Releasing a connected task moves it to Todo and may start a Paperclip run immediately.",
+    "fa": "ارسال کار متصل به صف اجرا وضعیت را به Todo می‌برد و ممکن است همان لحظه اجرا را آغاز کند."
+  },
+  "work.released": {
+    "en": "Queued for the assigned agent. Check the actual status in Paperclip.",
+    "fa": "کار به صف اجرای مسئول رفت. وضعیت واقعی را در Paperclip پیگیری کنید."
+  },
+  "work.reviewed": {
+    "en": "Human review requested. Open “Review in Paperclip” to check the result.",
+    "fa": "درخواست بازبینی انسانی روی تیکت ثبت شد. از «بازبینی در Paperclip» نتیجه را بررسی کنید."
+  },
+  "work.runStatusCheck": {
+    "en": "Check status",
+    "fa": "بررسی وضعیت"
+  },
+  "work.sheet": {
+    "en": "Work sheet",
+    "fa": "برگهٔ کار"
+  },
+  "work.split": {
+    "en": "Split this issue",
+    "fa": "تقسیم این کار"
+  },
+  "work.startManual": {
+    "en": "Start manually",
+    "fa": "شروع دستی"
+  },
+  "work.started": {
+    "en": "Manual work started. Copy the work sheet.",
+    "fa": "کار دستی شروع شد؛ برگهٔ کار را کپی کنید."
+  },
+  "work.suggestDashboardTitle": {
+    "en": "If this task is to build the dashboard, a possible title is:",
+    "fa": "اگر کار این تیکت ساخت داشبورد است، عنوان پیشنهادی:"
+  },
+  "work.techIds": {
+    "en": "Technical IDs",
+    "fa": "شناسه‌های فنی"
+  },
+  "work.titleWarning": {
+    "en": "{id} is the issue ID. If the title is also unreadable in Paperclip, click the title on that same issue and enter one that matches its description. The placeholders cannot tell us the original words.",
+    "fa": "{id} شناسهٔ تیکت است. اگر عنوان در خود Paperclip هم ناخواناست، روی عنوان همان تیکت کلیک کنید و عنوانی مطابق شرح کار بنویسید. از روی این نشانه‌ها نمی‌شود کلمات اصلی را بازیابی کرد."
+  },
+  "work.toReview": {
+    "en": "Ready for review",
+    "fa": "آمادهٔ بازبینی"
+  },
+  "work.unassigned": {
+    "en": "Unassigned",
+    "fa": "واگذار نشده"
+  },
+  "team.managed": {
+    "en": "Managed Herdr CLI",
+    "fa": "اجرای خودکار CLI با Herdr"
+  },
+  "team.managedHint": {
+    "en": "Paperclip opens a fresh Herdr session for each task using a local launch profile. Noninteractive CLI only.",
+    "fa": "پیپرکلیپ برای هر وظیفه، با یک پروفایل محلی نشست جداگانهٔ Herdr باز می‌کند. فقط CLI غیرتعاملی."
+  },
+  "team.profile": {
+    "en": "Local launch profile",
+    "fa": "پروفایل اجرای محلی"
+  },
+  "team.profileChoose": {
+    "en": "Select a launch profile",
+    "fa": "پروفایل اجرا را انتخاب کنید"
+  },
+  "team.profilesReady": {
+    "en": "Profiles configured on this computer. No agent is started here.",
+    "fa": "پروفایل‌های تنظیم‌شده روی همین رایانه. در این مرحله ایجنتی اجرا نمی‌شود."
+  },
+  "team.profilesEmpty": {
+    "en": "No profiles yet. See Managed Herdr in the guide and add herdr-profiles.json in the data folder's dashboard subfolder.",
+    "fa": "هنوز پروفایلی نیست. طبق راهنما، herdr-profiles.json را در زیرپوشهٔ dashboard مسیر داده بسازید."
+  },
+  "team.profilesRefresh": {
+    "en": "Refresh profiles",
+    "fa": "بازخوانی پروفایل‌ها"
+  },
+  "err.managedProfile": {
+    "en": "The local managed Herdr profile is missing or invalid. Check the data folder and profile settings.",
+    "fa": "پروفایل محلی Herdr موجود نیست یا تنظیماتش معتبر نیست. مسیر داده و تنظیمات پروفایل را بررسی کنید."
+  },
+  "guide.nav": {
+    "en": "Work guide",
+    "fa": "راهنمای کار"
+  },
+  "guide.kicker": {
+    "en": "TEAM DESK / GETTING STARTED",
+    "fa": "میز کار تیمی / شروع کار"
+  },
+  "guide.intro": {
+    "en": "Learn how to add an agent, connect it to Herdr, and hand off your first task.",
+    "fa": "یاد بگیرید چطور یک ایجنت اضافه کنید، آن را به Herdr وصل کنید و اولین کار را به آن بسپارید."
+  },
+  "guide.roles": {
+    "en": "What does each tool do?",
+    "fa": "هر ابزار چه کاری انجام می‌دهد؟"
+  },
+  "guide.roles.paper": {
+    "en": "Paperclip keeps your projects, agents, task assignments and review status. Team Desk puts these controls in one place.",
+    "fa": "Paperclip پروژه‌ها، ایجنت‌ها، مسئول هر کار و وضعیت بازبینی را نگه می‌دارد. Team Desk این‌ها را در یک داشبورد جمع می‌کند."
+  },
+  "guide.roles.herdr": {
+    "en": "Herdr is a terminal manager. A session contains terminal panes where agents can run. Opening Herdr does not start an agent; typing a name in Team Desk only creates a display label.",
+    "fa": "Herdr مدیر پنجره‌های ترمینال است. هر نشست چند پنجرهٔ ترمینال دارد که ایجنت می‌تواند در آن‌ها اجرا شود. باز کردن Herdr ایجنتی را اجرا نمی‌کند و اسمی که در Team Desk می‌نویسید فقط نام نمایشی است."
+  },
+  "guide.routes": {
+    "en": "Choose how the agent gets work",
+    "fa": "انتخاب کنید کار چطور به ایجنت برسد"
+  },
+  "guide.manual": {
+    "en": "Copy the task myself",
+    "fa": "خودم کار را کپی می‌کنم"
+  },
+  "guide.manual.body": {
+    "en": "Choose Manual handoff. A name is enough. Copy the task into the agent you already use and bring the result back for review. Works with desktop and browser agents; no Herdr needed.",
+    "fa": "«تحویل دستی» را انتخاب کنید. یک اسم کافی است. متن کار را در ایجنتی که استفاده می‌کنید کپی کنید و نتیجه را برای بازبینی برگردانید. برای ایجنت‌های دسکتاپ و مرورگر هم جواب می‌دهد؛ Herdr لازم نیست."
+  },
+  "guide.linked": {
+    "en": "Connect an agent that's already open",
+    "fa": "اتصال به ایجنتی که باز است"
+  },
+  "guide.linked.body": {
+    "en": "Choose Linked Herdr terminal. Start the installed agent inside a Herdr pane, then use Find sessions and select the detected agent. Keep that session running. A plain terminal or an unrecognized agent will not appear in the picker.",
+    "fa": "«متصل به نشست Herdr» را انتخاب کنید. ایجنتِ نصب‌شده را در یکی از پنجره‌های Herdr اجرا کنید، «یافتن نشست‌ها» را بزنید و ایجنتِ شناسایی‌شده را انتخاب کنید. نشست را باز نگه دارید. ترمینال خالی یا ایجنتی که شناسایی نشده در فهرست نمی‌آید."
+  },
+  "guide.managed": {
+    "en": "Let Team Desk start the agent",
+    "fa": "برنامه خودش ایجنت را اجرا کند"
+  },
+  "guide.managed.body": {
+    "en": "Choose Managed Herdr CLI only for command-line tools that can take a task without prompting. On Windows, an operator must first define an approved profile in dashboard/herdr-profiles.json under the data folder: the executable path, its arguments, and the working folder. Select that profile in Team Desk. Each released task gets its own session. A display name or desktop app does not create a profile.",
+    "fa": "«اجرای خودکار CLI با Herdr» فقط برای ابزار خط فرمانی است که بدون سؤال و دخالت کاربر کار می‌کند. در ویندوز ابتدا مدیر سیستم در فایل dashboard/herdr-profiles.json داخل پوشهٔ داده‌ها پروفایل تأییدشده می‌سازد: مسیر فایل اجرایی، آرگومان‌ها و پوشهٔ کار. آن پروفایل را در Team Desk انتخاب کنید. هر کارِ ارسال‌شده نشست خودش را دارد. اسم نمایشی یا نصب نسخهٔ دسکتاپ، پروفایل اجرا نمی‌سازد."
+  },
+  "guide.native": {
+    "en": "Use a native Paperclip agent",
+    "fa": "استفاده از ایجنت بومی Paperclip"
+  },
+  "guide.native.body": {
+    "en": "If Paperclip has a suitable adapter for your agent, configure it in Paperclip. You do not need to set up Herdr for that agent.",
+    "fa": "اگر Paperclip برای ایجنت شما اتصال آماده دارد، آن را در خود Paperclip تنظیم کنید. برای آن ایجنت نیازی به Herdr نیست."
+  },
+  "guide.freebuff": {
+    "en": "Example: run Freebuff inside Herdr",
+    "fa": "مثال: اجرای Freebuff داخل Herdr"
+  },
+  "guide.step1": {
+    "en": "On the computer running Team Desk, open your existing Herdr terminal from Settings → Service Center → Open a Herdr terminal. If Herdr is stopped, start it from the Windows Service Manager first.",
+    "fa": "روی کامپیوتری که Team Desk روی آن اجراست، از «تنظیمات و عیب‌یابی ← مرکز سرویس‌ها ← باز کردن پایانهٔ Herdr» ترمینال را باز کنید. اگر Herdr متوقف است، اول آن را از پنجرهٔ مدیریت سرویس‌های ویندوز راه بیندازید."
+  },
+  "guide.step2": {
+    "en": "In a Herdr pane, go to your project folder. If the Freebuff CLI is already installed, type the command below and wait for its prompt. Sign in in that pane if asked. The Freebuff desktop app alone is not the terminal CLI.",
+    "fa": "در یکی از پنجره‌های Herdr وارد پوشهٔ پروژه شوید. اگر نسخهٔ خط فرمان Freebuff از قبل نصب است، دستور زیر را بزنید و صبر کنید صفحهٔ ایجنت آماده شود. اگر لازم بود، همان‌جا وارد حساب شوید. نسخهٔ دسکتاپ Freebuff به‌تنهایی جای نسخهٔ خط فرمان نیست."
+  },
+  "guide.step3": {
+    "en": "In Team Desk, go to Agents → Linked Herdr terminal → Find sessions. Choose the running session and the detected Freebuff entry, if shown. Give it a display name and save. Test on a small, harmless task before giving it real work.",
+    "fa": "در Team Desk به «ایجنت‌ها ← متصل به نشست Herdr ← یافتن نشست‌ها» بروید. نشست فعال و خود Freebuff را، اگر نمایش داده شد، انتخاب کنید. یک اسم نمایشی بدهید و ذخیره کنید. قبل از دادن کار واقعی، با یک کار کوچک و بی‌خطر امتحان کنید."
+  },
+  "guide.fallback": {
+    "en": "Freebuff opened but isn't listed?",
+    "fa": "Freebuff باز است ولی در فهرست نیست؟"
+  },
+  "guide.fallback.body": {
+    "en": "Running inside a pane and being recognized by Herdr are different. Freebuff detection is not guaranteed. Check that you selected the right running session and that the agent is waiting for input. Windows and WSL have separate sessions. If it still doesn't appear, use Manual handoff instead of binding the wrong terminal.",
+    "fa": "اجرا شدن در ترمینال و شناسایی شدن توسط Herdr دو چیز متفاوت‌اند. شناسایی Freebuff تضمین‌شده نیست. اول مطمئن شوید نشست درست را انتخاب کرده‌اید و ایجنت منتظر ورودی است. نشست‌های ویندوز و WSL جدا هستند. اگر باز هم در فهرست نبود، «تحویل دستی» را بزنید و ترمینال دیگری را به‌اشتباه وصل نکنید."
+  },
+  "guide.firstTask": {
+    "en": "Send the first task",
+    "fa": "ارسال اولین کار"
+  },
+  "guide.firstTask.body": {
+    "en": "Create a task, pick its owner, and save it. Saving does not start an agent. In Tasks & Review, release connected work or copy the manual handoff. Review the result before closing the task.",
+    "fa": "یک کار بسازید، مسئولش را انتخاب کنید و ذخیره کنید. ذخیره‌کردن ایجنت را اجرا نمی‌کند. در «وظایف و بازبینی»، کار را برای ایجنت متصل ارسال کنید یا متن تحویل دستی را کپی کنید. پیش از بستن کار، نتیجه را بازبینی کنید."
+  },
+  "guide.toAgents": {
+    "en": "Go to Agents",
+    "fa": "رفتن به ایجنت‌ها"
+  },
+  "guide.toSettings": {
+    "en": "Open Settings & diagnostics",
+    "fa": "باز کردن تنظیمات و عیب‌یابی"
+  },
+  "guide.helpLink": {
+    "en": "How do I connect an agent?",
+    "fa": "چطور یک ایجنت را وصل کنم؟"
+  },
+  "guide.herdrDocs": {
+    "en": "Official Herdr guide",
+    "fa": "راهنمای رسمی Herdr"
+  },
+  "guide.freebuffDocs": {
+    "en": "Official Freebuff CLI guide",
+    "fa": "راهنمای رسمی خط فرمان Freebuff"
   }
 }

@@ -14,7 +14,9 @@ const DeskLocale = (() => {
     if (typeof value === "number") return formats[language].format(value);
     if (value == null || typeof value !== "object") return String(value ?? "");
     if (!Object.hasOwn(catalog, value.key)) return value.key;
-    return catalog[value.key][language].replace(/\{(\w+)\}/g, (_, k) => text(value.vars?.[k]));
+    const entry = catalog[value.key];
+    const message = entry?.[language] ?? entry?.en;
+    return typeof message === "string" ? message.replace(/\{(\w+)\}/g, (_, k) => text(value.vars?.[k])) : value.key;
   }
   // Shorthand for rendering a key without keeping it.
   const t = (key, vars) => text(copy(key, vars));
@@ -49,16 +51,33 @@ const DeskLocale = (() => {
   }
   // Fetch the catalog once, then restore the stored preference (Persian by default).
   async function load() {
-    const response = await fetch("/strings.json");
-    if (!response.ok) throw new Error("Cannot load locale catalog");
-    catalog = await response.json();
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    try {
+      const response = await fetch("/strings.json", { cache: "no-cache", signal: controller.signal });
+      if (!response.ok) throw new Error("Cannot load locale catalog");
+      const next = await response.json();
+      if (typeof next?.["app.refresh"]?.en !== "string" || typeof next?.["app.refresh"]?.fa !== "string")
+        throw new Error("Invalid locale catalog");
+      catalog = next;
+    } finally {
+      clearTimeout(timer);
+    }
     let initial = "fa";
     try {
       initial = localStorage.getItem(preference);
     } catch {
       /* Persian default */
     }
-    select(initial, false);
+    const url = new URL(location.href);
+    const requested = url.searchParams.get("lang");
+    if (requested === "fa" || requested === "en") {
+      select(requested);
+      url.searchParams.delete("lang");
+      history.replaceState(history.state, "", url);
+    } else {
+      select(initial, false);
+    }
   }
   return { load, select, apply, text, t, copy, has: (key) => Object.hasOwn(catalog, key) };
 })();

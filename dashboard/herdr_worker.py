@@ -10,11 +10,60 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 from urllib.parse import quote, urlencode
 
 from desk_text import Message
 from paperclip_client import PaperclipError, request_json, request_human_review
+
+
+class HerdrCommandError(RuntimeError):
+    """A failed Herdr command that keeps its machine code for callers that can recover."""
+
+    def __init__(self, message, code=""):
+        """Keep the desk copy and Herdr's own error code."""
+        super().__init__(message)
+        self.code = code
+
+
+MARKER = "PAPERCLIP_DONE_"
+PROMPT_WAIT_MS = 1800000
+POLL_SEC = 5
+
+
+def installed_desk_herdr():
+    """Find the verified bundled runtime in the active Windows data root, without PATH."""
+    if os.name != "nt":
+        return None
+    from storage_root import MARKER as storage_marker, digest, is_link, root_from_env
+
+    try:
+        root = root_from_env()
+        if root is None or not (root / storage_marker).is_file():
+            return None
+        # Kept in step with scripts/windows-herdr.ps1 and its immutable asset.
+        version = "0.9.5"
+        archive_sha = "d2c6c9c971c43a0bfdde8c692a9a1a7a45c3e4807cd01ae45662b4734fac1cbf"
+        bundle = root / "tools" / "herdr" / version
+        manifest = bundle / ".team-desk-herdr.json"
+        if not manifest.is_file() or manifest.stat().st_size > 8192:
+            return None
+        if any(is_link(p) for p in (root / "tools", bundle.parent, bundle, manifest)):
+            return None
+        stamp = json.loads(manifest.read_text(encoding="utf-8-sig"))
+        if stamp.get("archiveSha256", "").lower() != archive_sha:
+            return None
+        for binary in ("herdr.exe", "conpty/conpty.dll", "conpty/herdr-conpty.json",
+                       "conpty/x64/OpenConsole.exe", "conpty/arm64/OpenConsole.exe"):
+            path = bundle / binary
+            if not path.is_file() or any(is_link(p) for p in (path, path.parent, path.parent.parent)):
+                return None
+            if digest(path) != stamp["files"][binary].lower():
+                return None
+        return str(bundle / "herdr.exe")
+    except (OSError, ValueError, AttributeError, KeyError, TypeError):
+        return None
 
 
 def herdr_binary():
@@ -26,6 +75,9 @@ def herdr_binary():
         if not path.is_absolute() or path.name.casefold() != name or not path.is_file():
             raise RuntimeError(Message("err.herdrExe"))
         return str(path)
+    managed = installed_desk_herdr()
+    if managed:
+        return managed
     binary = shutil.which(name)
     if os.name == "nt" and os.getenv("LOCALAPPDATA"):
         # The installer adds a versioned directory to PATH. Save its stable alias
@@ -75,6 +127,18 @@ def _cli_failure(result):
     return Message("err.herdrExit", code=str(result.returncode))
 
 
+def _cli_error_code(result):
+    """Return Herdr's machine-readable error code, or an empty string when absent."""
+    for stream in (result.stdout, result.stderr):
+        try:
+            error = json.loads(stream)["error"]
+        except (TypeError, ValueError, KeyError):
+            continue
+        if isinstance(error, dict) and isinstance(error.get("code"), str):
+            return error["code"]
+    return ""
+
+
 def cli_text(*args, timeout=8, session=None):
     """Run the Herdr CLI and return stdout, raising desk messages for known failures."""
     if session is not None and not safe_session(session):
@@ -99,7 +163,7 @@ def cli_text(*args, timeout=8, session=None):
     except OSError:
         raise RuntimeError(Message("err.herdrStart")) from None
     if result.returncode:
-        raise RuntimeError(_cli_failure(result))
+        raise HerdrCommandError(_cli_failure(result), _cli_error_code(result))
     return result.stdout
 
 
@@ -168,6 +232,8 @@ def live_targets(session=None):
                     "name": item.get("name"),
                     "pane_id": item.get("pane_id"),
                     "status": item.get("agent_status", "unknown"),
+                    # None when an older Herdr server omits the flag; only False blocks a prompt.
+                    "interactive_ready": item.get("interactive_ready"),
                 }
             )
     return targets
@@ -196,6 +262,49 @@ def bound_agent(target, terminal, kind, session=None):
     ):
         raise RuntimeError(Message("err.herdrBinding"))
     return info
+
+
+def marker_code(run_id):
+    """A marker token from this run's id, so an old turn cannot finish a new one."""
+    return re.sub(r"[^A-Za-z0-9]", "", str(run_id))[:8]
+
+
+def with_marker(text, code):
+    """Ask for the same joined-word evidence the legacy Bash bridge already uses.
+
+    The instruction names the two halves separately, so the prompt echo in the
+    pane never matches the marker the agent writes when it is truly done.
+    """
+    return (
+        f"{text} When completely finished, write a short summary of what you changed, then a final "
+        f"line made of these two parts joined with no space between them: {MARKER} and {code}. "
+        f"Do not write that joined word before you are finished."
+    )
+
+
+def wait_for_marker(target, marker, session, budget_sec):
+    """Poll the agent's own output for its completion marker.
+
+    Herdr reports `idle` from a fallback rule when no detection rule matches, so a
+    newer agent TUI can be mid-turn while its status still says idle. The marker is
+    then the only completion evidence; a blocked pane is still reported as blocked.
+    """
+    deadline = time.monotonic() + budget_sec
+    while True:
+        info = herdr("agent", "get", target, session=session).get("agent") or {}
+        if info.get("agent_status") == "blocked":
+            raise RuntimeError(Message("err.herdrBlocked", target=target))
+        recent = cli_text(
+            "agent", "read", target, "--source", "recent-unwrapped", "--lines", "200", session=session
+        )
+        if marker in recent:
+            return herdr("agent", "get", target, session=session).get("agent")
+        if time.monotonic() + POLL_SEC >= deadline:
+            raise RuntimeError(
+                "Herdr never showed the completion marker and never reported a finished turn. "
+                "Inspect the terminal before retrying; task left open."
+            )
+        time.sleep(POLL_SEC)
 
 
 def select_work(board, company, agent, run_id):
@@ -242,10 +351,8 @@ def select_work(board, company, agent, run_id):
     return None
 
 
-def run(target, terminal, kind, session=None):
-    """Deliver this run's issue to the bound agent, then request human review."""
-    if not safe_target(target):
-        raise ValueError(Message("err.target"))
+def run_board():
+    """Build the board client bound to this Paperclip invocation."""
     company, agent, run_id, url, key = (
         os.environ["PAPERCLIP_" + name] for name in ("COMPANY_ID", "AGENT_ID", "RUN_ID", "API_URL", "API_KEY")
     )
@@ -254,21 +361,18 @@ def run(target, terminal, kind, session=None):
         """Call Paperclip with this run's own credentials, never the dashboard's."""
         return request_json(url, path, method, key=key, run_id=run_id, data=data, timeout=15)
 
-    issue = select_work(board, company, agent, run_id)
-    if not issue:
-        print("No assigned ready task.")
-        return
-    path = "/api/issues/" + quote(issue["id"], safe="")
-    info = bound_agent(target, terminal, kind, session)
-    if not prompt_ready(info):
-        raise RuntimeError("Herdr target is not idle and ready. No prompt sent.")
+    return board, company, agent, run_id
+
+
+def checkout_issue(board, issue, path, company, agent, run_id):
+    """Refuse concurrent, unverified, foreign or stale assignment before dispatch."""
     if issue["status"] == "todo":
         try:
             checked = board(path + "/checkout", "POST", {"agentId": agent, "expectedStatuses": ["todo"]})
         except PaperclipError as exc:
             if exc.status == 409:
                 print("Task already claimed; no prompt sent.")
-                return
+                return None
             raise
         if not isinstance(checked, dict) or any(
             checked.get(k) != v
@@ -282,13 +386,39 @@ def run(target, terminal, kind, session=None):
         ):
             raise RuntimeError("Unconfirmed checkout. No prompt sent.")
         issue = checked
-    text = f"Paperclip {issue.get('identifier') or issue['id']}: {issue['title']}. {issue.get('description') or ''}"
-    text = re.sub(r"[\x00-\x1f\x7f-\x9f]+", " ", text)[:12000]
+    return issue
+
+
+def run(target, terminal, kind, session=None):
+    """Deliver this run's issue to the bound agent, then request human review."""
+    if not safe_target(target):
+        raise ValueError(Message("err.target"))
+    board, company, agent, run_id = run_board()
+    issue = select_work(board, company, agent, run_id)
+    if not issue:
+        print("No assigned ready task.")
+        return
+    path = "/api/issues/" + quote(issue["id"], safe="")
+    info = bound_agent(target, terminal, kind, session)
+    if not prompt_ready(info):
+        raise RuntimeError("Herdr target is not idle and ready. No prompt sent.")
+    issue = checkout_issue(board, issue, path, company, agent, run_id)
+    if not issue:
+        return
+    body = re.sub(r"[\x00-\x1f\x7f-\x9f]+", " ", f"{issue['title']}. {issue.get('description') or ''}")[:11000]
+    text = with_marker(f"Paperclip {issue.get('identifier') or issue['id']}: {body}", marker_code(run_id))
     # A blocked, timed out or vanished agent never marks an issue successful.
     try:
         end = herdr(
-            "agent", "prompt", target, text, "--wait", "--timeout", "1800000", timeout=1810, session=session
+            "agent", "prompt", target, text, "--wait", "--timeout", str(PROMPT_WAIT_MS),
+            timeout=PROMPT_WAIT_MS / 1000 + 10,
+            session=session,
         ).get("agent")
+    except HerdrCommandError as exc:
+        if exc.code != "agent_prompt_stalled":
+            raise RuntimeError("Delivery outcome unknown. Inspect the terminal before retrying.") from exc
+        # The prompt is running; Herdr only never saw the pane leave its idle fallback.
+        end = wait_for_marker(target, MARKER + marker_code(run_id), session, PROMPT_WAIT_MS / 1000)
     except RuntimeError as exc:
         raise RuntimeError("Delivery outcome unknown. Inspect the terminal before retrying.") from exc
     if (
@@ -301,6 +431,10 @@ def run(target, terminal, kind, session=None):
     if end.get("agent_status") not in ("idle", "done"):
         # Herdr reports a pane with a permission, question or trust dialog as blocked.
         raise RuntimeError(Message("err.herdrBlocked", target=target))
+    finish(board, path, run_id)
+
+
+def finish(board, path, run_id):
     try:
         request_human_review(board, path, run_id)
     except PaperclipError as exc:
@@ -310,10 +444,35 @@ def run(target, terminal, kind, session=None):
     print("Handoff complete; awaiting human review.")
 
 
+
+def run_managed_profile(profile_id):
+    """Start Herdr only for assigned ready work under an approved local profile."""
+    from managed_herdr import profile, run_managed
+    profile(profile_id)
+    herdr_binary()
+    board, company, agent, run_id = run_board()
+    issue = select_work(board, company, agent, run_id)
+    if not issue:
+        print("No assigned ready task.")
+        return
+    path = "/api/issues/" + quote(issue["id"], safe="")
+    issue = checkout_issue(board, issue, path, company, agent, run_id)
+    if not issue:
+        return
+    task = f"Paperclip {issue.get('identifier') or issue['id']}: {issue['title']}\n\n{issue.get('description') or ''}"
+    # No escape sequences, logs, model input or CLI output published by the bridge.
+    task = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]", " ", task)[:12000]
+    local_run_id = run_managed(profile_id, task)
+    print(f"Herdr result saved locally under dashboard/herdr-runs/{local_run_id}/output.txt.")
+    finish(board, path, run_id)
+
+
 if __name__ == "__main__":
     try:
         if sys.argv[1:] == ["manual"]:
             print("Manual agent: copy the assigned task from the desk into your running CLI. No prompt sent.")
+        elif len(sys.argv) == 3 and sys.argv[1] == "managed":
+            run_managed_profile(sys.argv[2])
         elif len(sys.argv) in (5, 6) and sys.argv[1] == "agent":
             run(*sys.argv[2:])
         else:

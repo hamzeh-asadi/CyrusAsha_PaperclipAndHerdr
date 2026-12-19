@@ -6,7 +6,7 @@ $id = [guid]::NewGuid().ToString()
 $fixture = Join-Path ([IO.Path]::GetTempPath()) "Paperclip launcher test $id"
 $registry = "HKCU:\Software\PaperclipLauncherTest-$id"
 $oldEnv = @{}
-foreach ($name in 'Path','LOCALAPPDATA','ProgramFiles','ProgramFiles(x86)','ProgramW6432','SystemDrive') {
+foreach ($name in 'Path','LOCALAPPDATA','ProgramFiles','ProgramFiles(x86)','ProgramW6432','SystemDrive','PAPERCLIP_HOME','CYRUSASHA_DESK_DATA_ROOT','CYRUSASHA_DESK_WORK_DIR','HERDR_DESK_EXE','DESK_TEST_GATE_ROOT','DESK_TEST_HERDR_FAILURE') {
     $oldEnv[$name] = [Environment]::GetEnvironmentVariable($name, 'Process')
 }
 
@@ -26,6 +26,15 @@ class Shim {
             Console.WriteLine(System.Text.RegularExpressions.Regex.Replace(json, @"[^\x00-\x7f]", m => @"\u" + ((int)m.Value[0]).ToString("x4")));
             return 0;
         }
+        if (args.Length == 5 && args[0] == "-B" && args[1] == "-c" && args[2].Contains("physical_location")) {
+            Console.WriteLine(args[4]);
+            return 0;
+        }
+        if (args.Length >= 3 && Path.GetFileName(args[0]) == "storage_root.py" && args[1] == "setup") {
+            Directory.CreateDirectory(Path.Combine(args[2], "dashboard"));
+            return 0;
+        }
+        if (args.Length > 2 && args[0] == "-B" && Path.GetFileName(args[1]) == "windows-workspace.py") return 0;
         if (args.Length == 5 && File.Exists(args[0]) && args[1] == "--probe-paperclip" && args[3] == "--probe-timeout") {
             Console.WriteLine("ok");
             return 0;
@@ -92,15 +101,61 @@ class Shim {
     $appFile = Join-Path $dashboard 'app.py'
     [IO.File]::WriteAllText($appFile, '')
     [IO.File]::WriteAllText("$dashboard\.env.example", "# keep this comment`r`n")
-    & $setup -PythonExe $front314 -PythonVersion '3.14' -PaperclipUrl 'http://localhost:3200' -NoBrowser
+    $dataRoot=Join-Path $fixture 'data root outside source'
+    & $setup -DataRoot $dataRoot -StartFresh -NoRememberDataRoot -PythonExe $front314 -PythonVersion '3.14' -PaperclipUrl 'http://localhost:3200' -ExistingOnly -WithoutHerdr -NoBrowser
     if ($LASTEXITCODE -ne 0) { throw 'Setup failed with an explicit interpreter' }
     $calls = [IO.File]::ReadAllLines("$real314.calls")
     if ($calls -notcontains "$appFile|--probe-paperclip|http://localhost:3200|--probe-timeout|5" -or $calls[-1] -ne $appFile) {
         throw 'Wrong executable, URL or arguments for readiness/dashboard launch'
     }
-    $saved = [IO.File]::ReadAllLines("$dashboard\.env")
+    $saved = [IO.File]::ReadAllLines("$dataRoot\dashboard\.env")
     if ($saved -notcontains '# keep this comment' -or $saved -notcontains 'PAPERCLIP_API_URL=http://localhost:3200') { throw 'Lost .env settings' }
-    Write-Host 'Windows interpreter discovery and launch tests passed.'
+    if ($env:PAPERCLIP_HOME -ne (Join-Path $dataRoot 'paperclip')) { throw 'Wrong Paperclip storage path' }
+    if ($env:CYRUSASHA_DESK_WORK_DIR -ne (Join-Path $dataRoot 'work')) { throw 'Wrong private work path' }
+    # Fixture functions prove that the user entry point gates startup, not just the helper.
+    $env:DESK_TEST_GATE_ROOT = $fixture
+    $gate = Join-Path $fixture 'deps.calls'
+    @'
+function Ensure-DeskHerdr([string]$Executable,[string]$InstallRoot) {
+    Add-Content -LiteralPath (Join-Path $env:DESK_TEST_GATE_ROOT 'deps.calls') -Value 'herdr'
+    if ($env:DESK_TEST_HERDR_FAILURE) { throw 'Herdr blocked by test fixture.' }
+    if ((Split-Path -Leaf $InstallRoot) -ne 'herdr') { throw 'Unexpected managed Herdr location' }
+    return (Join-Path $InstallRoot 'herdr.exe')
+}
+'@ | Set-Content -LiteralPath (Join-Path $fixture 'scripts/windows-herdr.ps1')
+    @'
+function Get-DeskPaperclipToolchain { return @{Node=(Join-Path $env:DESK_TEST_GATE_ROOT 'synthetic node.exe')} }
+function Confirm-DeskPaperclipRuntime([string]$ProjectRoot, [string]$BaseUrl) {
+    Add-Content -LiteralPath (Join-Path $env:DESK_TEST_GATE_ROOT 'deps.calls') -Value 'paperclip'
+}
+function Wait-PaperclipReady([string]$BaseUrl,[string]$PythonExe,[string]$AppFile,[string]$ProjectRoot,[int]$StartupTimeout,[switch]$ExistingOnly,[switch]$RequireOwnedStart) {
+    if (-not $ExistingOnly) { Confirm-DeskPaperclipRuntime -ProjectRoot $ProjectRoot -BaseUrl $BaseUrl }
+    Add-Content -LiteralPath (Join-Path $env:DESK_TEST_GATE_ROOT 'deps.calls') -Value 'api'
+}
+'@ | Set-Content -LiteralPath (Join-Path $fixture 'scripts/windows-paperclip.ps1')
+    [IO.File]::WriteAllText((Join-Path $dataRoot '.team-desk-storage.json'), '{}')
+    & $setup -CheckDependencies -DataRoot $dataRoot -NoRememberDataRoot -PythonExe $front314 -NoBrowser
+    if ($LASTEXITCODE -ne 0 -or ((Get-Content -LiteralPath $gate) -join ',') -ne 'herdr,paperclip') {
+        throw 'Dependency-only mode did not validate both runtimes without starting service.'
+    }
+    Clear-Content -LiteralPath $gate
+    & $setup -DataRoot $dataRoot -NoRememberDataRoot -PythonExe $front314 -NoBrowser
+    if ($LASTEXITCODE -ne 0 -or ((Get-Content -LiteralPath $gate) -join ',') -ne 'herdr,paperclip') {
+        throw 'Managed setup did not verify runtimes before calling its supervisor.'
+    }
+    $supervisorCall = [IO.File]::ReadAllLines("$real314.calls")[-1]
+    if ($supervisorCall -notlike '-B|*windows-workspace.py|--root|*|--node|*|--url|http://localhost:3200|*|--herdr|*herdr.exe' -or
+        $supervisorCall -like '*--remember*' -or $supervisorCall -like '*--browser*') {
+        throw 'Wrong supervisor delegation or lost no-remember/no-browser flags.'
+    }
+    if ($env:HERDR_DESK_EXE -notlike "$dataRoot*herdr.exe") { throw 'Verified Herdr not forwarded to dashboard' }
+    Clear-Content -LiteralPath $gate
+    $env:DESK_TEST_HERDR_FAILURE = '1'
+    & $setup -DataRoot $dataRoot -NoRememberDataRoot -PythonExe $front314 -NoBrowser
+    if ($LASTEXITCODE -eq 0 -or ((Get-Content -LiteralPath $gate) -join ',') -ne 'herdr') {
+        throw 'Launcher continued despite missing verified Herdr.'
+    }
+    Write-Host 'Windows interpreter discovery, dependency gates and launch tests passed.'
 } finally {
     foreach ($name in $oldEnv.Keys) { [Environment]::SetEnvironmentVariable($name, $oldEnv[$name], 'Process') }
     if (Test-Path -LiteralPath $registry) { Remove-Item -LiteralPath $registry -Recurse -Force }

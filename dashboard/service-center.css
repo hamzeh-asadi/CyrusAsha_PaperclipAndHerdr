@@ -1,0 +1,11 @@
+#serviceCenter { margin-block-end: 1rem; }
+#serviceCenter dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .75rem; margin-block: .9rem; }
+#serviceCenter dl > div { min-inline-size: 0; padding: .82rem 1rem; border: 1px solid var(--line, var(--surface-3)); border-radius: 12px; background: var(--surface-2); overflow-wrap: anywhere; }
+#serviceCenter dt { color: var(--muted); font-size: .88rem; }
+#serviceCenter dd { margin-inline-start: 0; font-weight: 650; }
+#serviceCenter dd + dd { color: var(--muted); font-size: .85rem; font-weight: 400; }
+#serviceCenter button { min-block-size: 44px; }
+#serviceCenter [data-sc-controls] { display: flex; flex-wrap: wrap; column-gap: .7rem; }
+#serviceCenter [data-sc-controls] > * { min-inline-size: 0; }
+#serviceCenter [data-sc-next] { border-inline-start: 3px solid var(--ca-accent-solid); padding-inline-start: .8rem; }
+#serviceCenter button:focus-visible { outline: 2px solid var(--ca-focus-border); outline-offset: 2px; }

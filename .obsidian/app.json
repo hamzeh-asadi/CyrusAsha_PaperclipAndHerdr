@@ -1,0 +1,25 @@
+{
+  "alwaysUpdateLinks": true,
+  "newLinkFormat": "shortest",
+  "useMarkdownLinks": false,
+  "showInlineTitle": false,
+  "readableLineLength": true,
+  "strictLineBreaks": false,
+  "propertiesInDocument": "visible",
+  "defaultViewMode": "preview",
+  "showUnsupportedFiles": false,
+  "promptDelete": true,
+  "attachmentFolderPath": "assets",
+  "userIgnoreFilters": [
+    "node_modules/",
+    "test-tools/",
+    ".agents/",
+    ".git/",
+    "dashboard/state/",
+    "dashboard/__pycache__/",
+    "scripts/__pycache__/",
+    "tests/__pycache__/",
+    "docs/screenshots/",
+    "dashboard/fonts/"
+  ]
+}

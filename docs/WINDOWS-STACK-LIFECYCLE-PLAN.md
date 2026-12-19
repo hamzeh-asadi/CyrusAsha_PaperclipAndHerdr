@@ -1,0 +1,32 @@
+# Paperclip + Herdr: owned start/stop lifecycle
+
+Status: implemented for the managed Windows launcher; production activation and publishing are separate. The supervisor owns PostgreSQL directly through pg_ctl and connects Paperclip only through the verified local connection. This avoids the pinned embedded launcher forcibly terminating the Windows database process. The incident below describes the old launcher.
+
+Verified with pinned Paperclip, PostgreSQL, and Herdr on separate test data: a cold-start timeout performed a clean PostgreSQL shutdown; Stop Workspace returned HTTP 202 and released all three ports; the synthetic record remained after reopening the same DB; Ctrl+C released all ports; abruptly ending the verified foreground test launcher while all services were running also released all ports; a held PostgreSQL port failed before cluster initialization. External shutdown authorization is covered by an isolated HTTP fixture. Additional release gates below remain applicable.
+
+## Incident
+- The Windows CMD launcher supervises the Python dashboard but only starts and probes Paperclip. It does not retain Paperclip's process ownership through the dashboard lifetime and does not start a Herdr session by default.
+- Observed after closing: no dashboard or Paperclip listener; port 54329 still reported owner PID 35408, whose process identity could not be verified. The selected cluster no longer had postmaster.pid, and pg_ctl status returned 3. None of these facts individually proves that the cluster or PostgreSQL shared memory is free.
+- Upstream startup treated the occupied database port as a reason to select 54330, reused the same PGDATA, and PostgreSQL refused to start with 'pre-existing shared memory block is still in use'.
+- The saved recovery data folder was already selected. This is not another failure of folder discovery.
+
+## Scope
+Windows setup-dashboard.cmd managed mode owns one dashboard, one Paperclip instance with its embedded PostgreSQL, and one named Herdr session for this run. Start/stop arbitrary user apps or agents is out of scope. Preserve -ExistingOnly, optional -WithoutHerdr, existing recovery/backup, and dashboard-only restart. No private paths in code or fixtures. Do not change Paperclip schema or Herdr config outside managed session state.
+
+## P0: fail closed before launching anything
+1. Resolve the selected DataRoot and the exact PostgreSQL configuration, PGDATA, configured default/explicit DB port, Paperclip API and dashboard port. Take an exclusive Windows lock keyed by normalized PGDATA (as well as prevent conflicting local port ownership). Hold it until verified shutdown. Prevent a second console from racing startup.
+2. Classify resources before start: verified prior managed service, deliberately external service, free, or unknown/conflicting. If PostgreSQL port is occupied, PID/creation time/PGDATA disagree, probes cannot establish identity, or a previous teardown is unverified, refuse startup. Do not auto-fallback to a new port with the same PGDATA. Do not delete PID files, force-kill generic process names, or initialize over existing data.
+3. Add a read-only diagnostic summary with safe identifiers and distinct messages for occupied port, missing PID file, unknown owner, unhealthy API, and stopped Herdr. Missing PID is not proof that a cluster is offline.
+
+## P1: supervise stack as a unit
+1. Make the foreground launcher retain process handles and start-time/ownership evidence from startup through teardown. Prefer a supported direct Paperclip CLI/onboarding entry that preserves orderly stop signals. Confirm health comes from the process launched for the selected data root, not just any HTTP 200.
+2. Start a uniquely named, launcher-owned Herdr session using the installed CLI's supported start mode. Wait for it to become reachable. Do not start any AI agent, submit prompts, enable network access or dispatch queued work merely by opening the stack. Start dashboard only once all required dependencies are ready; roll back owned components on partial startup.
+3. Provide an explicit 'Stop workspace' action and the same teardown on Ctrl+C / launcher close. Merely closing a browser tab does not mean stop. Stop dashboard and new task intake first; drain or visibly block for active owned runs; stop only the owned Herdr session; gracefully stop Paperclip; verify PostgreSQL shut down. If needed, use supported pg_ctl graceful shutdown only when the exact running database has been positively identified as owned. Preserve unrelated Herdr sessions and external services. Use OS ownership as a last containment boundary, not as the standard PostgreSQL stop mechanism. Report incomplete teardown truthfully and block the next start when state is uncertain.
+4. Keep 'Restart dashboard only' separate. In -ExistingOnly, closing the dashboard must not stop the externally managed Paperclip, its PostgreSQL, or unrelated Herdr sessions.
+5. Implement per-run ownership receipts with PID plus creation time, instance and PGDATA identity; close gaps during initialization and PID reuse. No auto-claim of an arbitrary port listener. If a force-closed console makes graceful cleanup impossible, use an independent supervisor/watchdog and test console-close explicitly.
+
+## Release gates
+- Real pinned Paperclip, embedded PostgreSQL and Herdr on **isolated data and unused ports**. Run the actual double-click entry path (or equivalent no-argument console) at least three cycles: start, verify all three components, Ctrl+C / Stop Workspace / close launcher in separate tests, verify process handles and listeners gone, then restart with the same PGDATA and verify test records and versions are unchanged.
+- Test busy shared port, residual PostgreSQL with missing PID file, unrelated listener and processes, second simultaneous launch, API healthy but wrong instance, Herdr startup failure, timeout after partial start, external Paperclip, dashboard-only restart, paths with spaces and Unicode, and no Herdr agent started implicitly.
+- An occupied or ambiguous DB port must produce zero second PostgreSQL start attempts. No switch to an alternate port against the same data directory. Do not call a health probe or a dashboard-only shutdown an end-to-end pass.
+- Only after automated and isolated real tests are green: take a verified backup before testing the actual user's data; require separate approval for handling any unverified live PostgreSQL process. Do not publish without approval.

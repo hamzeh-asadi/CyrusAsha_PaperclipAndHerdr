@@ -107,7 +107,10 @@ class DashboardTests(unittest.TestCase):
             ("POST", "/api/agents/worker/heartbeat/invoke"): (202, {"id": "run"}),
         })
         with patch.object(app, "COMPANY_ID", "c2"), patch.object(app, "PAPERCLIP_API_KEY", "test-only"):
-            self.assertEqual(self.request("/api/agents")[1]["agents"], [{"id": "worker", "status": "idle"}])
+            rows = self.request("/api/agents")[1]["agents"]
+            self.assertEqual(len(rows), 1)
+            self.assertRegex(rows[0].pop("editRevision"), r"^[a-f0-9]{64}$")
+            self.assertEqual(rows, [{"id": "worker", "status": "idle", "runtimeMode": "external", "runtimeEditable": False}])
             self.assertEqual(self.request("/api/tickets?assigneeAgentId=worker&status=todo")[1]["tickets"], [{"id": "t1"}])
             self.assertEqual(self.request("/api/agents/worker/heartbeat/invoke", "POST")[1]["status"], "triggered")
             self.assertTrue(all(auth == "Bearer test-only" for _, _, auth in self.upstream.requests))
@@ -183,6 +186,7 @@ class DashboardTests(unittest.TestCase):
             {
                 ("GET", "/api/companies"): (200, [{"id": "c"}]),
                 ("GET", "/api/companies/c/agents"): (200, [{"id": "a", "status": "idle"}]),
+                ("GET", "/api/companies/c/projects"): (200, [{"id": "p1", "name": "Proj", "status": "in_progress"}]),
                 ("POST", "/api/companies/c/issues"): (201, echo_issue),
             }
         )
@@ -190,6 +194,7 @@ class DashboardTests(unittest.TestCase):
         plan = {
             "companyId": "c",
             "requestId": str(uuid.uuid4()),
+            "projectId": "p1",
             "title": title,
             "steps": [{"title": step, "assigneeAgentId": "a"}],
         }

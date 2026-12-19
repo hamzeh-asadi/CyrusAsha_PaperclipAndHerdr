@@ -31,6 +31,8 @@ class Board:
             return [{"id": self.company, "name": "test"}]
         if path == "/api/companies/c1/agents":
             return self.members
+        if path == "/api/companies/c1/projects":
+            return [{"id": "proj", "name": "Project", "status": "in_progress", "leadAgentId": "Freebuff"}]
         if path == "/api/companies/c1/agent-hires":
             r = {**data, "id": "new", "status": "pending_approval"}
             self.members.append(r)
@@ -69,6 +71,7 @@ class DeskTests(unittest.TestCase):
         self.plan = {
             "companyId": "c1",
             "requestId": str(uuid.uuid4()),
+            "projectId": "proj",
             "title": "ساخت صفحه",
             "steps": [
                 {"title": "پیاده‌سازی", "assigneeAgentId": "agy"},
@@ -88,6 +91,32 @@ class DeskTests(unittest.TestCase):
         self.assertEqual([i["assigneeAgentId"] for i in r["children"]], ["agy", "Freebuff"])
         self.assertTrue(all(v["status"] == "backlog" for v in self.board.issues.values()))
         self.assertTrue(all((m, p) == ("POST", "/api/companies/c1/issues") for m, p, _ in self.board.writes))
+
+    def test_manager_gets_one_backlog_task_and_can_be_split_into_two(self):
+        payload = dict(self.plan, title="Manager intake", steps=[],
+                       managerAgentId="Freebuff", managerBrief="Prepare a short comparison")
+        created = desk.save_plan(self.board, "c1", payload)
+        again = desk.save_plan(self.board, "c1", payload)
+        self.assertEqual(again, created)
+        self.assertEqual(created["children"], [])
+        ident = created["parent"]["id"]
+        self.assertEqual(self.board.issues[ident]["assigneeAgentId"], "Freebuff")
+        self.assertEqual(self.board.issues[ident]["description"], "Prepare a short comparison")
+        self.assertEqual(self.board.issues[ident]["status"], "backlog")
+        followup = dict(self.plan, requestId=str(uuid.uuid4()), parentId=ident, title="")
+        children = desk.save_plan(self.board, "c1", followup)["children"]
+        self.assertEqual([x["assigneeAgentId"] for x in children], ["agy", "Freebuff"])
+        self.assertTrue(all(x["parentId"] == ident for x in children))
+        self.assertTrue(all(x["status"] == "backlog" for x in self.board.issues.values()))
+
+    def test_wrong_manager_or_mixed_mode_is_rejected_before_any_write(self):
+        payload = dict(self.plan, steps=[], managerAgentId="agy", managerBrief="Do this")
+        for attempt in (payload, dict(payload, managerAgentId="Freebuff", steps=self.plan["steps"]),
+                        dict(payload, managerAgentId="Freebuff", parentId="existing")):
+            with self.subTest(attempt=attempt):
+                with self.assertRaises(PaperclipError):
+                    desk.save_plan(self.board, "c1", attempt)
+                self.assertEqual(self.board.writes, [])
 
     def test_unreadable_new_titles_are_rejected_before_any_issue_is_created(self):
         for bad in ("????? ??????? ??????? Paperclip+Herdr", "نام \ufffd"):

@@ -1,28 +1,32 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-mode="dark" data-theme="cyrus-gold" data-motion="on">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#10283e" />
-    <title data-i18n="app.title">میز کار تیم · Paperclip × Herdr</title>
+    <meta name="theme-color" content="#0b1a2e" />
+    <title data-i18n="app.title">میز کار تیم Cyrus Asha Tech · Paperclip × Herdr</title>
     <link rel="icon" type="image/png" href="/brand/desk-mark.png" />
+    <script src="/theme-init.js"></script>
     <link rel="stylesheet" href="/desk.css" />
     <script defer src="/i18n.js"></script>
     <script defer src="/desk.js"></script>
+    <link rel="stylesheet" href="/service-center.css" />
+    <script defer src="/service-center.js"></script>
   </head>
   <body>
-    <!-- Header: brand, language switch and the local-only notice. -->
+    <!-- Header: brand, status, language, refresh and the single appearance control. -->
     <header class="top">
       <div class="wrap top-inner">
         <div class="brand">
-          <img class="brand-mark" src="/brand/desk-mark.png" width="48" height="48" alt="CyrusAsha" />
+          <img class="brand-mark" src="/brand/desk-mark.png" width="48" height="48" alt="Cyrus Asha Tech" />
           <div>
-            <small dir="ltr">CYRUSASHA &nbsp;/&nbsp; PAPERCLIP × HERDR</small
-            ><b data-i18n="app.name">میز کار تیم</b>
+            <small dir="ltr">CYRUS ASHA TECH &nbsp;/&nbsp; PAPERCLIP × HERDR</small
+            ><b data-i18n="app.name">میز کار تیم Cyrus Asha Tech</b>
           </div>
         </div>
         <div class="top-tools">
           <span id="health" class="pill">در حال اتصال…</span>
+          <span id="herdrHealth" class="pill service-pill" role="status">Herdr · Checking</span>
           <button
             id="refresh"
             class="icon-btn"
@@ -44,14 +48,109 @@
             <button type="button" data-lang="fa" lang="fa" dir="rtl" aria-pressed="true">فارسی</button>
             <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
           </div>
+          <button
+            id="appearanceBtn"
+            class="icon-btn appearance-btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="appearancePanel"
+            data-i18n-aria="appearance.open"
+            data-i18n-title="appearance.open"
+            aria-label="نمایش و پالت"
+            title="نمایش و پالت"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14l-1.4 1.4M6.4 17.6L5 19"/>
+            </svg>
+            <span class="appearance-dot" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+      <!-- Single appearance disclosure: mode, palette and reduced motion. -->
+      <div id="appearancePanel" class="appearance-panel" hidden>
+        <div class="appearance-inner">
+          <div class="appearance-group">
+            <span class="appearance-label" data-i18n="appearance.mode">حالت نمایش</span>
+            <div class="segmented mode-options" role="group" data-i18n-aria="appearance.mode" aria-label="حالت نمایش">
+              <button type="button" data-mode-choice="system" aria-pressed="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+                <span data-i18n="appearance.system">سیستم</span>
+              </button>
+              <button type="button" data-mode-choice="light" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14l-1.4 1.4M6.4 17.6L5 19"/></svg>
+                <span data-i18n="appearance.light">روشن</span>
+              </button>
+              <button type="button" data-mode-choice="dark" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+                <span data-i18n="appearance.dark">تاریک</span>
+              </button>
+            </div>
+          </div>
+          <div class="appearance-group">
+            <span class="appearance-label" data-i18n="appearance.palette">پالت</span>
+            <div class="palettes" role="group" data-i18n-aria="appearance.palette" aria-label="پالت">
+              <button type="button" data-palette="indigo">
+                <span class="palette-swatch" aria-hidden="true"></span>
+                <span data-i18n="appearance.palette.indigo">نیلی</span>
+              </button>
+              <button type="button" data-palette="teal">
+                <span class="palette-swatch" aria-hidden="true"></span>
+                <span data-i18n="appearance.palette.teal">فیروزه‌ای</span>
+              </button>
+              <button type="button" data-palette="amber">
+                <span class="palette-swatch" aria-hidden="true"></span>
+                <span data-i18n="appearance.palette.amber">کهربایی</span>
+              </button>
+              <button type="button" data-palette="rose">
+                <span class="palette-swatch" aria-hidden="true"></span>
+                <span data-i18n="appearance.palette.rose">رز</span>
+              </button>
+              <button type="button" data-palette="emerald">
+                <span class="palette-swatch" aria-hidden="true"></span>
+                <span data-i18n="appearance.palette.emerald">زمردی</span>
+              </button>
+              <button type="button" data-palette="slate">
+                <span class="palette-swatch" aria-hidden="true"></span>
+                <span data-i18n="appearance.palette.slate">اسلیتی</span>
+              </button>
+              <button type="button" data-palette="cyrus-gold" aria-pressed="true">
+                <span class="palette-swatch" aria-hidden="true"></span>
+                <span data-i18n="appearance.palette.cyrusGold">سایروس طلایی</span>
+              </button>
+              <button type="button" data-palette="sapphire">
+                <span class="palette-swatch" aria-hidden="true"></span>
+                <span data-i18n="appearance.palette.sapphire">یاقوت آبی</span>
+              </button>
+              <button type="button" data-palette="amethyst">
+                <span class="palette-swatch" aria-hidden="true"></span>
+                <span data-i18n="appearance.palette.amethyst">آمتیست</span>
+              </button>
+              <button type="button" data-palette="copper">
+                <span class="palette-swatch" aria-hidden="true"></span>
+                <span data-i18n="appearance.palette.copper">مس و سفال</span>
+              </button>
+              <button type="button" data-palette="forest">
+                <span class="palette-swatch" aria-hidden="true"></span>
+                <span data-i18n="appearance.palette.forest">یشمی جنگلی</span>
+              </button>
+              <button type="button" data-palette="aurora">
+                <span class="palette-swatch" aria-hidden="true"></span>
+                <span data-i18n="appearance.palette.aurora">شفق منشوری</span>
+              </button>
+            </div>
+          </div>
+          <button id="reducedMotionToggle" class="motion-toggle" type="button" aria-pressed="false">
+            <span data-i18n="appearance.reduceMotion">کاهش حرکت</span>
+          </button>
         </div>
       </div>
     </header>
-    <!-- Main shell: tab navigation plus the three desk pages. -->
+    <!-- Main shell: five desk views. -->
     <main class="wrap">
       <div class="workspace">
         <span class="crumb" data-i18n="app.workspace">فضای کاری</span><span aria-hidden="true">/</span
         ><strong id="company" dir="auto">شرکت Paperclip</strong>
+        <span id="staleTag" class="tag stale-tag" role="status" hidden></span>
       </div>
       <noscript
         ><p class="message warn">
@@ -60,66 +159,284 @@
       >
       <div id="notice" class="message warn" role="status" hidden></div>
       <div id="actionFeedback" role="status" hidden></div>
-      <!-- Tabs: plan (planner), team (agents) and tasks (company work). -->
+      <div id="demoBanner" class="demo-banner" role="status" hidden>
+        <span data-i18n="demo.banner">دادهٔ نمایشی ساختگی — اتصال واقعی برقرار نیست</span>
+        <button id="exitDemo" type="button" class="ghost" data-i18n="demo.exit">خروج از نمایش</button>
+      </div>
       <nav class="tabs" data-i18n-aria="nav.label" aria-label="بخش‌های میز کار">
-        <button data-tab="plan" class="selected" aria-current="page">
-          <span data-i18n="nav.plan">میز تقسیم کار</span>
+        <button type="button" data-tab="overview" class="selected" aria-current="page">
+          <span data-i18n="nav.overview">نمای کلی</span>
         </button>
-        <button data-tab="team">
-          <span data-i18n="nav.team">تیم ایجنت‌ها</span> <span class="tab-count" id="agentCount">۰</span>
+        <button type="button" data-tab="projects">
+          <span data-i18n="nav.projects">پروژه‌ها</span> <span class="tab-count" id="projectCount">۰</span>
         </button>
-        <button data-tab="tasks">
-          <span data-i18n="nav.work">کارهای شرکت</span> <span class="tab-count" id="taskCount">۰</span>
+        <button type="button" data-tab="agents">
+          <span data-i18n="nav.agents">ایجنت‌ها</span> <span class="tab-count" id="agentCount">۰</span>
+        </button>
+        <button type="button" data-tab="tasks">
+          <span data-i18n="nav.tasks">وظایف و بازبینی</span> <span class="tab-count" id="taskCount">۰</span>
+        </button>
+        <button type="button" data-tab="settings">
+          <span data-i18n="nav.settings">تنظیمات و عیب‌یابی</span>
+        </button>
+        <button type="button" data-tab="guide">
+          <span data-i18n="guide.nav">Work guide</span>
         </button>
       </nav>
-      <!-- Page: task planner. Saving creates assigned issues in backlog only. -->
-      <section data-page="plan">
-        <div class="hero">
-          <div class="hero-copy">
-            <span class="eyebrow light" data-i18n="hero.kicker">۰۱ / میز برنامه‌ریزی</span>
-            <h1 data-i18n="hero.title">تقسیم کار، پیش از اجرا</h1>
-            <p data-i18n="hero.body">
-              یک هدف را به خروجی‌های کوچک تقسیم کنید و برای هر خروجی یک مسئول بگذارید.
-            </p>
-          </div>
-          <figure class="map-figure" aria-hidden="true">
-            <svg class="diagram" viewBox="0 0 274 90" fill="none">
-              <g stroke="#6293ad" stroke-width="1.5">
+
+      <!-- Page: overview. What waits for me, which connection is not ready, next step. -->
+      <section data-page="overview">
+        <details class="panel beginner-guide" id="beginGuide" open>
+          <summary><strong data-i18n="begin.title">Set up your first team</strong></summary>
+          <p class="hint" data-i18n="begin.intro"></p>
+          <ol class="wizard-steps" id="beginSteps"></ol>
+          <div class="wizard-action" id="beginAction"></div>
+          <p id="beginFeedback" role="status" hidden></p>
+        </details>
+        <div class="hero-shell" data-ca-tilt="8">
+          <div class="ca-depth-card hero">
+            <div class="hero-copy">
+              <span class="eyebrow light" data-i18n="overview.kicker">۰۱ / میز فرمان</span>
+              <h1 data-i18n="overview.title">پوشه را انتخاب کن، کار را بسپار، خودت تصمیم بگیر</h1>
+              <p data-i18n="overview.body">
+                پروژه را پیدا کنید، اتصال‌های آماده را ببینید و معلوم کنید کدام کار به کدام ایجنت می‌رسد.
+              </p>
+              <div class="hero-actions">
+                <button class="primary" type="button" data-go="projects" data-i18n="overview.ctaScan">
+                  انتخاب پوشهٔ پروژه
+                </button>
+                <button id="enterDemo" class="ghost" type="button" data-i18n="overview.ctaDemo">
+                  نمایش با دادهٔ ساختگی
+                </button>
+              </div>
+              <div class="badges">
+                <span id="heroPaperclip" class="tag">Paperclip</span>
+                <span id="heroProjects" class="tag">Projects</span>
+                <span id="heroReview" class="tag">Review</span>
+                <span id="demoTag" class="tag demo-tag" data-i18n="demo.badge" hidden>دادهٔ نمایشی</span>
+              </div>
+            </div>
+            <figure class="map-figure" aria-hidden="true">
+              <svg class="diagram" viewBox="0 0 274 90" fill="none">
+                <g stroke="#6293ad" stroke-width="1.5">
+                  <path
+                    d="M55 45h30q12 0 12-12v-5q0-9 10-9h22m-44 26q12 0 12 12v5q0 9 11 9h21M161 19h13q13 0 13 13v2q0 11 13 11h19m-58 26h13q13 0 13-12v-4q0-10 13-10"
+                  />
+                  <circle cx="97" cy="45" r="3" fill="#a6dbec" />
+                </g>
+                <rect x="8" y="24" width="48" height="42" rx="9" fill="#16374f" stroke="#f0cf8e" />
                 <path
-                  d="M55 45h30q12 0 12-12v-5q0-9 10-9h22m-44 26q12 0 12 12v5q0 9 11 9h21M161 19h13q13 0 13 13v2q0 11 13 11h19m-58 26h13q13 0 13-12v-4q0-10 13-10"
+                  d="M22 36h20m-20 7h16m-16 7h12"
+                  stroke="#e7f3f8"
+                  stroke-width="2.3"
+                  stroke-linecap="round"
                 />
-                <circle cx="97" cy="45" r="3" fill="#a6dbec" />
-              </g>
-              <rect x="8" y="24" width="48" height="42" rx="9" fill="#16374f" stroke="#7fadc3" />
-              <path
-                d="M22 36h20m-20 7h16m-16 7h12"
-                stroke="#c6e6ed"
-                stroke-width="2.3"
-                stroke-linecap="round"
-              />
-              <g fill="#17354c" stroke="#7797ad">
-                <rect x="127" y="4" width="36" height="30" rx="6" />
-                <rect x="127" y="56" width="36" height="30" rx="6" />
-              </g>
-              <g stroke="#cce7ed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path class="glyph" d="m136 14 4 4-4 4m8 0h7" />
-                <path d="M138 65h14v12h-14zm3-3h8v5h-8" />
-              </g>
-              <rect x="215" y="26" width="46" height="38" rx="9" fill="#ebcf92" />
-              <path
-                class="glyph"
-                d="m228 45 7 7 13-15"
-                stroke="#293d45"
-                stroke-width="3"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-            <figcaption data-i18n="hero.map">نقشهٔ واگذاری</figcaption>
-          </figure>
+                <g fill="#17354c" stroke="#7797ad">
+                  <rect x="127" y="4" width="36" height="30" rx="6" />
+                  <rect x="127" y="56" width="36" height="30" rx="6" />
+                </g>
+                <g stroke="#cce7ed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path class="glyph" d="m136 14 4 4-4 4m8 0h7" />
+                  <path d="M138 65h14v12h-14zm3-3h8v5h-8" />
+                </g>
+                <rect x="215" y="26" width="46" height="38" rx="9" fill="#ebcf92" />
+                <path
+                  class="glyph"
+                  d="m228 45 7 7 13-15"
+                  stroke="#293d45"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <figcaption data-i18n="hero.map">نقشهٔ واگذاری</figcaption>
+            </figure>
+          </div>
         </div>
-        <div class="layout">
+        <details class="panel beginner-guide" id="optionalHerdr" hidden>
+          <summary data-i18n="begin.advanced">Optional: terminal assistant troubleshooting</summary>
+        <article id="wizardPanel" hidden>
+          <div class="section-head">
+            <div>
+              <span class="eyebrow" data-i18n="wizard.kicker">راه‌اندازی اولیه</span>
+              <h2 data-i18n="wizard.title">Paperclip، Herdr و اولین ایجنت را وصل کنید</h2>
+            </div>
+            <span class="tag" id="wizardBadge"></span>
+          </div>
+          <p class="hint" data-i18n="wizard.hint">
+            هر مرحله به‌صورت زنده بررسی می‌شود؛ تا وقتی «ثبت سریع» را نزنید هیچ عضوی ثبت نمی‌شود.
+          </p>
+          <ol id="wizardSteps" class="wizard-steps"></ol>
+          <div id="wizardAction" class="wizard-action"></div>
+        </article>
+        </details>
+        <div id="overviewDiscovery" class="discovery-notice" hidden></div>
+        <div class="layout equal">
           <article class="panel">
+            <div class="section-head">
+              <div>
+                <span class="eyebrow" data-i18n="overview.queueKicker">صف اقدام</span>
+                <h2 data-i18n="overview.queueTitle">الان چه کار کنم؟</h2>
+              </div>
+            </div>
+            <div id="waitingList"></div>
+          </article>
+          <article class="panel">
+            <div class="section-head">
+              <div>
+                <span class="eyebrow" data-i18n="overview.nextKicker">قدم بعدی</span>
+                <h2 data-i18n="overview.nextTitle">از کجا شروع کنم؟</h2>
+              </div>
+            </div>
+            <div id="nextStep" class="next-step"></div>
+          </article>
+        </div>
+        <article class="panel">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow" data-i18n="overview.connKicker">اتصال‌ها</span>
+              <h2 data-i18n="overview.connTitle">کدام اتصال آماده نیست؟</h2>
+            </div>
+          </div>
+          <p class="hint" data-i18n="overview.connHint">
+            باز بودن یک پورت به معنی آماده بودن ایجنت نیست. نتیجهٔ هر آزمون جدا و با زمان ثبت می‌شود.
+          </p>
+          <div id="connectionGrid" class="conn-grid"></div>
+        </article>
+        <div class="layout equal">
+          <article class="panel">
+            <div class="section-head">
+              <h2 data-i18n="overview.projectsTitle">پروژه‌ها در یک نگاه</h2>
+              <button class="link" type="button" data-go="projects" data-i18n="overview.allProjects">
+                همهٔ پروژه‌ها
+              </button>
+            </div>
+            <div id="overviewProjects"></div>
+          </article>
+          <article class="panel">
+            <div class="section-head">
+              <h2 data-i18n="overview.runsTitle">اجراهای اخیر</h2>
+            </div>
+            <div id="overviewRuns"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Page: projects. Folder discovery, registration and planning. -->
+      <section data-page="projects" hidden>
+        <div class="page-heading">
+          <span class="eyebrow" data-i18n="projects.kicker">۰۲ / پروژه‌ها</span>
+          <h1 data-i18n="projects.title">کشف پوشه و ثبت در Paperclip</h1>
+          <p data-i18n="projects.intro">
+            اسکن فقط‌خواندنی است. هیچ فایلی اجرا، نصب، بازنویسی یا حذف نمی‌شود.
+          </p>
+        </div>
+        <article class="panel">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow" data-i18n="projects.discoverKicker">گام ۱</span>
+              <h2 data-i18n="projects.discoverTitle">پوشهٔ پروژه یا پوشهٔ مادر را انتخاب کنید</h2>
+            </div>
+            <span class="tag" data-i18n="projects.readOnly">فقط‌خواندنی</span>
+          </div>
+          <form id="discoverForm">
+            <fieldset id="discoverFields">
+              <div class="path-search">
+                <label class="field"
+                  ><span data-i18n="projects.path">مسیر کامل پوشه</span
+                  ><input
+                    id="discoverRoot"
+                    dir="ltr"
+                    maxlength="500"
+                    required
+                    autocomplete="off"
+                    spellcheck="false"
+                    data-i18n-placeholder="projects.pathPlaceholder"
+                    placeholder="مثلاً D:\Workspace یا C:\Users\Me\Projects\My App"
+                /></label>
+                <button type="button" class="ghost" id="pickFolderBtn" data-i18n="projects.chooseFolder">
+                  انتخاب پوشه…
+                </button>
+              </div>
+              <p class="hint" data-i18n="projects.chooseFolderHint">
+                پنجرهٔ محلی انتخاب پوشه را باز می‌کند و مسیر ریشه را پر می‌کند. فقط ریشهٔ انتخاب‌شده استفاده می‌شود و لینک‌ها دنبال نمی‌شوند.
+              </p>
+              <div class="recent-paths" id="recentPaths" role="group" data-i18n-aria="projects.recent"></div>
+              <div class="form-actions">
+                <button type="submit" class="primary" id="discoverBtn" data-i18n="projects.scan">
+                  بررسی پوشه
+                </button>
+                <button type="button" class="ghost" id="cancelScan" hidden data-i18n="projects.cancel">
+                  لغو اسکن
+                </button>
+                <small data-i18n="projects.scanNote">
+                  فقط نام نشانگرها بررسی می‌شود؛ محتوای فایل‌ها، کلیدها و لاگ‌ها خوانده نمی‌شود.
+                </small>
+              </div>
+              <p class="hint" data-i18n="projects.streamNote"></p>
+            </fieldset>
+          </form>
+          <div id="discoverFeedback" role="status" hidden></div>
+          <div id="discoverResults" hidden></div>
+          <div id="registerBox" class="register-box" hidden>
+            <div class="divider"></div>
+            <div class="section-head">
+              <div>
+                <span class="eyebrow" data-i18n="projects.registerKicker">گام ۲</span>
+                <h3 data-i18n="projects.registerTitle">ثبت در پروژهٔ درست Paperclip</h3>
+              </div>
+              <button type="button" class="ghost" id="rejectPreview" data-i18n="projects.rejectPreview">
+                رد پیش‌نمایش
+              </button>
+            </div>
+            <div class="row-fields">
+              <label
+                ><span data-i18n="projects.projectName">نام پروژه در میز کار</span
+                ><input id="registerName" dir="auto" maxlength="120" required
+              /></label>
+              <label
+                ><span data-i18n="projects.boardTarget">پروژهٔ Paperclip</span
+                ><select id="registerTarget"></select
+              ></label>
+            </div>
+            <p id="registerHint" class="hint"></p>
+            <button type="button" class="primary" id="registerProjectBtn" disabled data-i18n="projects.register">
+              ثبت پروژه
+            </button>
+          </div>
+        </article>
+        <article class="panel">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow" data-i18n="projects.registeredKicker">ثبت‌شده‌ها</span>
+              <h2 data-i18n="projects.registeredTitle">پروژه‌های میز کار</h2>
+            </div>
+          </div>
+          <div id="projectsTable"></div>
+          <details class="advanced" id="relocateDetails">
+            <summary data-i18n="projects.relocateTitle">اصلاح مسیر پوشهٔ جابه‌جاشده</summary>
+            <form id="relocateForm">
+              <div class="row-fields">
+                <label
+                  ><span data-i18n="projects.relocateProject">پروژه</span
+                  ><select id="relocateSelect"></select
+                ></label>
+                <label
+                  ><span data-i18n="projects.newPath">مسیر جدید</span
+                  ><input id="relocatePath" dir="ltr" maxlength="500" autocomplete="off"
+                /></label>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="ghost" id="relocateBtn" data-i18n="projects.relocateAction">
+                  اصلاح مسیر
+                </button>
+                <small data-i18n="projects.relocateNote">پروژه و کارهای Paperclip حذف نمی‌شوند.</small>
+              </div>
+            </form>
+          </details>
+        </article>
+        <div class="layout">
+          <article class="panel" id="plannerPanel">
             <div class="section-head">
               <div>
                 <span class="eyebrow" data-i18n="plan.kicker">طرح کار</span>
@@ -129,6 +446,14 @@
             </div>
             <form id="planForm">
               <fieldset id="planFields">
+                <div class="plan-project" id="planProjectBox">
+                  <label class="field"
+                    ><span data-i18n="plan.project">پروژهٔ Paperclip</span
+                    ><select id="planProject" required></select
+                  ></label>
+                  <p id="planProjectNote" class="hint"></p>
+                  <button id="planManager" type="button" class="ghost" data-i18n="management.projectLead" hidden></button>
+                </div>
                 <label for="parent" data-i18n="plan.parent">کار اصلی</label
                 ><select id="parent">
                   <option value="">+ ساخت کار اصلی جدید</option>
@@ -145,23 +470,48 @@
                     required
                 /></label>
                 <div class="divider"></div>
+                <div id="managerMode" hidden>
+                  <label><input id="toProjectManager" type="checkbox" aria-describedby="managerModeHint">
+                    <span data-i18n="plan.toManager">Let the project manager split the work</span></label>
+                  <p id="managerModeHint" class="hint"></p>
+                  <label id="managerBriefField" class="field" hidden>
+                    <span data-i18n="plan.managerBrief">Explain the desired result to the manager</span>
+                    <textarea id="managerBrief" maxlength="3000" dir="auto" rows="4"
+                      data-i18n-placeholder="plan.managerPlaceholder"></textarea>
+                  </label>
+                </div>
+                <fieldset id="planStepsGroup">
                 <div class="section-head small">
                   <div>
                     <h3 data-i18n="plan.steps">زیرکار و مسئول</h3>
                     <p class="hint" data-i18n="plan.hint">هر ردیف یک تیکت جداگانه در Paperclip می‌شود.</p>
                   </div>
-                  <button id="template" type="button" class="link" data-i18n="plan.template">
-                    الگوی سه‌مرحله‌ای
-                  </button>
+                  <div class="template-row">
+                    <label class="template-pick"
+                      ><span data-i18n="plan.templateLabel">الگوی پیش‌نویس</span
+                      ><select id="templateSelect">
+                        <option value="" data-i18n="plan.templateNone">انتخاب الگو…</option>
+                        <option value="dcc" data-i18n="template.dcc.name">دمو و تحویل DCC</option>
+                        <option value="pdf" data-i18n="template.pdf.name">نمونهٔ ترجمه PDF</option>
+                        <option value="research" data-i18n="template.research.name">
+                          تحقیق بازار و پیش‌نویس معرفی
+                        </option>
+                      </select></label
+                    >
+                    <button id="template" type="button" class="link" data-i18n="plan.applyTemplate">
+                      پر کردن پیش‌نویس از الگو
+                    </button>
+                  </div>
                 </div>
                 <div id="steps"></div>
                 <button type="button" id="addStep" class="add" data-i18n="plan.add">+ افزودن زیرکار</button>
+              </fieldset>
               </fieldset>
               <div class="form-actions">
                 <button id="savePlan" class="primary" type="submit" disabled>ثبت طرح در Paperclip</button
                 ><button id="discard" class="ghost" type="button" hidden data-i18n="plan.unlock">
                   آزاد کردن فرم</button
-                ><small data-i18n="plan.noWake">ثبت طرح، ایجنت را بیدار نمی‌کند.</small>
+                ><small id="planSaveHint" aria-live="polite" data-i18n="plan.noWake">ثبت طرح، ایجنت را بیدار نمی‌کند.</small>
               </div>
             </form>
             <div id="planFeedback" role="status" hidden></div>
@@ -171,7 +521,7 @@
               <span class="eyebrow" data-i18n="side.members">اعضای شرکت</span>
               <h2 data-i18n="side.team">تیم این میز</h2>
               <div id="teamPreview" class="roster"></div>
-              <button class="ghost wide" data-go="team" data-i18n="side.manage">
+              <button class="ghost wide" type="button" data-go="agents" data-i18n="side.manage">
                 + افزودن یا مدیریت ایجنت
               </button>
             </section>
@@ -188,26 +538,51 @@
                 </li>
                 <li>
                   <b data-i18n="side.three">کار را تحویل دهید</b
-                  ><small data-i18n="side.threeHint">از «کارهای شرکت»، فقط کار آماده را شروع کنید.</small>
+                  ><small data-i18n="side.threeHint">از «وظایف»، فقط کار آماده را شروع کنید.</small>
                 </li>
               </ol>
             </section>
           </aside>
         </div>
       </section>
-      <!-- Page: agent team. Register a member, link a live Herdr target, read output. -->
-      <section data-page="team" hidden>
+
+      <!-- Page: agents. Register a member, link a live Herdr target, read output. -->
+      <section data-page="agents" hidden>
         <div class="page-heading">
-          <span class="eyebrow" data-i18n="team.kicker">۰۲ / اعضای شرکت</span>
-          <h1 data-i18n="nav.team">تیم ایجنت‌ها</h1>
-          <p data-i18n="team.intro">این‌ها اعضای شرکت شما در Paperclip هستند، نه فهرست برنامه‌های نصب‌شده.</p>
+          <span class="eyebrow" data-i18n="team.kicker">۰۳ / اعضای شرکت</span>
+          <h1 data-i18n="nav.agents">ایجنت‌ها</h1>
+          <p data-i18n="team.intro">
+            این‌ها اعضای شرکت شما در Paperclip هستند، نه فهرست برنامه‌های نصب‌شده.
+          </p>
         </div>
+        <article class="panel" id="discoveryPanel">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow" data-i18n="discovery.kicker">کشف زندهٔ Herdr</span>
+              <h2 data-i18n="discovery.title">ایجنت‌های شناسایی‌شده و وضعیت اتصال</h2>
+            </div>
+            <button type="button" class="ghost" id="discoveryRefresh" data-i18n="discovery.refresh">
+              کشف دوباره
+            </button>
+          </div>
+          <p class="hint" data-i18n="discovery.hint">
+            فقط‌خواندنی: نشست‌های زندهٔ Herdr و ایجنت‌های شناسایی‌شدهٔ آن‌ها با اعضای Paperclip مقایسه می‌شوند.
+          </p>
+          <p id="discoveryStamp" class="hint" role="status" aria-live="polite"></p>
+          <p id="discoveryFeedback" class="message" role="status" aria-live="polite" hidden></p>
+          <div id="discoverySummary" class="discovery-summary"></div>
+          <div id="discoveryList"></div>
+          <div id="bindingList" class="binding-list" hidden></div>
+          <div id="legacyBox" class="legacy-box" hidden></div>
+        </article>
         <div class="layout team-layout">
           <article class="panel">
             <div class="section-head">
               <h2 data-i18n="team.enroll">ثبت یک ایجنت</h2>
               <span class="tag" data-i18n="team.once">یک‌بار برای هر عضو</span>
             </div>
+            <p class="hint" data-i18n="begin.enrollHint"></p>
+            <button type="button" class="ghost" data-go="guide" data-i18n="guide.helpLink">How do I connect an agent?</button>
             <form id="enrollForm">
               <fieldset id="enrollFields">
                 <label class="field"
@@ -215,6 +590,8 @@
                   ><select id="preset">
                     <option value="Freebuff">Freebuff</option>
                     <option value="Antigravity">Antigravity</option>
+                    <option value="QwenWork">QwenWork</option>
+                    <option value="DeepAI Code">DeepAI Code</option>
                     <option value="other" data-i18n="team.other">ایجنت دیگر</option>
                   </select></label
                 >
@@ -227,9 +604,16 @@
                   ><select id="mode">
                     <option value="manual" data-i18n="team.manual">دستی — کپی برگهٔ کار در برنامه</option>
                     <option value="agent" data-i18n="team.linked">متصل — نشست Herdr</option>
+                    <option value="managed" data-i18n="team.managed">Managed Herdr CLI</option>
                   </select></label
                 >
                 <p id="modeHint" class="hint"></p>
+                <div id="profileFields" hidden>
+                  <label class="field"><span data-i18n="team.profile">Local launch profile</span>
+                    <select id="managedProfile" dir="auto"></select></label>
+                  <button type="button" id="refreshProfiles" class="link" data-i18n="team.profilesRefresh">Refresh profiles</button>
+                  <p id="profileHint" class="hint" role="status"></p>
+                </div>
                 <div id="targetFields" hidden>
                   <label class="field"
                     ><span data-i18n="team.session">نشست زندهٔ Herdr</span
@@ -241,7 +625,10 @@
                       <option value="">انتخاب ایجنت شناسایی‌شده…</option>
                     </select></label
                   ><button type="button" id="scan" class="link" data-i18n="team.scan">↻ یافتن نشست‌ها</button>
-                  <p id="targetHint" class="hint" role="status"></p>
+                  <p id="targetHint" class="hint" role="status" aria-live="polite"></p>
+                  <button id="herdrDiscoveryDiagnostics" type="button" class="link" data-i18n="team.discoveryDiagnostics" hidden>
+                    Open service diagnostics
+                  </button>
                   <button id="useManual" type="button" class="link" data-i18n="team.useManual" hidden>
                     ادامه با تحویل دستی
                   </button>
@@ -256,45 +643,364 @@
           <div>
             <div class="section-head">
               <h2 data-i18n="team.roster">اعضای ثبت‌شده</h2>
-              <button data-go="plan" class="link" data-i18n="team.toPlan">رفتن به تقسیم کار ←</button>
+              <button data-go="projects" class="link" data-i18n="team.toPlan">رفتن به تقسیم کار ←</button>
             </div>
             <div id="agentsGrid" class="cards"></div>
           </div>
         </div>
       </section>
-      <!-- Page: company work. Release a ready task or park a manual one for review. -->
+
+      <!-- Page: tasks & human review. Dense, flat and readable. -->
       <section data-page="tasks" hidden>
         <div class="page-heading section-head">
           <div>
-            <span class="eyebrow" data-i18n="work.kicker">۰۳ / تابلوی شرکت</span>
-            <h1 data-i18n="nav.work">کارهای شرکت</h1>
-            <p data-i18n="work.intro">مسئول، کار مادر و وضعیت هر زیرکار را اینجا دنبال کنید.</p>
+            <span class="eyebrow" data-i18n="work.kicker">۰۴ / تابلوی شرکت</span>
+            <h1 data-i18n="nav.tasks">وظایف و بازبینی</h1>
+            <p data-i18n="work.intro">مسئول، کار مادر، اجرا و وضعیت هر زیرکار را اینجا دنبال کنید.</p>
           </div>
-          <button class="primary" data-go="plan" data-i18n="work.new">+ طرح جدید</button>
+          <button class="primary" type="button" data-go="projects" data-i18n="work.new">+ طرح جدید</button>
         </div>
-        <div class="panel">
+        <article class="panel">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow" data-i18n="review.kicker">بازبینی انسانی</span>
+              <h2 data-i18n="review.title">صف بازبینی</h2>
+            </div>
+          </div>
+          <p class="hint" data-i18n="review.hint">
+            «در بازبینی» به معنی پایان کار نیست. نتیجه را در Paperclip بررسی و تأیید یا رد کنید.
+          </p>
+          <div id="reviewList"></div>
+        </article>
+        <article class="panel">
           <div class="section-head">
             <h2 data-i18n="work.heading">کارهای باز</h2>
-            <label class="filter"
-              ><span data-i18n="work.owner">مسئول</span
-              ><select id="filter">
-                <option value="">همهٔ اعضا</option>
-              </select></label
-            >
+            <div class="filters">
+              <label class="filter"
+                ><span data-i18n="work.owner">مسئول</span
+                ><select id="filter">
+                  <option value="">همهٔ اعضا</option>
+                </select></label
+              >
+              <label class="filter"
+                ><span data-i18n="work.project">پروژه</span
+                ><select id="projectFilter">
+                  <option value="">همهٔ پروژه‌ها</option>
+                </select></label
+              >
+            </div>
           </div>
+          <p class="hint warn-hint" data-i18n="work.releaseWarning">
+            ارسال کار متصل به صف اجرا وضعیت را به Todo می‌برد و ممکن است همان لحظه اجرا را آغاز کند.
+          </p>
           <div id="ticketsList"></div>
+        </article>
+      </section>
+
+      <!-- Page: settings and diagnostics. Grouped, advanced parts collapsed. -->
+      <section data-page="guide" class="work-guide" hidden aria-labelledby="workGuideTitle">
+        <div class="page-heading">
+          <span class="eyebrow" data-i18n="guide.kicker"></span>
+          <h1 id="workGuideTitle" tabindex="-1" data-i18n="guide.nav"></h1>
+          <p data-i18n="guide.intro"></p>
         </div>
+        <article class="panel">
+          <h2 data-i18n="guide.roles"></h2>
+          <p data-i18n="guide.roles.paper"></p>
+          <p data-i18n="guide.roles.herdr"></p>
+        </article>
+        <section class="panel">
+          <h2 data-i18n="guide.routes"></h2>
+          <div class="work-guide-paths">
+            <article><h3 data-i18n="guide.manual"></h3><p data-i18n="guide.manual.body"></p></article>
+            <article><h3 data-i18n="guide.linked"></h3><p data-i18n="guide.linked.body"></p></article>
+            <article><h3 data-i18n="guide.managed"></h3><p data-i18n="guide.managed.body"></p></article>
+            <article><h3 data-i18n="guide.native"></h3><p data-i18n="guide.native.body"></p></article>
+          </div>
+        </section>
+        <article class="panel">
+          <h2 data-i18n="guide.freebuff"></h2>
+          <ol class="work-guide-steps">
+            <li><p data-i18n="guide.step1"></p></li>
+            <li><p data-i18n="guide.step2"></p><pre dir="ltr"><code>freebuff</code></pre></li>
+            <li><p data-i18n="guide.step3"></p></li>
+          </ol>
+          <div class="work-guide-note">
+            <h3 data-i18n="guide.fallback"></h3>
+            <p data-i18n="guide.fallback.body"></p>
+          </div>
+          <div class="work-guide-actions">
+            <button type="button" data-go="agents" data-i18n="guide.toAgents"></button>
+            <button class="ghost" type="button" data-go="settings" data-i18n="guide.toSettings"></button>
+          </div>
+        </article>
+        <article class="panel">
+          <h2 data-i18n="guide.firstTask"></h2>
+          <p data-i18n="guide.firstTask.body"></p>
+          <div class="work-guide-actions">
+            <a href="https://herdr.dev/tui/docs/agents/" target="_blank" rel="noopener noreferrer" data-i18n="guide.herdrDocs"></a>
+            <a href="https://github.com/CodebuffAI/freebuff/blob/main/freebuff/cli/release/README.md" target="_blank" rel="noopener noreferrer" data-i18n="guide.freebuffDocs"></a>
+          </div>
+        </article>
+      </section>
+      <section data-page="settings" hidden>
+        <div class="page-heading">
+          <span class="eyebrow" data-i18n="settings.kicker">۰۵ / تنظیمات</span>
+          <h1 data-i18n="nav.settings">تنظیمات و عیب‌یابی</h1>
+          <p data-i18n="settings.intro">
+            مسیرها، اتصال‌ها و سیاست اجرا را جدا تنظیم و آزمایش کنید. کلیدها فقط در مخزن محلی می‌مانند.
+          </p>
+        </div>
+        <article class="panel" id="serviceCenter" aria-labelledby="serviceCenterTitle">
+          <div class="section-head">
+            <h2 id="serviceCenterTitle" data-sc-copy="title">Service Center</h2>
+            <button type="button" class="ghost" data-sc-refresh data-sc-copy="refresh">Check services</button>
+          </div>
+          <p class="hint" data-sc-copy="intro"></p>
+          <p class="hint" data-sc-mode role="status"></p>
+          <dl data-sc-summary></dl>
+          <p class="hint" data-sc-next data-sc-copy="next" hidden></p>
+          <div class="form-actions">
+            <button type="button" class="ghost" data-sc-open data-sc-copy="open" disabled>Open Herdr terminal</button>
+            <button type="button" class="primary" data-sc-manager data-sc-copy="manager" disabled>Service Manager</button>
+            <button type="button" class="ghost" data-sc-agents data-sc-copy="agents">Go to Agents</button>
+          </div>
+          <div data-sc-controls></div>
+          <p class="hint" data-sc-copy="desktopOnly"></p>
+          <p class="hint" data-sc-status role="status" aria-live="polite"></p>
+        </article>
+        <section id="storageSettings" class="card storage-card" aria-labelledby="storageTitle">
+          <div class="storage-summary">
+            <div>
+              <span class="eyebrow" data-i18n="storage.kicker">LOCAL DATA</span>
+              <h2 id="storageTitle" data-i18n="storage.title">Storage &amp; backup</h2>
+              <p class="hint" data-i18n="storage.intro">Choose another folder, make a backup, or restore an earlier copy.</p>
+            </div>
+            <button type="button" id="openStorageManager" class="secondary" data-i18n="storage.open" disabled>Open storage manager</button>
+          </div>
+          <div id="storageLocation" class="storage-location" hidden>
+            <span data-i18n="storage.current">Current folder</span>
+            <code id="storagePath" dir="ltr"></code>
+          </div>
+          <p class="hint" data-i18n="storage.offline">The Windows dialog opens separately. Close Team Desk and Paperclip before copying. The original files stay in place.</p>
+          <p id="storageFeedback" class="hint" role="status" aria-live="polite"></p>
+        </section>
+
+        <div class="settings-grid">
+          <article class="panel">
+            <form id="settingsForm">
+              <fieldset id="settingsFields">
+                <details open>
+                  <summary data-i18n="settings.paths.title">مسیرها</summary>
+                  <label class="field"
+                    ><span data-i18n="settings.paths.roots">ریشه‌های پیشنهادی اسکن (هر خط یک مسیر)</span
+                    ><textarea
+                      id="settingsScanRoots"
+                      dir="ltr"
+                      rows="3"
+                      data-i18n-placeholder="settings.paths.placeholder"
+                      placeholder="D:\Workspace"
+                    ></textarea
+                  ></label>
+                  <p class="hint" data-i18n="settings.paths.hint">
+                    کشف پوشه هیچ فایل پیدا‌شده‌ای را اجرا نمی‌کند و مسیرها فقط پیشنهاد می‌شوند.
+                  </p>
+                </details>
+                <details open>
+                  <summary data-i18n="settings.paperclip.title">Paperclip و شرکت</summary>
+                  <label class="field"
+                    ><span data-i18n="settings.paperclip.url">آدرس پایهٔ Paperclip</span
+                    ><input id="settingsPaperclipUrl" dir="ltr" maxlength="300" autocomplete="off"
+                  /></label>
+                  <label class="field"
+                    ><span data-i18n="settings.paperclip.companyId">شناسهٔ شرکت (اختیاری)</span
+                    ><input id="settingsCompanyId" dir="ltr" maxlength="100" autocomplete="off"
+                  /></label>
+                  <label class="field"
+                    ><span data-i18n="settings.paperclip.apiKey">کلید API (اختیاری)</span
+                    ><input
+                      id="settingsPaperclipKey"
+                      type="password"
+                      dir="ltr"
+                      maxlength="500"
+                      autocomplete="new-password"
+                  /></label>
+                  <label class="inline-check"
+                    ><input id="settingsPaperclipClear" type="checkbox" />
+                    <span data-i18n="settings.clearKey">پاک کردن کلید ذخیره‌شده</span></label
+                  >
+                  <p id="paperclipKeyState" class="hint"></p>
+                  <p class="hint" data-i18n="conn.testsHint">
+                    همهٔ آزمون‌های اتصال در بخش «آزمون‌های اتصال» پایین همین صفحه هستند.
+                  </p>
+                </details>
+                <details>
+                  <summary data-i18n="settings.herdr.title">Herdr</summary>
+                  <label class="field"
+                    ><span data-i18n="settings.herdr.executable">مسیر کامل فایل اجرایی Herdr</span
+                    ><input
+                      id="settingsHerdrExe"
+                      dir="ltr"
+                      maxlength="500"
+                      autocomplete="off"
+                      data-i18n-placeholder="settings.herdr.placeholder"
+                      placeholder="C:\Users\Me\AppData\Local\Programs\Herdr\bin\herdr.exe"
+                  /></label>
+                </details>
+                <details>
+                  <summary data-i18n="settings.openclaw.title">OpenClaw و مدل</summary>
+                  <label class="field"
+                    ><span data-i18n="settings.openclaw.endpoint">نشانی سرویس</span
+                    ><input id="settingsOpenclawEndpoint" dir="ltr" maxlength="400" autocomplete="off"
+                  /></label>
+                  <label class="field"
+                    ><span data-i18n="settings.openclaw.model">مدل</span
+                    ><input id="settingsOpenclawModel" dir="ltr" maxlength="120" autocomplete="off"
+                  /></label>
+                  <label class="field"
+                    ><span data-i18n="settings.openclaw.apiKey">کلید API (اختیاری)</span
+                    ><input
+                      id="settingsOpenclawKey"
+                      type="password"
+                      dir="ltr"
+                      maxlength="500"
+                      autocomplete="new-password"
+                  /></label>
+                  <label class="inline-check"
+                    ><input id="settingsOpenclawClear" type="checkbox" />
+                    <span data-i18n="settings.clearKey">پاک کردن کلید ذخیره‌شده</span></label
+                  >
+                  <p id="openclawKeyState" class="hint"></p>
+                </details>
+                <details open>
+                  <summary data-i18n="settings.execution.title">سیاست اجرا</summary>
+                  <ul class="settings-fixed">
+                    <li data-i18n="settings.execution.schedule">اجرای زمان‌بندی‌شده: خاموش (در این نسخه در دسترس نیست)</li>
+                    <li data-i18n="settings.execution.auto">اجرای خودکار: خاموش</li>
+                    <li data-i18n="settings.execution.confirm">هشدار و تأیید پیش از هر تغییر وضعیت: روشن</li>
+                    <li data-i18n="settings.execution.concurrent">حداکثر یک اجرا برای هر عضو تازه: فعال</li>
+                  </ul>
+                </details>
+                <details>
+                  <summary data-i18n="settings.appearance.title">ظاهر و زبان</summary>
+                  <p class="hint" data-i18n="settings.appearance.hint">
+                    حالت سیستم/روشن/تاریک، پالت و کاهش حرکت از همان یک دکمهٔ ظاهر در سربرگ انتخاب می‌شوند.
+                  </p>
+                  <button type="button" class="ghost" id="openAppearance" data-i18n="settings.appearance.open">
+                    باز کردن انتخاب ظاهر
+                  </button>
+                </details>
+              </fieldset>
+              <div class="form-actions">
+                <button type="submit" class="primary" id="saveSettings" data-i18n="settings.save">
+                  ذخیرهٔ تنظیمات
+                </button>
+                <button type="button" class="ghost" id="revertSettings" data-i18n="settings.revert">
+                  بازگشت به تنظیمات قبلی
+                </button>
+                <small data-i18n="settings.secretNote">
+                  کلیدها در فایل محلی و خارج از GitHub ذخیره می‌شوند و هرگز در پاسخ، نمایش یا خروجی عیب‌یابی نمی‌آیند.
+                </small>
+              </div>
+            </form>
+            <div id="settingsFeedback" role="status" hidden></div>
+          </article>
+          <article class="panel">
+            <div class="section-head">
+              <h2 data-i18n="settings.diagnosticsTitle">عیب‌یابی محلی</h2>
+              <button type="button" id="runDiagnostics" class="ghost" data-i18n="settings.runDiagnostics">
+                اجرای بررسی
+              </button>
+            </div>
+            <p class="hint" data-i18n="settings.diagnosticsHint">
+              فقط وضعیت و شمارش؛ بدون کلید، مسیر خصوصی یا خروجی ترمینال.
+            </p>
+            <div id="diagnosticsOut" class="diag"></div>
+            <div id="dashboardRestartControls" class="form-actions" hidden>
+              <button type="button" id="restartDashboard" class="ghost" data-i18n="settings.dashboardRestart">Restart dashboard only</button>
+            </div>
+            <div id="workspaceStopControls" class="form-actions" hidden>
+              <button type="button" id="stopWorkspace" class="ghost" data-i18n="settings.workspaceStop">Stop workspace</button>
+            </div>
+            <p id="dashboardRestartFeedback" class="hint" role="status"></p>
+          </article>
+        </div>
+        <article class="panel" id="connTests">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow" data-i18n="overview.connKicker">اتصال‌ها</span>
+              <h2 data-i18n="conn.testsTitle">آزمون‌های اتصال</h2>
+            </div>
+          </div>
+          <p class="hint" data-i18n="conn.testsHint">
+            همهٔ آزمون‌های اتصال اینجا هستند. هر نتیجه یک بررسی با زمان خودش است.
+          </p>
+          <div class="conn-test-grid">
+            <div class="conn-test">
+              <b>Paperclip</b>
+              <div class="test-row">
+                <button type="button" class="ghost" id="testPaperclip" data-i18n="conn.test">
+                  آزمون اتصال
+                </button>
+                <span id="testResultPaperclip" class="test-result" role="status"></span>
+              </div>
+            </div>
+            <div class="conn-test">
+              <b>Herdr</b>
+              <div class="test-row">
+                <button type="button" class="ghost" id="testHerdr" data-i18n="conn.test">
+                  آزمون اتصال
+                </button>
+                <span id="testResultHerdr" class="test-result" role="status"></span>
+              </div>
+            </div>
+            <div class="conn-test">
+              <b>OpenClaw / Model</b>
+              <div id="openclawStates" class="conn-states"></div>
+              <div class="test-row">
+                <button type="button" class="ghost" id="testOpenclaw" data-i18n="conn.test">
+                  آزمون اتصال
+                </button>
+                <button type="button" class="ghost" id="verifyOpenclaw" data-i18n="conn.openclawRunAction">
+                  اجرای آزمایشی تأییدشده
+                </button>
+                <span id="testResultOpenclaw" class="test-result" role="status"></span>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="panel">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow" data-i18n="demo.kicker">نمونهٔ نمایشی</span>
+              <h2 data-i18n="demo.title">دموی پروژه و اسناد ساختگی</h2>
+            </div>
+            <button id="enterDemo2" type="button" class="ghost" data-i18n="demo.start">ورود به نمایش</button>
+          </div>
+          <p class="hint" data-i18n="demo.body">
+            این نمونه از Paperclip، Herdr و هر شرکت واقعی جدا است. هیچ دادهٔ مشتری در آن نیست.
+          </p>
+          <div id="demoDocs"></div>
+        </article>
       </section>
       <footer>
-        <span data-i18n="app.name">میز کار تیم</span
-        ><span dir="ltr">CyrusAsha &nbsp;/&nbsp; Paperclip × Herdr</span>
+        <span data-i18n="app.name">میز کار تیم Cyrus Asha Tech</span
+        ><span dir="ltr">Cyrus Asha Technology &nbsp;/&nbsp; Paperclip × Herdr</span>
       </footer>
     </main>
     <!-- Shared detail dialog: terminal output, work sheet and hints. -->
     <dialog id="detail" aria-labelledby="detailTitle">
       <div class="section-head">
         <h2 id="detailTitle"></h2>
-        <button id="closeDetail" data-i18n-aria="dialog.close" aria-label="بستن" class="icon-btn">×</button>
+        <button
+          id="closeDetail"
+          data-i18n-aria="dialog.close"
+          aria-label="بستن"
+          class="icon-btn"
+          type="button"
+        >
+          ×
+        </button>
       </div>
       <p id="detailHint" class="hint"></p>
       <textarea
@@ -305,7 +1011,7 @@
         dir="auto"
         rows="9"
       ></textarea
-      ><button id="copy" class="primary" data-i18n="dialog.copy">کپی متن</button>
+      ><button id="copy" class="primary" type="button" data-i18n="dialog.copy">کپی متن</button>
       <p id="copyHint" class="hint" role="status"></p>
     </dialog>
     <!-- Cloned once per planner subtask row. -->
@@ -325,9 +1031,10 @@
               data-i18n-placeholder="step.placeholder"
               placeholder="خروجی مشخص این مرحله"
               dir="auto" /></label
-          ><label
+          >          <label
             ><span data-i18n="step.owner">ایجنت مسئول</span
             ><select class="assignee" required></select
+            ><small class="owner-reason" aria-live="polite"></small
           ></label>
         </div>
         <details>

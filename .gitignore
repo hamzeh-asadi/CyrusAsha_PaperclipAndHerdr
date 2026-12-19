@@ -1,7 +1,67 @@
-# Local junction to %USERPROFILE%.agents - do not commit the linked tree
+# Local junction to %USERPROFILE%\.agents - do not commit the linked tree
 .agents/
 
+# Dependencies and portable test tools
 node_modules/
+test-tools/
+
+# Secrets and local configuration
 .env
+.env.*
+!.env.example
+!**/.env.example
+*.dpapi
+*.key
+*.pem
+*.p12
+*.pfx
+dashboard/.env
+dashboard/.env.*
+!dashboard/.env.example
 .paperclip/
+
+# Local desk state: settings, registry, DPAPI secrets and backups
+dashboard/state/
+state/
+*.sqlite
+*.sqlite3
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+
+# Python caches and environments
 __pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage/
+htmlcov/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+*.swo
+
+# Obsidian vault: keep shared config, ignore per-user workspace/cache state
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.trash/
+
+# Editor/tooling local data
+.workbuddy-ai/
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

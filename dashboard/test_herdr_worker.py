@@ -169,6 +169,67 @@ class WorkerTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             worker.run("--wrong", "", "agy")
 
+    def marker(self):
+        """The marker this run's id produces."""
+        return worker.MARKER + worker.marker_code("run1")
+
+    def test_prompt_text_asks_for_the_run_scoped_marker(self):
+        self.run_worker()
+        prompt = self.cli[1][3]
+        self.assertIn(worker.MARKER, prompt)
+        self.assertIn(worker.marker_code("run1"), prompt)
+        self.assertNotIn("\n", prompt)
+        # Both halves are named separately, so the echoed prompt is never the evidence.
+        self.assertNotIn(worker.MARKER + worker.marker_code("run1"), prompt)
+
+    def test_stalled_wait_falls_back_to_the_marker_without_reprompting(self):
+        stalled = worker.HerdrCommandError("stalled", "agent_prompt_stalled")
+        with (
+            patch.object(worker, "herdr", side_effect=[{"agent": self.session}, stalled,
+                                                        {"agent": self.session}, {"agent": self.end}]) as cli,
+            patch.object(worker, "cli_text", return_value="done\n" + self.marker()) as read,
+        ):
+            self.run_worker()
+        self.assertEqual(sum(c.args[:2] == ("agent", "prompt") for c in cli.call_args_list), 1)
+        read.assert_called_once_with(
+            "agent", "read", "my-agy", "--source", "recent-unwrapped", "--lines", "200", session=None
+        )
+        self.assertEqual(self.calls[-1][2]["status"], "in_review")
+
+    def test_stalled_wait_reports_a_blocked_pane_and_leaves_the_issue_open(self):
+        blocked = dict(self.session, agent_status="blocked")
+        stalled = worker.HerdrCommandError("stalled", "agent_prompt_stalled")
+        with (
+            patch.object(worker, "herdr", side_effect=[{"agent": self.session}, stalled, {"agent": blocked}]),
+            patch.object(worker, "cli_text") as read,
+        ):
+            with self.assertRaises(RuntimeError) as exc:
+                self.run_worker()
+        self.assertEqual(exc.exception.args[0].key, "err.herdrBlocked")
+        read.assert_not_called()
+        self.assertFalse(any(method == "PATCH" for method, _, _ in self.calls))
+
+    def test_stalled_wait_without_evidence_never_reviews(self):
+        stalled = worker.HerdrCommandError("stalled", "agent_prompt_stalled")
+        with (
+            patch.object(worker, "PROMPT_WAIT_MS", 0),
+            patch.object(worker, "herdr", side_effect=[{"agent": self.session}, stalled,
+                                                        {"agent": self.session}]),
+            patch.object(worker, "cli_text", return_value="still working") as read,
+        ):
+            with self.assertRaisesRegex(RuntimeError, "never showed the completion marker"):
+                self.run_worker()
+        read.assert_called_once()
+        self.assertFalse(any(path.endswith("/interactions") for _, path, _ in self.calls))
+
+    def test_other_prompt_failures_stay_outcome_unknown(self):
+        with patch.object(
+            worker, "herdr",
+            side_effect=[{"agent": self.session}, worker.HerdrCommandError("boom", "herdrTimeout")],
+        ):
+            with self.assertRaisesRegex(RuntimeError, "outcome unknown"):
+                self.run_worker()
+
 
 class DiscoveryTests(unittest.TestCase):
     def test_only_detected_unique_target_forms_can_be_bound(self):
@@ -197,6 +258,7 @@ class DiscoveryTests(unittest.TestCase):
                 os.environ,
                 {"PAPERCLIP_API_KEY": "test-secret", "HERDR_DESK_EXE": "", "HERDR_SESSION": "other"},
             ),
+            patch.object(worker, "installed_desk_herdr", return_value=None),
             patch.object(worker.shutil, "which", return_value="herdr"),
             patch.object(
                 subprocess,
@@ -280,6 +342,7 @@ class DiscoveryTests(unittest.TestCase):
         with (
             tempfile.TemporaryDirectory() as tmp,
             patch.dict(os.environ, {"LOCALAPPDATA": tmp, "HERDR_DESK_EXE": ""}),
+            patch.object(worker, "installed_desk_herdr", return_value=None),
             patch.object(worker.shutil, "which", return_value=None),
         ):
             name = "herdr.exe" if os.name == "nt" else "herdr"

@@ -38,13 +38,22 @@ class LanguageTests(unittest.TestCase):
         page = Keys()
         page.feed((ROOT / "index.html").read_text(encoding="utf-8"))
         refs = set(page.keys)
-        for file in ("desk.js", "app.py", "team_desk.py", "herdr_worker.py", "paperclip_client.py"):
+        for file in (
+            "desk.js",
+            "app.py",
+            "team_desk.py",
+            "herdr_worker.py",
+            "paperclip_client.py",
+            "project_scan.py",
+            "settings_store.py",
+        ):
             refs.update(
                 re.findall(
-                    r"""["']((?:app|msg|template|step|state|field|err|dialog|team|work|side|nav|plan)\.[\w]+)["']""",
+                    r"""["']((?:app|msg|template|step|state|field|err|dialog|team|work|side|nav|plan|overview|projects|settings|run|demo|scan|conn|agents|review|appearance|diag|marker|discovery)\.[\w]+)["']""",
                     (ROOT / file).read_text(encoding="utf-8"),
                 )
             )
+        refs -= {"projects.json", "settings.json", "agents.md"}
         self.assertFalse(refs - available.keys(), refs - available.keys())
 
     def test_assets_and_language_negotiation_do_not_need_a_board(self):

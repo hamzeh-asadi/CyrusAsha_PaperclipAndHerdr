@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot '../scripts/windows-paperclip.ps1')
 
 function Test-Readiness([string[]]$States, [int]$Starts = 0, $Listener = $true,
-                        [string]$Url = 'http://localhost:3100', [string]$ErrorLike, [switch]$Deadline, [switch]$ChildExit, [switch]$ExistingOnly) {
+                        [string]$Url = 'http://localhost:3100', [string]$ErrorLike, [switch]$Deadline, [switch]$ChildExit, [switch]$ExistingOnly, [switch]$RequireOwnedStart) {
     $pending = [Collections.Queue]::new()
     foreach ($state in $States) { $pending.Enqueue($state) }
     $observed = @{Starts=0}
@@ -21,12 +21,16 @@ function Test-Readiness([string[]]$States, [int]$Starts = 0, $Listener = $true,
     }
     $limit = if ($Deadline) { 1 } else { 180 }
     $message = $null
-    try { Wait-PaperclipReady -BaseUrl $Url -StartupTimeout $limit -ExistingOnly:$ExistingOnly } catch { $message = $_.Exception.Message }
+    try { Wait-PaperclipReady -BaseUrl $Url -StartupTimeout $limit -ExistingOnly:$ExistingOnly -RequireOwnedStart:$RequireOwnedStart } catch { $message = $_.Exception.Message }
     if (($ErrorLike -and $message -notlike $ErrorLike) -or (-not $ErrorLike -and $message)) { throw "Unexpected outcome for ${States}: $message" }
     if ($pending.Count -or $observed.Starts -ne $Starts) { throw "Wrong probe/start count for ${States}: $($observed.Starts) start(s)." }
 }
 
 Test-Readiness -States 'ok'
+Test-Readiness -RequireOwnedStart -States 'ok' -ErrorLike 'A Paperclip service is already responding*'
+Test-Readiness -RequireOwnedStart -ExistingOnly -States 'ok'
+Test-Readiness -RequireOwnedStart -States 'refused','ok' -Listener $false -Starts 1
+Test-Readiness -RequireOwnedStart -States 'ok' -Url 'http://localhost:3200'
 Test-Readiness -ExistingOnly -States 'timeout','ok' -Listener $false
 Test-Readiness -ExistingOnly -States 'refused' -Listener $false -ErrorLike 'No Paperclip at *'
 Test-Readiness -States 'timeout','starting','ok' # existing listener; no duplicate

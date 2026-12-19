@@ -1,0 +1,244 @@
+{
+  "nodes": [
+    {
+      "id": "8e4660f4c33e7c7b",
+      "type": "text",
+      "text": "## مرورگر\n**۵ نما · ۱۲ پالت · RTL/LTR**\nبدون framework / بدون build",
+      "x": 0,
+      "y": 0,
+      "width": 320,
+      "height": 130,
+      "color": "5"
+    },
+    {
+      "id": "9581c80ed011515a",
+      "type": "file",
+      "file": "vault/Components/Dashboard-Frontend.md",
+      "x": 0,
+      "y": 170,
+      "width": 320,
+      "height": 110,
+      "color": "5"
+    },
+    {
+      "id": "11d17d8c2876a477",
+      "type": "file",
+      "file": "vault/Components/HTTP-API.md",
+      "x": 0,
+      "y": 320,
+      "width": 320,
+      "height": 110,
+      "color": "5"
+    },
+    {
+      "id": "4c6933647f0c86be",
+      "type": "file",
+      "file": "vault/Home.md",
+      "x": 0,
+      "y": 470,
+      "width": 320,
+      "height": 100
+    },
+    {
+      "id": "fe2920cfbf918c0f",
+      "type": "text",
+      "text": "## Team Desk\n`dashboard/` · Python stdlib\n`127.0.0.1:8000` · loopback-only",
+      "x": 420,
+      "y": 0,
+      "width": 340,
+      "height": 130,
+      "color": "4"
+    },
+    {
+      "id": "bcd1fa2ec476a7e9",
+      "type": "file",
+      "file": "vault/Components/Dashboard-Backend.md",
+      "x": 420,
+      "y": 170,
+      "width": 340,
+      "height": 120,
+      "color": "4"
+    },
+    {
+      "id": "c253eb2f67c4d71e",
+      "type": "text",
+      "text": "## settings_store.py\n`state/settings.json`\nDPAPI → `secrets.dpapi`\nRevert رمزنگاری‌شده",
+      "x": 420,
+      "y": 330,
+      "width": 340,
+      "height": 130,
+      "color": "3"
+    },
+    {
+      "id": "d9e093b774efcade",
+      "type": "file",
+      "file": "vault/Project/Data-and-Secrets.md",
+      "x": 420,
+      "y": 500,
+      "width": 340,
+      "height": 110,
+      "color": "3"
+    },
+    {
+      "id": "6931989621ad4931",
+      "type": "text",
+      "text": "## Paperclip\n`paperclipai@2026.1106.0`\n`localhost:3100` + PostgreSQL\nتنها منبع حقیقت",
+      "x": 880,
+      "y": 0,
+      "width": 340,
+      "height": 130,
+      "color": "2"
+    },
+    {
+      "id": "f3cffd71a902fdf9",
+      "type": "file",
+      "file": "vault/Components/Worker-and-Herdr.md",
+      "x": 880,
+      "y": 170,
+      "width": 340,
+      "height": 120,
+      "color": "2"
+    },
+    {
+      "id": "d2a82ca5637087fb",
+      "type": "file",
+      "file": "vault/Project/Workflow.md",
+      "x": 880,
+      "y": 330,
+      "width": 340,
+      "height": 120,
+      "color": "2"
+    },
+    {
+      "id": "88354844f4ededc3",
+      "type": "file",
+      "file": "vault/Project/Architecture.md",
+      "x": 880,
+      "y": 490,
+      "width": 340,
+      "height": 110
+    },
+    {
+      "id": "b5535110128a1aa8",
+      "type": "text",
+      "text": "## Herdr + Agent CLI\n`session list` · `agent list`\n`agent prompt --wait` (30m)",
+      "x": 1340,
+      "y": 0,
+      "width": 340,
+      "height": 130,
+      "color": "6"
+    },
+    {
+      "id": "0e9419a710294487",
+      "type": "text",
+      "text": "## OpenClaw (اختیاری)\n۳ وضعیت: API / Model / TestRun\n`/v1/models` ≠ آماده",
+      "x": 1340,
+      "y": 240,
+      "width": 340,
+      "height": 130,
+      "color": "1"
+    }
+  ],
+  "edges": [
+    {
+      "id": "2a0aa28365c8c173",
+      "fromNode": "8e4660f4c33e7c7b",
+      "fromSide": "right",
+      "toNode": "fe2920cfbf918c0f",
+      "toSide": "left",
+      "label": "JSON same-origin"
+    },
+    {
+      "id": "069f3961efd3aa0a",
+      "fromNode": "9581c80ed011515a",
+      "fromSide": "right",
+      "toNode": "bcd1fa2ec476a7e9",
+      "toSide": "left",
+      "label": "UI ↔ API"
+    },
+    {
+      "id": "4eee00ddc73e6e47",
+      "fromNode": "11d17d8c2876a477",
+      "fromSide": "right",
+      "toNode": "bcd1fa2ec476a7e9",
+      "toSide": "left"
+    },
+    {
+      "id": "ae3f035f2b96079f",
+      "fromNode": "4c6933647f0c86be",
+      "fromSide": "right",
+      "toNode": "9581c80ed011515a",
+      "toSide": "left",
+      "label": "شروع"
+    },
+    {
+      "id": "f8ad9f837a9ad82e",
+      "fromNode": "fe2920cfbf918c0f",
+      "fromSide": "right",
+      "toNode": "bcd1fa2ec476a7e9",
+      "toSide": "left",
+      "label": "مسیرها"
+    },
+    {
+      "id": "0dee563ea943d46d",
+      "fromNode": "bcd1fa2ec476a7e9",
+      "fromSide": "right",
+      "toNode": "c253eb2f67c4d71e",
+      "toSide": "left",
+      "label": "تنظیمات/کلید"
+    },
+    {
+      "id": "d5db5b5097523b38",
+      "fromNode": "c253eb2f67c4d71e",
+      "fromSide": "right",
+      "toNode": "d9e093b774efcade",
+      "toSide": "left"
+    },
+    {
+      "id": "8f5436d0c769d1c4",
+      "fromNode": "bcd1fa2ec476a7e9",
+      "fromSide": "right",
+      "toNode": "6931989621ad4931",
+      "toSide": "left",
+      "label": "REST /api"
+    },
+    {
+      "id": "41151bcfd7bafbc1",
+      "fromNode": "6931989621ad4931",
+      "fromSide": "right",
+      "toNode": "f3cffd71a902fdf9",
+      "toSide": "left",
+      "label": "run checkout"
+    },
+    {
+      "id": "067f48252ee53941",
+      "fromNode": "f3cffd71a902fdf9",
+      "fromSide": "right",
+      "toNode": "b5535110128a1aa8",
+      "toSide": "left",
+      "label": "prompt --wait"
+    },
+    {
+      "id": "d8f91afb0d1e54cb",
+      "fromNode": "d2a82ca5637087fb",
+      "fromSide": "right",
+      "toNode": "f3cffd71a902fdf9",
+      "toSide": "left"
+    },
+    {
+      "id": "b9042ba749e468b1",
+      "fromNode": "bcd1fa2ec476a7e9",
+      "fromSide": "right",
+      "toNode": "0e9419a710294487",
+      "toSide": "left",
+      "label": "آزمون تأییدشده"
+    },
+    {
+      "id": "435b2ae6084305f8",
+      "fromNode": "88354844f4ededc3",
+      "fromSide": "right",
+      "toNode": "d2a82ca5637087fb",
+      "toSide": "left"
+    }
+  ]
+}
